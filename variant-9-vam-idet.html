@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Креативное агентство «Сёстры» — Вариант 9: Вам идёт</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Onest:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/copy-review.css" />
+  <link rel="stylesheet" href="./assets/css/platforms.css" />
+  <style>
+    /* Hero: stylist's fitting card with tape measure */
+    .fit-hero { padding: 72px 0 84px; border-bottom: 1px solid var(--line); background: linear-gradient(180deg, var(--ivory) 0%, #F3ECE2 100%); }
+    .fit-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
+    .fit-h1 em { font-style: normal; color: var(--wine); }
+    .fit-sub-h1 { display: block; font-family: var(--font-hand); font-size: 0.5em; color: var(--muted); margin-top: 10px; line-height: 1; }
+    .tape { height: 34px; border-radius: 6px; background-color: #E9C46A;
+      background-image: repeating-linear-gradient(90deg, rgba(33,33,33,0.75) 0 1px, transparent 1px 10px), repeating-linear-gradient(90deg, rgba(33,33,33,0.9) 0 1.5px, transparent 1.5px 50px);
+      background-size: 100% 9px, 100% 16px; background-repeat: no-repeat; background-position: 0 0, 0 0; box-shadow: 0 6px 16px rgba(0,0,0,0.08); margin-bottom: -10px; position: relative; z-index: 2; transform: rotate(-2deg); }
+    .fit-card { background: var(--white); border-radius: 22px; padding: 34px 30px 26px; box-shadow: 0 26px 60px rgba(56, 12, 19, 0.12); position: relative; }
+    .fit-card h4 { margin: 0 0 4px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    .fit-card .fit-brand { font-family: var(--font-display); font-size: 26px; margin: 0 0 18px; }
+    .fit-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .fit-col-title { font-family: var(--font-hand); font-size: 28px; line-height: 1; margin-bottom: 8px; }
+    .fit-col-title.yes { color: var(--wine); }
+    .fit-col-title.no { color: var(--muted); }
+    .fit-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 14.5px; }
+    .fit-list li { display: flex; gap: 8px; align-items: baseline; }
+    .fit-list.yes li::before { content: '✓'; color: var(--wine); font-weight: 700; }
+    .fit-list.no li { color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(128,30,22,0.5); }
+    .fit-list.no li::before { content: '✕'; color: var(--muted); text-decoration: none; display: inline-block; }
+    .fit-note { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--line); font-family: var(--font-hand); font-size: 25px; color: var(--ink); text-align: right; }
+
+    /* Cases: lookbook with garment tags */
+    .look-sec { background: var(--paper); }
+    .look-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .look-card { background: var(--ivory); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; position: relative; }
+    .look-media { aspect-ratio: 4 / 5; overflow: hidden; }
+    .look-media img { width: 100%; height: 100%; object-fit: cover; }
+    .look-tag { position: absolute; top: 16px; left: 16px; background: var(--ivory); color: var(--wine); border-radius: 8px 8px 8px 8px; padding: 8px 14px 8px 22px; font-family: var(--font-hand); font-size: 24px; line-height: 1; box-shadow: 0 6px 16px rgba(0,0,0,0.12); }
+    .look-tag::before { content: ''; position: absolute; left: 8px; top: 50%; width: 7px; height: 7px; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--wine); transform: translateY(-50%); }
+    .look-body { padding: 18px 20px 22px; display: grid; gap: 8px; }
+    .look-body h3 { font-family: var(--font-display); font-weight: 400; font-size: 23px; margin: 0; line-height: 1.1; }
+    .look-body p { margin: 0; font-size: 14.5px; color: var(--muted); }
+    .look-metric { font-size: 13px; font-weight: 600; color: var(--wine); }
+
+    .honest-band { background: var(--white); border: 1px solid var(--line); border-radius: 24px; padding: 34px 38px; display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; margin-top: 40px; }
+    .honest-band .big { font-family: var(--font-hand); font-size: 64px; color: var(--wine); line-height: 0.9; }
+    .honest-band h3 { font-family: var(--font-display); font-weight: 400; font-size: 28px; margin: 0 0 6px; }
+    .honest-band p { margin: 0; color: var(--muted); font-size: 16px; }
+
+    @media (max-width: 980px) {
+      .fit-grid, .honest-band { grid-template-columns: 1fr; }
+      .look-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 580px) { .look-grid, .fit-cols { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body data-variant="v9" data-variant-title="Вариант 9 · Вам идёт">
+  <section class="concept-prologue" id="big-idea" data-section-title="Большая идея и ключевые сообщения">
+    <div class="cp-wrap">
+      <div class="cp-not-site-banner cr-ignore">
+        <span class="cp-not-site-badge">Служебный блок · Это ещё не сайт, а стратегическая подводка</span>
+        <span class="cp-not-site-note">Ниже — большая идея и тезисы для внутренней команды. Сам макет сайта начинается после тёмной полосы.</span>
+      </div>
+      <div class="cp-vote-mount cr-ignore" data-vote-mount></div>
+      <div class="cp-top-bar">
+        <span class="cp-eyebrow cr-ignore">Вариант 9 · Вам идёт</span>
+        <span class="cp-hint cr-ignore">Нажмите на любой текст ниже, чтобы поправить формулировку или оставить комментарий</span>
+      </div>
+      <div class="cp-big-idea">
+        <h2>Большая идея: «Сёстры» знают, что идёт вашему бренду, — и честно скажут, что нет</h2>
+        <div class="cp-hook">Хук: «Модное — не значит ваше. Бренд в чужом образе похож на человека в одолженном платье: вроде красиво, а не верят».</div>
+      </div>
+      <details class="cp-details">
+        <summary class="cp-details-summary cr-ignore">Развернуть тезисы концепции и TOV ▾</summary>
+        <div class="cp-head-grid">
+          <div class="cp-big-idea">
+            <p>Маркетологу каждый день предлагают модное: новый тренд, формат, площадку, «сейчас все так делают». Честно сказать «это не твоё» может только близкий человек. Сёстры с детства знают друг про друга главное — что идёт, а что нет, — и говорят это прямо, потому что любят. Мы одеваем бренды по фигуре: подбираем голос, форматы и авторов, которые идут именно вам. Платформа продолжает давнюю формулировку агентства — «найти то, что бренду действительно идёт».</p>
+          </div>
+          <aside class="cp-tov-card">
+            <div class="cp-tov-label cr-ignore">Интонация и нерв</div>
+            <p>Стильная, прямая и тёплая — как сестра перед важным выходом. Метафору ателье держим лёгкой: одна «швейная» фраза на блок, остальное — факты.</p>
+          </aside>
+        </div>
+        <div class="cp-messages-label cr-ignore">Ключевые сообщения для аудитории</div>
+        <div class="cm-grid">
+          <article class="cm-card">
+            <span class="cm-num cr-ignore">01 · ВКУС</span>
+            <h3>Не всё модное вам к лицу</h3>
+            <p>Фильтруем тренды под характер бренда, а не под ленту.</p>
+          </article>
+          <article class="cm-card">
+            <span class="cm-num cr-ignore">02 · РУЧНАЯ РАБОТА</span>
+            <h3>Шьём по фигуре</h3>
+            <p>Никаких готовых лекал: стиль, рубрики и интеграции подгоняем вручную.</p>
+          </article>
+          <article class="cm-card">
+            <span class="cm-num cr-ignore">03 · ПРИМЕРКА</span>
+            <h3>Примерка до покупки</h3>
+            <p>Три концепции на выбор и обоснование — до того, как вы потратите бюджет.</p>
+          </article>
+          <article class="cm-card">
+            <span class="cm-num cr-ignore">04 · ЧЕСТНОСТЬ</span>
+            <h3>Скажем, если не идёт</h3>
+            <p>Честность сестры бережёт ваши деньги и репутацию.</p>
+          </article>
+        </div>
+      </details>
+    </div>
+    <div class="cp-divider cr-ignore">▼ Конец стратегической подводки · Ниже начинается сам макет главной страницы сайта ▼</div>
+  </section>
+
+  <header class="site-header">
+    <div class="container header-row">
+      <a href="#top" class="brand-left" aria-label="Сёстры"><img src="./assets/img/logo-wordmark-wine.svg" alt="Сёстры" /></a>
+      <nav class="nav-links" aria-label="Разделы сайта">
+        <a href="#services">Услуги</a><a href="#cases">Кейсы</a><a href="#approach">Подход</a><a href="#contacts">Контакты</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button type="button" class="btn btn-wine" data-open-modal>Обсудить проект</button>
+        <button type="button" class="burger-btn" id="burgerBtn" aria-label="Меню">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-sheet" id="mobileSheet">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <img src="./assets/img/logo-oval-ivory.svg" alt="Сёстры" style="height:28px;" />
+      <button type="button" id="closeSheet" style="font-size:24px;color:var(--ivory);">✕</button>
+    </div>
+    <nav><a href="#services" class="s-link">Услуги</a><a href="#cases" class="s-link">Кейсы</a><a href="#approach" class="s-link">Подход</a><a href="#contacts" class="s-link">Контакты</a></nav>
+    <button type="button" class="btn btn-ivory" data-open-modal>Обсудить проект</button>
+  </div>
+
+  <main id="top">
+    <section class="fit-hero" data-section-title="Первый экран">
+      <div class="container fit-grid">
+        <div>
+          <span class="eyebrow">Креативное агентство «Сёстры» · с 2017 года</span>
+          <h1 class="h1-display fit-h1">Знаем, что <em>вам идёт</em><span class="fit-sub-h1">и честно скажем, что нет</span></h1>
+          <p class="lead">Подбираем брендам голос, форматы и авторов по фигуре — в SMM, спецпроектах, инфлюенсе и UGC. Без чужих трендов и готовых лекал.</p>
+          <div class="cta-row">
+            <button type="button" class="btn btn-wine" data-open-modal>Обсудить проект</button>
+            <a href="#cases" class="btn btn-outline">Что мы подобрали брендам ↓</a>
+          </div>
+        </div>
+        <div>
+          <div class="tape cr-ignore" aria-hidden="true"></div>
+          <aside class="fit-card" aria-label="Карточка примерки">
+            <h4>Карточка примерки</h4>
+            <p class="fit-brand">Бренд лимонадов, 2025</p>
+            <div class="fit-cols">
+              <div>
+                <div class="fit-col-title yes">Идёт</div>
+                <ul class="fit-list yes">
+                  <li>самоирония</li>
+                  <li>мультсериал по отзывам</li>
+                  <li>живые ответы в комментариях</li>
+                </ul>
+              </div>
+              <div>
+                <div class="fit-col-title no">Не идёт</div>
+                <ul class="fit-list no">
+                  <li>оправдания</li>
+                  <li>рекламный крик</li>
+                  <li>чужой тренд недели</li>
+                </ul>
+              </div>
+            </div>
+            <div class="fit-note">700 000 просмотров. Сидит идеально.</div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="manifesto" data-section-title="Манифест">
+      <div class="container manifesto-grid">
+        <div>
+          <span class="eyebrow">Почему «вам идёт»</span>
+          <h2 class="manifesto-title">Трендов много. Вам идут не все</h2>
+        </div>
+        <div class="manifesto-body">
+          <p>Каждую неделю появляется новый звук, новый формат и новое «сейчас все так делают». Бренды хватают всё подряд — и становятся похожими друг на друга, как манекены в одной витрине.</p>
+          <p>Мы работаем как сёстры, которые перед важным выходом смотрят на тебя и говорят честно: «Вот это — твоё. А это сними».</p>
+          <p class="accent">Подбираем бренду образ, в котором он выглядит собой, — и подгоняем каждую деталь вручную.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" data-section-title="Услуги агентства">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">Чем занимаемся</span>
+          <h2 class="sec-title">Гардероб бренда: от повседневного до выхода в свет</h2>
+        </div>
+        <div class="srv-grid">
+          <article class="srv-card">
+            <div>
+              <div class="srv-kicker">SMM</div>
+              <h3>Гардероб на каждый день</h3>
+              <p>Соцсети, в которых бренд всегда выглядит собой: стиль, рубрики, тон и общение с подписчиками. Без случайных вещей из чужого шкафа.</p>
+            </div>
+            <div class="srv-foot"><span>Большинство клиентов SMM — с нами больше двух лет</span><button type="button" data-open-modal="Обсудить SMM">→</button></div>
+          </article>
+          <article class="srv-card">
+            <div>
+              <div class="srv-kicker">Спецпроекты</div>
+              <h3>Выход в свет</h3>
+              <p>Большие события бренда, которые запоминают: коллаборации, мультсериалы, игры и активации. Каждую идею приносим с обоснованием, почему она вам к лицу.</p>
+            </div>
+            <div class="srv-foot"><span>Золото G8 · 1-е место WDA ’25</span><button type="button" data-open-modal="Обсудить спецпроект">→</button></div>
+          </article>
+          <article class="srv-card">
+            <div>
+              <div class="srv-kicker">Инфлюенс и UGC</div>
+              <h3>Те, кому вы к лицу</h3>
+              <p>Авторы, на которых ваш продукт смотрится естественно, а не как реклама. Подбираем не тех, кто нравится нам, а тех, кто сделает результат.</p>
+            </div>
+            <div class="srv-foot"><span>200+ авторов в базе</span><button type="button" data-open-modal="Подобрать авторов">→</button></div>
+          </article>
+        </div>
+        <p class="srv-note">Брендинг, сайты и съёмки берём внутри комплексных проектов.</p>
+      </div>
+    </section>
+
+    <section class="look-sec" id="cases" data-section-title="Кейсы">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">Кейсы</span>
+          <h2 class="sec-title">Что мы подобрали брендам</h2>
+          <p class="sec-sub">Четыре бренда — четыре образа. Ни один не похож на другой.</p>
+        </div>
+        <div class="look-grid">
+          <article class="look-card">
+            <div class="look-media"><img src="./assets/img/case-lapochka-toon.png" alt="Lapochka" /></div>
+            <span class="look-tag">пошла самоирония</span>
+            <div class="look-body">
+              <h3>Lapochka</h3>
+              <p>Вместо оправданий за наклейку с QR-кодом — мультсериал по мотивам жалоб покупателей.</p>
+              <div class="look-metric">700 000 просмотров · 1-е место WDA ’25</div>
+            </div>
+          </article>
+          <article class="look-card">
+            <div class="look-media"><img src="./assets/img/case-vips.png" alt="VIPS" /></div>
+            <span class="look-tag">пошла классика</span>
+            <div class="look-body">
+              <h3>VIPS</h3>
+              <p>Газировка в коллажах с живописью Ренессанса и квестами в комментариях.</p>
+              <div class="look-metric">Золото G8 · 1,4 млн+ показов</div>
+            </div>
+          </article>
+          <article class="look-card">
+            <div class="look-media"><img src="./assets/img/case-lovegen.png" alt="Love Generation" /></div>
+            <span class="look-tag">пошли подружки</span>
+            <div class="look-body">
+              <h3>Love Generation</h3>
+              <p>Клуб из 20+ авторов и эмодзи в виде флаконов туши для Telegram.</p>
+              <div class="look-metric">22,9 млн показов за полгода</div>
+            </div>
+          </article>
+          <article class="look-card">
+            <div class="look-media"><img src="./assets/img/case-nume.jpg" alt="nume × Lamoda" /></div>
+            <span class="look-tag">пошла лёгкость</span>
+            <div class="look-body">
+              <h3>nume × Lamoda</h3>
+              <p>Модные соцсети новой марки — со вкусом и без снобизма.</p>
+              <div class="look-metric">+10 000 подписчиков за 3 месяца</div>
+            </div>
+          </article>
+        </div>
+        <div class="honest-band">
+          <div class="big cr-ignore" aria-hidden="true">✕</div>
+          <div>
+            <h3>А ещё мы честно отговариваем</h3>
+            <p>Если модный формат не подходит вашему бренду, скажем об этом до запуска — и предложим то, что сядет по фигуре. Это бережёт бюджет лучше любой оптимизации.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="approach" data-section-title="Как работаем">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">Подход</span>
+          <h2 class="sec-title">Как мы подбираем образ</h2>
+        </div>
+        <div class="steps-grid">
+          <div class="step"><div class="step-num cr-ignore">01</div><h3>Снимаем мерки</h3><p>Пробуем продукт, изучаем аудиторию, конкурентов и то, что о вас пишут люди.</p></div>
+          <div class="step"><div class="step-num cr-ignore">02</div><h3>Подбираем образ</h3><p>Приносим три концепции на выбор — каждую с обоснованием, почему она вам идёт.</p></div>
+          <div class="step"><div class="step-num cr-ignore">03</div><h3>Подгоняем</h3><p>Вручную, до последней детали: от реквизита в кадре до тона ответа в комментариях.</p></div>
+          <div class="step"><div class="step-num cr-ignore">04</div><h3>Остаёмся рядом</h3><p>Бренд растёт — образ растёт вместе с ним. Поэтому с нами работают годами.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="clients-sec" id="clients" data-section-title="Клиенты и награды">
+      <div class="container">
+        <div class="sec-head"><span class="eyebrow">Клиенты</span><h2 class="sec-title">С нами работают</h2></div>
+        <div class="clients-grid">
+          <div class="client-box"><img src="./assets/img/clients/vkusvill.svg" alt="ВкусВилл" /></div>
+          <div class="client-box"><img src="./assets/img/clients/lovegen.svg" alt="Love Generation" /></div>
+          <div class="client-box"><img src="./assets/img/clients/lapochka.svg" alt="Lapochka" /></div>
+          <div class="client-box"><img src="./assets/img/clients/nume.svg" alt="nume" /></div>
+          <div class="client-box"><img src="./assets/img/clients/mif.svg" alt="МИФ" /></div>
+          <div class="client-box"><img src="./assets/img/clients/aviasales.svg" alt="Aviasales" /></div>
+          <div class="client-box"><img src="./assets/img/clients/vips.svg" alt="VIPS" /></div>
+          <div class="client-box"><img src="./assets/img/clients/stepiveter.svg" alt="Степь и Ветер" /></div>
+          <div class="client-box"><img src="./assets/img/clients/deephouse.svg" alt="DeepHouse" /></div>
+          <div class="client-box" style="font-size:13px;color:var(--muted);text-align:center;">и ещё 30+ проектов в портфолио</div>
+        </div>
+        <div class="awards-row">
+          <div class="award-pill"><strong>1-е место WDA ’25</strong><span>Контент-маркетинг · Lapochka</span></div>
+          <div class="award-pill"><strong>Золото G8</strong><span>Спецпроект «VIPSкусство»</span></div>
+          <div class="award-pill"><strong>Рейтинг Рунета ’25</strong><span>23 место среди SMM-агентств России</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section data-section-title="Оффер">
+      <div class="container">
+        <div class="offer-band">
+          <div>
+            <h2>Честный взгляд со стороны</h2>
+            <p>Пришлите ссылку на ваши соцсети — скажем, что вам идёт, а что пора снять.</p>
+          </div>
+          <div class="offer-actions">
+            <button type="button" class="btn btn-ivory" data-open-modal="Честный взгляд со стороны">Получить разбор</button>
+            <span class="hand-note">по-сестрински: прямо и с любовью</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts" data-section-title="Контакты" style="padding-top:0;">
+      <div class="container">
+        <div class="brief-grid">
+          <div>
+            <h2 class="brief-title">Подберём, что пойдёт вашему бренду</h2>
+            <p class="brief-sub">Расскажите о задаче своими словами — готовое ТЗ не нужно. Ответим в течение рабочего дня.</p>
+            <p class="brief-contacts"><a href="mailto:hello@sisters.team">hello@sisters.team</a> · <a href="https://t.me/sistersagency" target="_blank" rel="noopener">Telegram @sistersagency</a></p>
+          </div>
+          <div>
+            <form class="brief-form" id="briefForm">
+              <input type="hidden" name="direction" value="SMM" />
+              <div>
+                <span class="field-lbl">Что нужно</span>
+                <div class="chip-row" data-chips>
+                  <button type="button" class="chip-btn active" data-val="SMM">SMM</button>
+                  <button type="button" class="chip-btn" data-val="Спецпроект">Спецпроект</button>
+                  <button type="button" class="chip-btn" data-val="Инфлюенс и UGC">Инфлюенс и UGC</button>
+                  <button type="button" class="chip-btn" data-val="Пока не знаю">Пока не знаю — посоветуйте</button>
+                </div>
+              </div>
+              <div><label class="field-lbl" for="v9Name">Имя *</label><input class="input" id="v9Name" type="text" placeholder="Как к вам обращаться" required /></div>
+              <div><label class="field-lbl" for="v9Brand">Компания или бренд *</label><input class="input" id="v9Brand" type="text" placeholder="Название или ссылка на соцсети" required /></div>
+              <div><label class="field-lbl" for="v9Contact">Как с вами связаться *</label><input class="input" id="v9Contact" type="text" placeholder="Telegram, почта или телефон" required /></div>
+              <label class="pdn-check"><input type="checkbox" required /><span>Соглашаюсь с <a href="https://sisters.team/policy" target="_blank" rel="noopener">политикой обработки персональных данных</a></span></label>
+              <button type="submit" class="btn btn-wine" style="width:100%;">Отправить</button>
+            </form>
+            <div class="brief-success" id="briefSuccess">
+              <h3>Спасибо, заявка у нас</h3>
+              <p>Напишем в течение рабочего дня.</p>
+              <button type="button" class="btn btn-outline" id="briefReset">Отправить ещё</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-cols">
+        <div>
+          <img src="./assets/img/logo-oval-ivory.svg" alt="Сёстры" style="height:32px;margin-bottom:12px;" />
+          <p class="footer-claim">Креативное агентство «Сёстры» · Санкт-Петербург · с 2017 года</p>
+          <a href="https://drive.google.com/file/d/1VAwCf9RfhMiAAys_fpfehHnyWE8hgiDJ/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-ivory">Скачать портфолио</a>
+        </div>
+        <div><h4>Разделы</h4><div class="f-list"><a href="#services">Услуги</a><a href="#cases">Кейсы</a><a href="#approach">Подход</a><a href="#contacts">Контакты</a><a href="https://sisters.team/vacancies" target="_blank" rel="noopener">Вакансии</a></div></div>
+        <div><h4>Связь</h4><div class="f-list"><a href="mailto:hello@sisters.team">hello@sisters.team</a><a href="https://t.me/sistersagency" target="_blank" rel="noopener">Telegram @sistersagency</a><a href="https://vk.com/sstrs_go" target="_blank" rel="noopener">ВКонтакте</a><a href="https://www.behance.net/sisters_team" target="_blank" rel="noopener">Behance</a></div></div>
+      </div>
+      <div class="footer-bar">
+        <span>© 2017–2026 Креативное агентство «Сёстры»</span>
+        <a href="https://sisters.team/policy" target="_blank" rel="noopener" style="text-decoration:underline;">Политика обработки персональных данных</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-bg" id="modalBg">
+    <div class="modal-card">
+      <button type="button" class="modal-x" id="modalX" aria-label="Закрыть">✕</button>
+      <h3 id="modalTitle">Обсудить проект</h3>
+      <p>Можно коротко и своими словами. Ответим в течение рабочего дня.</p>
+      <form class="brief-form" id="modalForm">
+        <input type="hidden" name="direction" value="SMM" />
+        <div class="chip-row" data-chips>
+          <button type="button" class="chip-btn active" data-val="SMM">SMM</button>
+          <button type="button" class="chip-btn" data-val="Спецпроект">Спецпроект</button>
+          <button type="button" class="chip-btn" data-val="Инфлюенс и UGC">Инфлюенс и UGC</button>
+          <button type="button" class="chip-btn" data-val="Пока не знаю">Пока не знаю</button>
+        </div>
+        <div><label class="field-lbl" for="m9Name">Имя *</label><input class="input" id="m9Name" type="text" required /></div>
+        <div><label class="field-lbl" for="m9Brand">Компания или бренд *</label><input class="input" id="m9Brand" type="text" required /></div>
+        <div><label class="field-lbl" for="m9Contact">Как с вами связаться *</label><input class="input" id="m9Contact" type="text" required /></div>
+        <label class="pdn-check"><input type="checkbox" required /><span>Соглашаюсь с <a href="https://sisters.team/policy" target="_blank" rel="noopener">политикой обработки персональных данных</a></span></label>
+        <button type="submit" class="btn btn-wine" style="width:100%;">Отправить</button>
+      </form>
+      <div class="brief-success" id="modalSuccess">
+        <h4>Спасибо, заявка у нас</h4>
+        <p>Напишем в течение рабочего дня.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="./assets/js/variant-ui.js"></script>
+  <script src="./assets/js/firebase-config.js"></script>
+  <script src="./assets/js/copy-review.js"></script>
+</body>
+</html>

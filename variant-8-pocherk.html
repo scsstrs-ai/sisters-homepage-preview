@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Креативное агентство «Сёстры» — Вариант 8: Почерк</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Onest:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/copy-review.css" />
+  <link rel="stylesheet" href="./assets/css/platforms.css" />
+  <style>
+    /* Hero: notebook page with handwritten brand signatures */
+    .pen-hero { padding: 72px 0 84px; border-bottom: 1px solid var(--line); background: radial-gradient(circle at 85% 30%, rgba(235, 227, 215, 0.85), var(--ivory) 62%); }
+    .pen-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; }
+    .pen-word { font-family: var(--font-hand); font-weight: 700; color: var(--wine); font-size: 1.22em; line-height: 0.8; display: inline-block; transform: rotate(-3deg); position: relative; }
+    .pen-word::after { content: ''; position: absolute; left: 4%; right: -2%; bottom: -0.02em; height: 0.12em; background: rgba(128, 30, 22, 0.22); border-radius: 50%; transform: rotate(-1.5deg); }
+    .notebook { background: #FFFDF8; border-radius: 6px 24px 24px 6px; padding: 34px 32px 30px 52px; position: relative; box-shadow: 0 26px 60px rgba(56, 12, 19, 0.14), 0 2px 0 rgba(0,0,0,0.04);
+      background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 43px, rgba(128, 30, 22, 0.13) 43px, rgba(128, 30, 22, 0.13) 44px); transform: rotate(1.2deg); }
+    .notebook::before { content: ''; position: absolute; left: 30px; top: 0; bottom: 0; width: 1.5px; background: rgba(128, 30, 22, 0.35); }
+    .nb-label { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; line-height: 44px; }
+    .nb-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; line-height: 44px; }
+    .nb-brand { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+    .nb-hand { font-family: var(--font-hand); font-size: 30px; color: var(--wine); line-height: 44px; text-align: right; }
+    .nb-sign { font-family: var(--font-hand); font-size: 34px; color: var(--ink); text-align: right; margin-top: 4px; line-height: 44px; }
+
+    /* Cases with author signature */
+    .cases-sec { background: var(--paper); }
+    .sig-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .sig-card { background: var(--ivory); border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid rgba(128, 30, 22, 0.12); }
+    .sig-media { aspect-ratio: 16 / 9; overflow: hidden; background: var(--white); }
+    .sig-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+    .sig-card:hover .sig-media img { transform: scale(1.03); }
+    .sig-body { padding: 24px 26px 22px; display: grid; gap: 10px; flex: 1; }
+    .sig-tag { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .sig-body h3 { font-family: var(--font-display); font-weight: 400; font-size: 28px; line-height: 1.1; margin: 0; }
+    .sig-body h3 em { font-style: normal; color: var(--wine); }
+    .sig-body p { margin: 0; font-size: 15px; color: var(--muted); }
+    .sig-metric { font-size: 13.5px; font-weight: 600; color: var(--wine); }
+    .sig-line { margin-top: 6px; padding-top: 12px; border-top: 1px dashed rgba(128, 30, 22, 0.3); display: flex; align-items: baseline; gap: 10px; }
+    .sig-line .lbl { font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .sig-line .name { font-family: var(--font-hand); font-size: 27px; color: var(--ink); line-height: 1; }
+
+    .offer-band .ink-blot { position: absolute; right: -40px; bottom: -60px; font-family: var(--font-hand); font-size: 220px; color: rgba(250, 247, 242, 0.07); line-height: 1; pointer-events: none; }
+
+    @media (max-width: 980px) {
+      .pen-grid, .sig-grid { grid-template-columns: 1fr; }
+      .notebook { transform: none; }
+    }
+  </style>
+</head>
+<body data-variant="v8" data-variant-title="Вариант 8 · Почерк">
+  <section class="concept-prologue" id="big-idea" data-section-title="Большая идея и ключевые сообщения">
+    <div class="cp-wrap">
+      <div class="cp-not-site-banner cr-ignore">
+        <span class="cp-not-site-badge">Служебный блок · Это ещё не сайт, а стратегическая подводка</span>
+        <span class="cp-not-site-note">Ниже — большая идея и тезисы для внутренней команды. Сам макет сайта начинается после тёмной полосы.</span>
+      </div>
+      <div class="cp-vote-mount cr-ignore" data-vote-mount></div>
+      <div class="cp-top-bar">
+        <span class="cp-eyebrow cr-ignore">Вариант 8 · Почерк</span>
+        <span class="cp-hint cr-ignore">Нажмите на любой текст ниже, чтобы поправить формулировку или оставить комментарий</span>
+      </div>
+      <div class="cp-big-idea">
+        <h2>Большая идея: ставим брендам почерк — такой, по которому их узнают без логотипа</h2>
+        <div class="cp-hook">Хук: «Лента научилась печатать — бренды заговорили одним шрифтом. Взгляд останавливается только там, где виден почерк».</div>
+      </div>
+      <details class="cp-details">
+        <summary class="cp-details-summary cr-ignore">Развернуть тезисы концепции и TOV ▾</summary>
+        <div class="cp-head-grid">
+          <div class="cp-big-idea">
+            <p>Нейросети, шаблоны и одни и те же тренды сделали ленту ровной и одинаковой. Закройте логотип на своём последнем посте — узнаете себя? Почерк нельзя напечатать: его узнают по одной строчке и его не подделать. У сестёр общая школа и общий характер, но почерк у каждой свой — так устроена и наша команда: общие стандарты и личная рука автора в каждом проекте. Мы её не прячем: под каждым кейсом стоит подпись.</p>
+          </div>
+          <aside class="cp-tov-card">
+            <div class="cp-tov-label cr-ignore">Интонация и нерв</div>
+            <p>Уверенная, остроумная, внимательная к слову. Доказываем находками, а не прилагательными, и подписываем работы именами.</p>
+          </aside>
+        </div>
+        <div class="cp-messages-label cr-ignore">Ключевые сообщения для аудитории</div>
+        <div class="cm-grid">
+          <article class="cm-card">
+            <span class="cm-num cr-ignore">01 · УЗНАВАЕМОСТЬ</span>
+            <h3>Вас узнают раньше, чем увидят логотип</h3>
+            <p>Это самый ценный актив бренда в ленте: его не перекупит конкурент и не повторит нейросеть.</p>
+          </article>
+          <article class="cm-card">
+            <span class="cm-num cr-ignore">02 · РУЧНАЯ РАБОТА</span>
+            <h3>Почерк ставится только руками</h3>
+            <p>Изучаем бренд до мелочей, находим его интонацию, подбираем команду под характер и отлаживаем каждую деталь.</p>
+          </article>
+          <article class="cm-card">
+            <span class="cm-num cr-ignore">03 · ЛИЧНЫЙ ВКЛАД</span>
+            <h3>Под каждой работой — подпись</h3>
+            <p>Вы знаете, кто придумал вашу идею. А мы гордимся тем, что можем это сказать.</p>
+          </article>
+          <article class="cm-card">
+            <span class="cm-num cr-ignore">04 · РЕЗУЛЬТАТ</span>
+            <h3>Почерк работает на продажи</h3>
+            <p>Узнаваемый бренд быстрее находят, дольше помнят и реже меняют на соседний.</p>
+          </article>
+        </div>
+      </details>
+    </div>
+    <div class="cp-divider cr-ignore">▼ Конец стратегической подводки · Ниже начинается сам макет главной страницы сайта ▼</div>
+  </section>
+
+  <header class="site-header">
+    <div class="container header-row">
+      <a href="#top" class="brand-left" aria-label="Сёстры"><img src="./assets/img/logo-wordmark-wine.svg" alt="Сёстры" /></a>
+      <nav class="nav-links" aria-label="Разделы сайта">
+        <a href="#services">Услуги</a><a href="#cases">Кейсы</a><a href="#approach">Подход</a><a href="#contacts">Контакты</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button type="button" class="btn btn-wine" data-open-modal>Обсудить проект</button>
+        <button type="button" class="burger-btn" id="burgerBtn" aria-label="Меню">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-sheet" id="mobileSheet">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <img src="./assets/img/logo-oval-ivory.svg" alt="Сёстры" style="height:28px;" />
+      <button type="button" id="closeSheet" style="font-size:24px;color:var(--ivory);">✕</button>
+    </div>
+    <nav><a href="#services" class="s-link">Услуги</a><a href="#cases" class="s-link">Кейсы</a><a href="#approach" class="s-link">Подход</a><a href="#contacts" class="s-link">Контакты</a></nav>
+    <button type="button" class="btn btn-ivory" data-open-modal>Обсудить проект</button>
+  </div>
+
+  <main id="top">
+    <section class="pen-hero" data-section-title="Первый экран">
+      <div class="container pen-grid">
+        <div>
+          <span class="eyebrow">Креативное агентство «Сёстры» · с 2017 года</span>
+          <h1 class="h1-display">Ставим брендам <span class="pen-word">почерк</span></h1>
+          <p class="lead">Такой, по которому вас узнают в ленте ещё до логотипа. SMM, спецпроекты, инфлюенс и UGC — от руки и с вниманием к каждой детали.</p>
+          <div class="cta-row">
+            <button type="button" class="btn btn-wine" data-open-modal>Обсудить проект</button>
+            <a href="#cases" class="btn btn-outline">Посмотреть почерки ↓</a>
+          </div>
+        </div>
+        <aside class="notebook" aria-label="Почерки брендов">
+          <p class="nb-label">Почерки, которые мы поставили</p>
+          <div class="nb-row"><span class="nb-brand">Lapochka</span><span class="nb-hand">самоирония</span></div>
+          <div class="nb-row"><span class="nb-brand">VIPS</span><span class="nb-hand">галерея</span></div>
+          <div class="nb-row"><span class="nb-brand">Love Generation</span><span class="nb-hand">лучшая подружка</span></div>
+          <div class="nb-row"><span class="nb-brand">nume × Lamoda</span><span class="nb-hand">лёгкость без снобизма</span></div>
+          <div class="nb-row"><span class="nb-brand">Ваш бренд</span><span class="nb-hand">…</span></div>
+          <div class="nb-sign">— Сёстры</div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="manifesto" data-section-title="Манифест">
+      <div class="container manifesto-grid">
+        <div>
+          <span class="eyebrow">Почему почерк</span>
+          <h2 class="manifesto-title">Лента научилась печатать</h2>
+        </div>
+        <div class="manifesto-body">
+          <p>Тысячи брендов публикуют одинаково ровные посты — под одни и те же треки, одними и теми же словами. Их листают, не замечая.</p>
+          <p>Замечают почерк. Шутку, которую мог написать только этот бренд. Кадр, который не перепутаешь. Ответ в комментариях, который хочется переслать подруге.</p>
+          <p class="accent">Мы — «Сёстры». С 2017 года ставим брендам почерк, по которому их узнают с полуслова.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" data-section-title="Услуги агентства">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">Чем занимаемся</span>
+          <h2 class="sec-title">Три направления — один почерк</h2>
+          <p class="sec-sub">Ведём соцсети, придумываем большие идеи и работаем с авторами так, чтобы бренд везде звучал как он сам.</p>
+        </div>
+        <div class="srv-grid">
+          <article class="srv-card">
+            <div>
+              <div class="srv-kicker">SMM</div>
+              <h3>Почерк в каждом посте</h3>
+              <p>Находим голос бренда и держим его везде: в постах, сторис, рубриках и ответах подписчикам. Со временем вас начинают узнавать по первой строчке.</p>
+            </div>
+            <div class="srv-foot"><span>Большинство клиентов SMM — с нами больше двух лет</span><button type="button" data-open-modal="Обсудить SMM">→</button></div>
+          </article>
+          <article class="srv-card">
+            <div>
+              <div class="srv-kicker">Спецпроекты</div>
+              <h3>Росчерк, который запоминают</h3>
+              <p>Большие идеи, после которых о бренде говорят: коллаборации, мультсериалы, игры, чат-боты и офлайн-события. От идеи с обоснованием до релиза.</p>
+            </div>
+            <div class="srv-foot"><span>Золото G8 · 1-е место WDA ’25</span><button type="button" data-open-modal="Обсудить спецпроект">→</button></div>
+          </article>
+          <article class="srv-card">
+            <div>
+              <div class="srv-kicker">Инфлюенс и UGC</div>
+              <h3>Чужая рука — ваш почерк</h3>
+              <p>Подбираем авторов, которые говорят о вас своими словами, но вашим голосом. Не тех, кто нравится нам, а тех, кто сделает результат.</p>
+            </div>
+            <div class="srv-foot"><span>200+ авторов в базе</span><button type="button" data-open-modal="Подобрать авторов">→</button></div>
+          </article>
+        </div>
+        <p class="srv-note">Брендинг, сайты и съёмки берём внутри комплексных проектов.</p>
+      </div>
+    </section>
+
+    <section class="cases-sec" id="cases" data-section-title="Кейсы">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">Кейсы</span>
+          <h2 class="sec-title">Почерки, которые узнают</h2>
+          <p class="sec-sub">У каждого бренда — своя рука. У каждой работы — подпись автора.</p>
+        </div>
+        <div class="sig-grid">
+          <article class="sig-card">
+            <div class="sig-media"><img src="./assets/img/case-lapochka-toon.png" alt="Lapochka" /></div>
+            <div class="sig-body">
+              <span class="sig-tag cr-ignore">SMM · Спецпроект</span>
+              <h3>Почерк Lapochka — <em>самоирония</em></h3>
+              <p>Покупатели ругали наклейку с QR-кодом на крышке. Мы не стали оправдываться, а сняли про это мультсериал.</p>
+              <div class="sig-metric">700 000 просмотров · 1-е место WDA ’25</div>
+              <div class="sig-line"><span class="lbl cr-ignore">Подпись</span><span class="name">Имя Фамилия, стратег</span></div>
+            </div>
+          </article>
+          <article class="sig-card">
+            <div class="sig-media"><img src="./assets/img/case-vips.png" alt="VIPS" /></div>
+            <div class="sig-body">
+              <span class="sig-tag cr-ignore">Спецпроект</span>
+              <h3>Почерк VIPS — <em>галерея</em></h3>
+              <p>Газировка заговорила языком классической живописи: коллажи с шедеврами и квесты в комментариях продлили жизнь ТВ-кампании.</p>
+              <div class="sig-metric">Золото G8 · 1,4 млн+ показов · вовлечённость +32%</div>
+              <div class="sig-line"><span class="lbl cr-ignore">Подпись</span><span class="name">Имя Фамилия, арт-директор</span></div>
+            </div>
+          </article>
+          <article class="sig-card">
+            <div class="sig-media"><img src="./assets/img/case-lovegen.png" alt="Love Generation" /></div>
+            <div class="sig-body">
+              <span class="sig-tag cr-ignore">SMM · UGC</span>
+              <h3>Почерк Love Generation — <em>лучшая подружка</em></h3>
+              <p>Запустили соцсети с нуля, собрали клуб из 20+ авторов и нарисовали для Telegram эмодзи в виде флаконов туши.</p>
+              <div class="sig-metric">22,9 млн показов за полгода · 256% плана</div>
+              <div class="sig-line"><span class="lbl cr-ignore">Подпись</span><span class="name">Имя Фамилия, иллюстратор</span></div>
+            </div>
+          </article>
+          <article class="sig-card">
+            <div class="sig-media"><img src="./assets/img/case-nume.jpg" alt="nume × Lamoda" /></div>
+            <div class="sig-body">
+              <span class="sig-tag cr-ignore">SMM</span>
+              <h3>Почерк nume — <em>лёгкость без снобизма</em></h3>
+              <p>Запустили соцсети новой марки одежды Lamoda и нашли тон, в котором о моде говорят просто и со вкусом.</p>
+              <div class="sig-metric">+10 000 подписчиков за 3 месяца</div>
+              <div class="sig-line"><span class="lbl cr-ignore">Подпись</span><span class="name">Имя Фамилия, SMM-лид</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="approach" data-section-title="Как работаем">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">Подход</span>
+          <h2 class="sec-title">Как ставится почерк</h2>
+        </div>
+        <div class="steps-grid">
+          <div class="step"><div class="step-num cr-ignore">01</div><h3>Читаем бренд</h3><p>Пробуем продукт, изучаем людей и всё, что о вас пишут, — ещё до первой идеи.</p></div>
+          <div class="step"><div class="step-num cr-ignore">02</div><h3>Подбираем руку</h3><p>Собираем команду, которой близок ваш характер и ваша категория.</p></div>
+          <div class="step"><div class="step-num cr-ignore">03</div><h3>Пишем начисто</h3><p>Приносим три концепции на выбор — каждую с обоснованием, почему она сработает.</p></div>
+          <div class="step"><div class="step-num cr-ignore">04</div><h3>Держим линию</h3><p>Почерк ставят годами, а не за одну кампанию. Поэтому с нами остаются надолго.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="clients-sec" id="clients" data-section-title="Клиенты и награды">
+      <div class="container">
+        <div class="sec-head"><span class="eyebrow">Клиенты</span><h2 class="sec-title">С нами работают</h2></div>
+        <div class="clients-grid">
+          <div class="client-box"><img src="./assets/img/clients/vkusvill.svg" alt="ВкусВилл" /></div>
+          <div class="client-box"><img src="./assets/img/clients/lovegen.svg" alt="Love Generation" /></div>
+          <div class="client-box"><img src="./assets/img/clients/lapochka.svg" alt="Lapochka" /></div>
+          <div class="client-box"><img src="./assets/img/clients/nume.svg" alt="nume" /></div>
+          <div class="client-box"><img src="./assets/img/clients/mif.svg" alt="МИФ" /></div>
+          <div class="client-box"><img src="./assets/img/clients/aviasales.svg" alt="Aviasales" /></div>
+          <div class="client-box"><img src="./assets/img/clients/vips.svg" alt="VIPS" /></div>
+          <div class="client-box"><img src="./assets/img/clients/stepiveter.svg" alt="Степь и Ветер" /></div>
+          <div class="client-box"><img src="./assets/img/clients/deephouse.svg" alt="DeepHouse" /></div>
+          <div class="client-box" style="font-size:13px;color:var(--muted);text-align:center;">и ещё 30+ проектов в портфолио</div>
+        </div>
+        <div class="awards-row">
+          <div class="award-pill"><strong>1-е место WDA ’25</strong><span>Контент-маркетинг · Lapochka</span></div>
+          <div class="award-pill"><strong>Золото G8</strong><span>Спецпроект «VIPSкусство»</span></div>
+          <div class="award-pill"><strong>Рейтинг Рунета ’25</strong><span>23 место среди SMM-агентств России</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section data-section-title="Оффер">
+      <div class="container">
+        <div class="offer-band">
+          <div>
+            <h2>Тест на почерк</h2>
+            <p>Пришлите ссылку на ваши соцсети. Покажем, узнают ли вас без логотипа, — и что этому мешает.</p>
+          </div>
+          <div class="offer-actions">
+            <button type="button" class="btn btn-ivory" data-open-modal="Тест на почерк">Пройти тест</button>
+            <span class="hand-note">закройте логотип — узнаете себя?</span>
+          </div>
+          <span class="ink-blot cr-ignore" aria-hidden="true">Сёстры</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts" data-section-title="Контакты" style="padding-top:0;">
+      <div class="container">
+        <div class="brief-grid">
+          <div>
+            <h2 class="brief-title">Давайте поставим вашему бренду почерк</h2>
+            <p class="brief-sub">Расскажите о задаче своими словами — готовое ТЗ не нужно. Ответим в течение рабочего дня.</p>
+            <p class="brief-contacts"><a href="mailto:hello@sisters.team">hello@sisters.team</a> · <a href="https://t.me/sistersagency" target="_blank" rel="noopener">Telegram @sistersagency</a></p>
+          </div>
+          <div>
+            <form class="brief-form" id="briefForm">
+              <input type="hidden" name="direction" value="SMM" />
+              <div>
+                <span class="field-lbl">Что нужно</span>
+                <div class="chip-row" data-chips>
+                  <button type="button" class="chip-btn active" data-val="SMM">SMM</button>
+                  <button type="button" class="chip-btn" data-val="Спецпроект">Спецпроект</button>
+                  <button type="button" class="chip-btn" data-val="Инфлюенс и UGC">Инфлюенс и UGC</button>
+                  <button type="button" class="chip-btn" data-val="Пока не знаю">Пока не знаю — посоветуйте</button>
+                </div>
+              </div>
+              <div><label class="field-lbl" for="v8Name">Имя *</label><input class="input" id="v8Name" type="text" placeholder="Как к вам обращаться" required /></div>
+              <div><label class="field-lbl" for="v8Brand">Компания или бренд *</label><input class="input" id="v8Brand" type="text" placeholder="Название или ссылка на соцсети" required /></div>
+              <div><label class="field-lbl" for="v8Contact">Как с вами связаться *</label><input class="input" id="v8Contact" type="text" placeholder="Telegram, почта или телефон" required /></div>
+              <label class="pdn-check"><input type="checkbox" required /><span>Соглашаюсь с <a href="https://sisters.team/policy" target="_blank" rel="noopener">политикой обработки персональных данных</a></span></label>
+              <button type="submit" class="btn btn-wine" style="width:100%;">Отправить</button>
+            </form>
+            <div class="brief-success" id="briefSuccess">
+              <h3>Спасибо, заявка у нас</h3>
+              <p>Напишем в течение рабочего дня.</p>
+              <button type="button" class="btn btn-outline" id="briefReset">Отправить ещё</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-cols">
+        <div>
+          <img src="./assets/img/logo-oval-ivory.svg" alt="Сёстры" style="height:32px;margin-bottom:12px;" />
+          <p class="footer-claim">Креативное агентство «Сёстры» · Санкт-Петербург · с 2017 года</p>
+          <a href="https://drive.google.com/file/d/1VAwCf9RfhMiAAys_fpfehHnyWE8hgiDJ/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-ivory">Скачать портфолио</a>
+        </div>
+        <div><h4>Разделы</h4><div class="f-list"><a href="#services">Услуги</a><a href="#cases">Кейсы</a><a href="#approach">Подход</a><a href="#contacts">Контакты</a><a href="https://sisters.team/vacancies" target="_blank" rel="noopener">Вакансии</a></div></div>
+        <div><h4>Связь</h4><div class="f-list"><a href="mailto:hello@sisters.team">hello@sisters.team</a><a href="https://t.me/sistersagency" target="_blank" rel="noopener">Telegram @sistersagency</a><a href="https://vk.com/sstrs_go" target="_blank" rel="noopener">ВКонтакте</a><a href="https://www.behance.net/sisters_team" target="_blank" rel="noopener">Behance</a></div></div>
+      </div>
+      <div class="footer-bar">
+        <span>© 2017–2026 Креативное агентство «Сёстры»</span>
+        <a href="https://sisters.team/policy" target="_blank" rel="noopener" style="text-decoration:underline;">Политика обработки персональных данных</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-bg" id="modalBg">
+    <div class="modal-card">
+      <button type="button" class="modal-x" id="modalX" aria-label="Закрыть">✕</button>
+      <h3 id="modalTitle">Обсудить проект</h3>
+      <p>Можно коротко и своими словами. Ответим в течение рабочего дня.</p>
+      <form class="brief-form" id="modalForm">
+        <input type="hidden" name="direction" value="SMM" />
+        <div class="chip-row" data-chips>
+          <button type="button" class="chip-btn active" data-val="SMM">SMM</button>
+          <button type="button" class="chip-btn" data-val="Спецпроект">Спецпроект</button>
+          <button type="button" class="chip-btn" data-val="Инфлюенс и UGC">Инфлюенс и UGC</button>
+          <button type="button" class="chip-btn" data-val="Пока не знаю">Пока не знаю</button>
+        </div>
+        <div><label class="field-lbl" for="m8Name">Имя *</label><input class="input" id="m8Name" type="text" required /></div>
+        <div><label class="field-lbl" for="m8Brand">Компания или бренд *</label><input class="input" id="m8Brand" type="text" required /></div>
+        <div><label class="field-lbl" for="m8Contact">Как с вами связаться *</label><input class="input" id="m8Contact" type="text" required /></div>
+        <label class="pdn-check"><input type="checkbox" required /><span>Соглашаюсь с <a href="https://sisters.team/policy" target="_blank" rel="noopener">политикой обработки персональных данных</a></span></label>
+        <button type="submit" class="btn btn-wine" style="width:100%;">Отправить</button>
+      </form>
+      <div class="brief-success" id="modalSuccess">
+        <h4>Спасибо, заявка у нас</h4>
+        <p>Напишем в течение рабочего дня.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="./assets/js/variant-ui.js"></script>
+  <script src="./assets/js/firebase-config.js"></script>
+  <script src="./assets/js/copy-review.js"></script>
+</body>
+</html>

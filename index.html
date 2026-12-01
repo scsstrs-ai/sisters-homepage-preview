@@ -412,6 +412,26 @@
           <span class="tab-vote" data-vote="v7"></span>
           <span class="tab-badge" data-badge="v7">0</span>
         </button>
+        <button type="button" class="v-tab" data-variant="v8" data-src="./variant-8-pocherk.html">
+          <span>8 · Почерк</span>
+          <span class="tab-vote" data-vote="v8"></span>
+          <span class="tab-badge" data-badge="v8">0</span>
+        </button>
+        <button type="button" class="v-tab" data-variant="v9" data-src="./variant-9-vam-idet.html">
+          <span>9 · Вам идёт</span>
+          <span class="tab-vote" data-vote="v9"></span>
+          <span class="tab-badge" data-badge="v9">0</span>
+        </button>
+        <button type="button" class="v-tab" data-variant="v10" data-src="./variant-10-rodnye.html">
+          <span>10 · Родные бренды</span>
+          <span class="tab-vote" data-vote="v10"></span>
+          <span class="tab-badge" data-badge="v10">0</span>
+        </button>
+        <button type="button" class="v-tab" data-variant="v11" data-src="./variant-11-handmade.html">
+          <span>11 · Ручная работа</span>
+          <span class="tab-vote" data-vote="v11"></span>
+          <span class="tab-badge" data-badge="v11">0</span>
+        </button>
         <button type="button" class="v-tab" data-variant="ideas" data-src="./big-ideas.html">
           <span>💡 Все идеи</span>
           <span class="tab-badge" data-badge="ideas">0</span>
@@ -444,7 +464,7 @@
       <div class="notes-block">
         <h3>Новая цветовая и смысловая логика</h3>
         <p>
-          Во всех трёх вариантах заменили яркий красный на винную палитру брендбука, отказались от старой метафоры камня и случайного пина с фото, убрали длинную строку второстепенных услуг и смягчили подачу команды. В фокусе 3 ключевых направления: <strong>SMM</strong>, <strong>Спецпроекты</strong> и <strong>Инфлюенс и UGC</strong>.
+          Во всех вариантах заменили яркий красный на винную палитру брендбука, отказались от старой метафоры камня и случайного пина с фото, убрали длинную строку второстепенных услуг и смягчили подачу команды. В фокусе 3 ключевых направления: <strong>SMM</strong>, <strong>Спецпроекты</strong> и <strong>Инфлюенс и UGC</strong>.
         </p>
         <div class="swatches">
           <div class="swatch">
@@ -467,7 +487,7 @@
       </div>
 
       <div class="notes-block">
-        <h3>Сравнение семи вариантов главной страницы</h3>
+        <h3>Сравнение одиннадцати вариантов главной страницы</h3>
         <div class="compare-cards">
           <div class="compare-card">
             <strong>Вариант 1 · Бережная пересборка текущего сайта</strong>
@@ -496,6 +516,22 @@
           <div class="compare-card">
             <strong>Вариант 7 · «Тёплая забота без сюсюканья (Сестринский присмотр)»</strong>
             Взрослая деловая забота: право честно поправить «воротник» до запуска бюджета и сравнение «обычный подрядчик vs присмотр Сестёр».
+          </div>
+          <div class="compare-card">
+            <strong>Вариант 8 · «Почерк» — ставим брендам почерк</strong>
+            Бренды узнают без логотипа. Тетрадный лист с почерками брендов, подпись автора под каждым кейсом и лид-магнит «Тест на почерк».
+          </div>
+          <div class="compare-card">
+            <strong>Вариант 9 · «Знаем, что вам идёт»</strong>
+            Сестра честно скажет, что идёт, а что нет. Карточка примерки «идёт / не идёт», лукбук кейсов с бирками «пошла самоирония», оффер «Честный взгляд со стороны».
+          </div>
+          <div class="compare-card">
+            <strong>Вариант 10 · «Делаем бренды родными»</strong>
+            За родное не торгуются. Самая продающая платформа: сравнение «знакомый vs родной бренд», кейсы о том, что сделало бренд своим, оффер «Насколько вы родной?».
+          </div>
+          <div class="compare-card">
+            <strong>Вариант 11 · «Ручная работа. Тираж — миллионы»</strong>
+            Ручное — не значит маленькое. Кейсы в формате бирки: состав, мастера, тираж, знак качества; штамп «Сделано «Сёстрами» вручную».
           </div>
         </div>
       </div>
@@ -606,8 +642,8 @@
       });
 
       exportSummaryBtn.addEventListener('click', async () => {
-        const ALL_VARIANTS = ['v1', 'v2', 'v3', 'v4', 'v5', 'v6', 'v7', 'ideas'];
-        const VOTE_VARIANTS = ['v1', 'v2', 'v3', 'v4', 'v5', 'v6', 'v7'];
+        const ALL_VARIANTS = ['v1', 'v2', 'v3', 'v4', 'v5', 'v6', 'v7', 'v8', 'v9', 'v10', 'v11', 'ideas'];
+        const VOTE_VARIANTS = ['v1', 'v2', 'v3', 'v4', 'v5', 'v6', 'v7', 'v8', 'v9', 'v10', 'v11'];
         const names = {
           v1: 'Вариант 1 · Бережная пересборка',
           v2: 'Вариант 2 · Авторский крафт',
@@ -616,6 +652,10 @@
           v5: 'Вариант 5 · Честный разговор',
           v6: 'Вариант 6 · В четыре руки',
           v7: 'Вариант 7 · Деловая забота',
+          v8: 'Вариант 8 · Почерк',
+          v9: 'Вариант 9 · Вам идёт',
+          v10: 'Вариант 10 · Родные бренды',
+          v11: 'Вариант 11 · Ручная работа тиражом',
           ideas: '5 больших идей · Банк формулировок'
         };
         const blocks = Object.values(latestState.allBlocks || {});
@@ -689,7 +729,7 @@
         syncBadge.classList.toggle('cloud', isCloud);
         authorBtn.textContent = '👤 ' + (msg.authorName || 'Имя');
 
-        const ALL_VARIANTS = ['v1', 'v2', 'v3', 'v4', 'v5', 'v6', 'v7', 'ideas'];
+        const ALL_VARIANTS = ['v1', 'v2', 'v3', 'v4', 'v5', 'v6', 'v7', 'v8', 'v9', 'v10', 'v11', 'ideas'];
         const byVar = msg.allStatsByVariant || {};
         const byVote = msg.allVoteStats || {};
         ALL_VARIANTS.forEach((v) => {

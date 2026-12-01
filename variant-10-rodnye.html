@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Креативное агентство «Сёстры» — Вариант 10: Родные бренды</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Onest:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/copy-review.css" />
+  <link rel="stylesheet" href="./assets/css/platforms.css" />
+  <style>
+    /* Hero: warm wine stage with lace medallion */
+    .kin-hero { background: var(--wine); color: var(--ivory); padding: 78px 0 88px; position: relative; overflow: hidden; }
+    .kin-hero::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 78% 45%, rgba(250, 247, 242, 0.1), transparent 55%); pointer-events: none; }
+    .kin-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; position: relative; z-index: 1; }
+    .kin-hero .eyebrow { color: rgba(250, 247, 242, 0.7); }
+    .kin-hero .lead { color: rgba(250, 247, 242, 0.86); }
+    .kin-hero .h1-display { color: var(--ivory); }
+    .kin-medal { position: relative; width: min(420px, 100%); margin: 0 auto; }
+    .kin-medal img { width: 100%; height: auto; filter: drop-shadow(0 16px 30px rgba(0,0,0,0.3)); }
+    .kin-medal-center { position: absolute; inset: 22%; border-radius: 50%; background: var(--ivory); color: var(--wine); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 18px; }
+    .kin-medal-center .hand { font-size: clamp(26px, 2.6vw, 36px); line-height: 1.02; }
+    .kin-medal-center small { margin-top: 8px; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+    /* Known vs dear */
+    .kin-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-radius: 26px; overflow: hidden; border: 1px solid var(--line); }
+    .kin-col { padding: 34px 36px; }
+    .kin-col.known { background: var(--white); }
+    .kin-col.dear { background: var(--paper); }
+    .kin-col h3 { font-family: var(--font-display); font-weight: 400; font-size: 32px; margin: 0 0 18px; }
+    .kin-col.dear h3 { color: var(--wine); }
+    .kin-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; font-size: 16.5px; }
+    .kin-col li { padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+    .kin-col li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .kin-col.known li { color: var(--muted); }
+
+    /* Cases: what made the brand dear */
+    .kin-cases { background: var(--paper); }
+    .kin-case-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .kin-card { background: var(--ivory); border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; }
+    .kin-media { aspect-ratio: 4 / 3; overflow: hidden; }
+    .kin-media img { width: 100%; height: 100%; object-fit: cover; }
+    .kin-body { padding: 22px 24px 24px; display: grid; gap: 10px; }
+    .kin-kicker { font-family: var(--font-hand); font-size: 26px; color: var(--wine); line-height: 1; }
+    .kin-body h3 { font-family: var(--font-display); font-weight: 400; font-size: 25px; margin: 0; line-height: 1.12; }
+    .kin-body p { margin: 0; font-size: 15px; color: var(--muted); }
+    .kin-metric { font-size: 13.5px; font-weight: 600; color: var(--wine); padding-top: 10px; border-top: 1px solid var(--line); }
+
+    @media (max-width: 980px) {
+      .kin-grid, .kin-compare, .kin-case-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body data-variant="v10" data-variant-title="Вариант 10 · Родные бренды">
+  <section class="concept-prologue" id="big-idea" data-section-title="Большая идея и ключевые сообщения">
+    <div class="cp-wrap">
+      <div class="cp-not-site-banner cr-ignore">
+        <span class="cp-not-site-badge">Служебный блок · Это ещё не сайт, а стратегическая подводка</span>
+        <span class="cp-not-site-note">Ниже — большая идея и тезисы для внутренней команды. Сам макет сайта начинается после тёмной полосы.</span>
+      </div>
+      <div class="cp-vote-mount cr-ignore" data-vote-mount></div>
+      <div class="cp-top-bar">
+        <span class="cp-eyebrow cr-ignore">Вариант 10 · Родные бренды</span>
+        <span class="cp-hint cr-ignore">Нажмите на любой текст ниже, чтобы поправить формулировку или оставить комментарий</span>
+      </div>
+      <div class="cp-big-idea">
+        <h2>Большая идея: делаем бренды родными — а за родное не торгуются</h2>
+        <div class="cp-hook">Хук: «Знакомое меняют легко. Родное — нет: его не предают ради скидки и о нём рассказывают своим».</div>
+      </div>
+      <details class="cp-details">
+        <summary class="cp-details-summary cr-ignore">Развернуть тезисы концепции и TOV ▾</summary>
+        <div class="cp-head-grid">
+          <div class="cp-big-idea">
+            <p>Покупателю всегда есть на что вас поменять: копия на полке, акция у соседа, СТМ, тысяча аналогов на маркетплейсе. Защищает только одно — тёплое отношение к бренду. «Сёстры» — самое прямое прочтение родства: мы делаем так, чтобы бренд стал для людей своим. Говорим с ними по-человечески, собираем вокруг бренда своих и придумываем поводы, которыми хочется поделиться. Для бизнеса родство — это лояльность, устойчивость цены и сарафан.</p>
+          </div>
+          <aside class="cp-tov-card">
+            <div class="cp-tov-label cr-ignore">Интонация и нерв</div>
+            <p>Тёплая, человечная, но взрослая и деловая: каждую эмоцию переводим на язык бизнеса — цена, лояльность, рекомендации.</p>
+          </aside>
+        </div>
+        <div class="cp-messages-label cr-ignore">Ключевые сообщения для аудитории</div>
+        <div class="cm-grid">
+          <article class="cm-card">
+            <span class="cm-num cr-ignore">01 · ЦЕНА</span>
+            <h3>За родное не торгуются</h3>
+            <p>Тёплое отношение к бренду — лучшая защита от скидок и копий.</p>
+          </article>
+          <article class="cm-card">
+            <span class="cm-num cr-ignore">02 · СООБЩЕСТВО</span>
+            <h3>Свои рассказывают своим</h3>
+            <p>Комьюнити и авторы, которым верят как подруге.</p>
+          </article>
+          <article class="cm-card">
+            <span class="cm-num cr-ignore">03 · ДИСТАНЦИЯ</span>
+            <h3>Родным становятся годами</h3>
+            <p>Поэтому работаем вдолгую: большинство клиентов SMM с нами больше двух лет.</p>
+          </article>
+          <article class="cm-card">
+            <span class="cm-num cr-ignore">04 · ДЕТАЛИ</span>
+            <h3>Родное узнают по мелочам</h3>
+            <p>Шутка, которую помнят. Ответ, который не забыли дать. Деталь, которую заметили.</p>
+          </article>
+        </div>
+      </details>
+    </div>
+    <div class="cp-divider cr-ignore">▼ Конец стратегической подводки · Ниже начинается сам макет главной страницы сайта ▼</div>
+  </section>
+
+  <header class="site-header">
+    <div class="container header-row">
+      <a href="#top" class="brand-left" aria-label="Сёстры"><img src="./assets/img/logo-wordmark-wine.svg" alt="Сёстры" /></a>
+      <nav class="nav-links" aria-label="Разделы сайта">
+        <a href="#services">Услуги</a><a href="#cases">Кейсы</a><a href="#approach">Подход</a><a href="#contacts">Контакты</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button type="button" class="btn btn-wine" data-open-modal>Обсудить проект</button>
+        <button type="button" class="burger-btn" id="burgerBtn" aria-label="Меню">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-sheet" id="mobileSheet">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <img src="./assets/img/logo-oval-ivory.svg" alt="Сёстры" style="height:28px;" />
+      <button type="button" id="closeSheet" style="font-size:24px;color:var(--ivory);">✕</button>
+    </div>
+    <nav><a href="#services" class="s-link">Услуги</a><a href="#cases" class="s-link">Кейсы</a><a href="#approach" class="s-link">Подход</a><a href="#contacts" class="s-link">Контакты</a></nav>
+    <button type="button" class="btn btn-ivory" data-open-modal>Обсудить проект</button>
+  </div>
+
+  <main id="top">
+    <section class="kin-hero" data-section-title="Первый экран">
+      <div class="container kin-grid">
+        <div>
+          <span class="eyebrow">Креативное агентство «Сёстры» · с 2017 года</span>
+          <h1 class="h1-display">Делаем бренды родными</h1>
+          <p class="lead">За родное не торгуются, его не меняют на копию подешевле и о нём рассказывают своим. SMM, спецпроекты, инфлюенс и UGC — чтобы ваш бренд стал для людей своим.</p>
+          <div class="cta-row">
+            <button type="button" class="btn btn-ivory" data-open-modal>Обсудить проект</button>
+            <a href="#cases" class="btn btn-ghost-light">Смотреть кейсы ↓</a>
+          </div>
+        </div>
+        <div class="kin-medal">
+          <img src="./assets/img/lace-frame-white.png" alt="Кружевная рамка" />
+          <div class="kin-medal-center">
+            <span class="hand">за родное<br />не торгуются</span>
+            <small class="cr-ignore">«Сёстры» · с 2017</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-section-title="Знакомый и родной бренд">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">В чём разница</span>
+          <h2 class="sec-title">Бренды бывают знакомые и родные</h2>
+          <p class="sec-sub">Разница между ними — не в бюджете. Она в том, как с человеком говорят.</p>
+        </div>
+        <div class="kin-compare">
+          <div class="kin-col known">
+            <h3>Знакомый бренд</h3>
+            <ul>
+              <li>Его видели в рекламе</li>
+              <li>Его покупают, пока есть скидка</li>
+              <li>Его легко меняют на копию подешевле</li>
+              <li>О нём молчат</li>
+            </ul>
+          </div>
+          <div class="kin-col dear">
+            <h3>Родной бренд</h3>
+            <ul>
+              <li>Его ждут в ленте</li>
+              <li>Его покупают, даже когда рядом лежит дешевле</li>
+              <li>Его защищают в комментариях</li>
+              <li>О нём рассказывают своим</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="manifesto" data-section-title="Манифест">
+      <div class="container manifesto-grid">
+        <div>
+          <span class="eyebrow">Почему «Сёстры»</span>
+          <h2 class="manifesto-title">Родство — наша профессия</h2>
+        </div>
+        <div class="manifesto-body">
+          <p>Знакомым бренд становится за одну рекламную кампанию. Родным — когда с человеком говорят как со своим: помнят его шутку, отвечают по-человечески, зовут в свой круг.</p>
+          <p>Этому нельзя научить алгоритм. Это делают люди — внимательно, руками, с участием.</p>
+          <p class="accent">Мы — «Сёстры». Делаем так, чтобы о вашем бренде говорили «наш».</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" data-section-title="Услуги агентства">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">Чем занимаемся</span>
+          <h2 class="sec-title">Три способа стать своим</h2>
+        </div>
+        <div class="srv-grid">
+          <article class="srv-card">
+            <div>
+              <div class="srv-kicker">SMM</div>
+              <h3>Свой человек в ленте</h3>
+              <p>Соцсети, которые читают как переписку с другом, а не как рекламную рассылку. Стратегия, контент, комьюнити и живые ответы.</p>
+            </div>
+            <div class="srv-foot"><span>Большинство клиентов SMM — с нами больше двух лет</span><button type="button" data-open-modal="Обсудить SMM">→</button></div>
+          </article>
+          <article class="srv-card">
+            <div>
+              <div class="srv-kicker">Спецпроекты</div>
+              <h3>Истории, которые пересказывают своим</h3>
+              <p>Мультсериалы, игры, коллаборации и события, о которых хочется рассказать за ужином. От идеи с обоснованием до релиза.</p>
+            </div>
+            <div class="srv-foot"><span>Золото G8 · 1-е место WDA ’25</span><button type="button" data-open-modal="Обсудить спецпроект">→</button></div>
+          </article>
+          <article class="srv-card">
+            <div>
+              <div class="srv-kicker">Инфлюенс и UGC</div>
+              <h3>Свои рассказывают своим</h3>
+              <p>Авторы, которым аудитория верит как подруге. Подбираем по совпадению с брендом, а не по охватам.</p>
+            </div>
+            <div class="srv-foot"><span>200+ авторов в базе</span><button type="button" data-open-modal="Подобрать авторов">→</button></div>
+          </article>
+        </div>
+        <p class="srv-note">Брендинг, сайты и съёмки берём внутри комплексных проектов.</p>
+      </div>
+    </section>
+
+    <section class="kin-cases" id="cases" data-section-title="Кейсы">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">Кейсы</span>
+          <h2 class="sec-title">Как бренды становились родными</h2>
+        </div>
+        <div class="kin-case-grid">
+          <article class="kin-card">
+            <div class="kin-media"><img src="./assets/img/case-lovegen.png" alt="Love Generation" /></div>
+            <div class="kin-body">
+              <span class="kin-kicker">20 подружек бренда</span>
+              <h3>Love Generation</h3>
+              <p>Собрали клуб из 20+ авторов и нарисовали эмодзи в виде флаконов туши, которые разлетелись по чатам.</p>
+              <div class="kin-metric">22,9 млн показов за полгода · 256% плана</div>
+            </div>
+          </article>
+          <article class="kin-card">
+            <div class="kin-media"><img src="./assets/img/case-lapochka.png" alt="Lapochka" /></div>
+            <div class="kin-body">
+              <span class="kin-kicker">пять лет вместе</span>
+              <h3>Lapochka</h3>
+              <p>Вместе выросли от локального бренда до международного. Даже жалобы покупателей превратили в мультсериал, который полюбили.</p>
+              <div class="kin-metric">700 000 просмотров · 1-е место WDA ’25</div>
+            </div>
+          </article>
+          <article class="kin-card">
+            <div class="kin-media"><img src="./assets/img/case-konfitery.png" alt="Ура, Кондитеры!" /></div>
+            <div class="kin-body">
+              <span class="kin-kicker">сменили пачку — не потеряли своих</span>
+              <h3>«Ура, Кондитеры!»</h3>
+              <p>Домашние ролики помогли покупателям узнать любимое печенье в новой упаковке и найти его на маркетплейсах.</p>
+              <div class="kin-metric">База подписчиков ×2 за месяц</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="approach" data-section-title="Как работаем">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">Подход</span>
+          <h2 class="sec-title">Как мы делаем бренд своим</h2>
+        </div>
+        <div class="steps-grid">
+          <div class="step"><div class="step-num cr-ignore">01</div><h3>Знакомимся по-настоящему</h3><p>Пробуем продукт, читаем, что о вас говорят, разговариваем с вашей командой.</p></div>
+          <div class="step"><div class="step-num cr-ignore">02</div><h3>Находим своих</h3><p>Понимаем, для кого бренд может стать родным и где эти люди живут онлайн.</p></div>
+          <div class="step"><div class="step-num cr-ignore">03</div><h3>Говорим на их языке</h3><p>Без канцелярита и рекламного крика. Каждую идею приносим с обоснованием.</p></div>
+          <div class="step"><div class="step-num cr-ignore">04</div><h3>Остаёмся надолго</h3><p>Родство не строят за одну кампанию — поэтому с нами работают годами.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="clients-sec" id="clients" data-section-title="Клиенты и награды">
+      <div class="container">
+        <div class="sec-head"><span class="eyebrow">Клиенты</span><h2 class="sec-title">Бренды, которые уже стали своими</h2></div>
+        <div class="clients-grid">
+          <div class="client-box"><img src="./assets/img/clients/vkusvill.svg" alt="ВкусВилл" /></div>
+          <div class="client-box"><img src="./assets/img/clients/lovegen.svg" alt="Love Generation" /></div>
+          <div class="client-box"><img src="./assets/img/clients/lapochka.svg" alt="Lapochka" /></div>
+          <div class="client-box"><img src="./assets/img/clients/nume.svg" alt="nume" /></div>
+          <div class="client-box"><img src="./assets/img/clients/mif.svg" alt="МИФ" /></div>
+          <div class="client-box"><img src="./assets/img/clients/aviasales.svg" alt="Aviasales" /></div>
+          <div class="client-box"><img src="./assets/img/clients/vips.svg" alt="VIPS" /></div>
+          <div class="client-box"><img src="./assets/img/clients/stepiveter.svg" alt="Степь и Ветер" /></div>
+          <div class="client-box"><img src="./assets/img/clients/deephouse.svg" alt="DeepHouse" /></div>
+          <div class="client-box" style="font-size:13px;color:var(--muted);text-align:center;">и ещё 30+ проектов в портфолио</div>
+        </div>
+        <div class="awards-row">
+          <div class="award-pill"><strong>1-е место WDA ’25</strong><span>Контент-маркетинг · Lapochka</span></div>
+          <div class="award-pill"><strong>Золото G8</strong><span>Спецпроект «VIPSкусство»</span></div>
+          <div class="award-pill"><strong>Рейтинг Рунета ’25</strong><span>23 место среди SMM-агентств России</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section data-section-title="Оффер">
+      <div class="container">
+        <div class="offer-band">
+          <div>
+            <h2>Насколько вы родной?</h2>
+            <p>Разберём, что люди на самом деле пишут о вашем бренде, — и покажем, что сделает его своим.</p>
+          </div>
+          <div class="offer-actions">
+            <button type="button" class="btn btn-ivory" data-open-modal="Насколько вы родной?">Получить разбор</button>
+            <span class="hand-note">начнём с того, что о вас говорят</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts" data-section-title="Контакты" style="padding-top:0;">
+      <div class="container">
+        <div class="brief-grid">
+          <div>
+            <h2 class="brief-title">Расскажите о бренде — подумаем, как сделать его родным</h2>
+            <p class="brief-sub">Можно коротко и своими словами, готовое ТЗ не нужно. Ответим в течение рабочего дня.</p>
+            <p class="brief-contacts"><a href="mailto:hello@sisters.team">hello@sisters.team</a> · <a href="https://t.me/sistersagency" target="_blank" rel="noopener">Telegram @sistersagency</a></p>
+          </div>
+          <div>
+            <form class="brief-form" id="briefForm">
+              <input type="hidden" name="direction" value="SMM" />
+              <div>
+                <span class="field-lbl">Что нужно</span>
+                <div class="chip-row" data-chips>
+                  <button type="button" class="chip-btn active" data-val="SMM">SMM</button>
+                  <button type="button" class="chip-btn" data-val="Спецпроект">Спецпроект</button>
+                  <button type="button" class="chip-btn" data-val="Инфлюенс и UGC">Инфлюенс и UGC</button>
+                  <button type="button" class="chip-btn" data-val="Пока не знаю">Пока не знаю — посоветуйте</button>
+                </div>
+              </div>
+              <div><label class="field-lbl" for="v10Name">Имя *</label><input class="input" id="v10Name" type="text" placeholder="Как к вам обращаться" required /></div>
+              <div><label class="field-lbl" for="v10Brand">Компания или бренд *</label><input class="input" id="v10Brand" type="text" placeholder="Название или ссылка на соцсети" required /></div>
+              <div><label class="field-lbl" for="v10Contact">Как с вами связаться *</label><input class="input" id="v10Contact" type="text" placeholder="Telegram, почта или телефон" required /></div>
+              <label class="pdn-check"><input type="checkbox" required /><span>Соглашаюсь с <a href="https://sisters.team/policy" target="_blank" rel="noopener">политикой обработки персональных данных</a></span></label>
+              <button type="submit" class="btn btn-wine" style="width:100%;">Отправить</button>
+            </form>
+            <div class="brief-success" id="briefSuccess">
+              <h3>Спасибо, заявка у нас</h3>
+              <p>Напишем в течение рабочего дня.</p>
+              <button type="button" class="btn btn-outline" id="briefReset">Отправить ещё</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-cols">
+        <div>
+          <img src="./assets/img/logo-oval-ivory.svg" alt="Сёстры" style="height:32px;margin-bottom:12px;" />
+          <p class="footer-claim">Креативное агентство «Сёстры» · Санкт-Петербург · с 2017 года</p>
+          <a href="https://drive.google.com/file/d/1VAwCf9RfhMiAAys_fpfehHnyWE8hgiDJ/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-ivory">Скачать портфолио</a>
+        </div>
+        <div><h4>Разделы</h4><div class="f-list"><a href="#services">Услуги</a><a href="#cases">Кейсы</a><a href="#approach">Подход</a><a href="#contacts">Контакты</a><a href="https://sisters.team/vacancies" target="_blank" rel="noopener">Вакансии</a></div></div>
+        <div><h4>Связь</h4><div class="f-list"><a href="mailto:hello@sisters.team">hello@sisters.team</a><a href="https://t.me/sistersagency" target="_blank" rel="noopener">Telegram @sistersagency</a><a href="https://vk.com/sstrs_go" target="_blank" rel="noopener">ВКонтакте</a><a href="https://www.behance.net/sisters_team" target="_blank" rel="noopener">Behance</a></div></div>
+      </div>
+      <div class="footer-bar">
+        <span>© 2017–2026 Креативное агентство «Сёстры»</span>
+        <a href="https://sisters.team/policy" target="_blank" rel="noopener" style="text-decoration:underline;">Политика обработки персональных данных</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-bg" id="modalBg">
+    <div class="modal-card">
+      <button type="button" class="modal-x" id="modalX" aria-label="Закрыть">✕</button>
+      <h3 id="modalTitle">Обсудить проект</h3>
+      <p>Можно коротко и своими словами. Ответим в течение рабочего дня.</p>
+      <form class="brief-form" id="modalForm">
+        <input type="hidden" name="direction" value="SMM" />
+        <div class="chip-row" data-chips>
+          <button type="button" class="chip-btn active" data-val="SMM">SMM</button>
+          <button type="button" class="chip-btn" data-val="Спецпроект">Спецпроект</button>
+          <button type="button" class="chip-btn" data-val="Инфлюенс и UGC">Инфлюенс и UGC</button>
+          <button type="button" class="chip-btn" data-val="Пока не знаю">Пока не знаю</button>
+        </div>
+        <div><label class="field-lbl" for="m10Name">Имя *</label><input class="input" id="m10Name" type="text" required /></div>
+        <div><label class="field-lbl" for="m10Brand">Компания или бренд *</label><input class="input" id="m10Brand" type="text" required /></div>
+        <div><label class="field-lbl" for="m10Contact">Как с вами связаться *</label><input class="input" id="m10Contact" type="text" required /></div>
+        <label class="pdn-check"><input type="checkbox" required /><span>Соглашаюсь с <a href="https://sisters.team/policy" target="_blank" rel="noopener">политикой обработки персональных данных</a></span></label>
+        <button type="submit" class="btn btn-wine" style="width:100%;">Отправить</button>
+      </form>
+      <div class="brief-success" id="modalSuccess">
+        <h4>Спасибо, заявка у нас</h4>
+        <p>Напишем в течение рабочего дня.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="./assets/js/variant-ui.js"></script>
+  <script src="./assets/js/firebase-config.js"></script>
+  <script src="./assets/js/copy-review.js"></script>
+</body>
+</html>
