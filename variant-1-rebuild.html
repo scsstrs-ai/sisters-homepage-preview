@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/copy-review.css" />
   <style>
     @font-face {
       font-family: 'TT Ricks';
@@ -82,14 +83,14 @@
 
     /* Header (small-left-logo + classic 5 sections + CTA) */
     .site-header {
-      position: fixed;
-      top: 0; left: 0; right: 0;
+      position: sticky;
+      top: 0;
       z-index: 60;
       padding: 14px 0;
       transition: background-color 0.28s ease, box-shadow 0.28s ease, color 0.28s ease, border-color 0.28s ease;
       color: var(--ivory);
       border-bottom: 1px solid rgba(250, 247, 242, 0.12);
-      background: rgba(128, 30, 22, 0.88);
+      background: var(--wine);
       backdrop-filter: blur(10px);
     }
     .site-header.scrolled {
@@ -212,7 +213,7 @@
     .hero {
       background: radial-gradient(circle at 50% 42%, #91241B 0%, var(--wine) 52%, #681610 100%);
       color: var(--ivory);
-      padding: 88px 0 44px;
+      padding: 36px 0 44px;
       min-height: min(90vh, 800px);
       display: flex;
       flex-direction: column;
@@ -1023,12 +1024,59 @@
       .container { width: calc(100% - 32px); }
       section { padding: 56px 0; }
       .cases-grid-4 { grid-template-columns: 1fr; }
-      .hero { padding: 92px 0 46px; }
+      .hero { padding: 32px 0 42px; }
       .cta-card { padding: 22px 18px; }
     }
   </style>
 </head>
-<body>
+<body data-variant="v1" data-variant-title="Вариант 1 · Бережная пересборка">
+  <section class="concept-prologue" id="big-idea" data-section-title="Большая идея и ключевые сообщения">
+    <div class="cp-wrap">
+      <div class="cp-top-bar">
+        <span class="cp-eyebrow cr-ignore">Смысловая рамка · Вариант 1: Бережная пересборка</span>
+        <span class="cp-hint cr-ignore">Нажмите на любой заголовок или абзац ниже, чтобы поправить формулировку или оставить комментарий</span>
+      </div>
+      <div class="cp-head-grid">
+        <div class="cp-big-idea">
+          <h2>Большая идея: тёплое партнёрство и точный голос бренда без агентского пафоса</h2>
+          <p>
+            Показываем «Сестёр» такими, какие они есть на самом деле: не закрытый клуб и не безликий подрядчик, а команда, которая вникает в продукт с головой и помогает брендам говорить с людьми живо, по-своему и с уважением к деталям.
+          </p>
+        </div>
+        <aside class="cp-tov-card">
+          <div class="cp-tov-label cr-ignore">Интонация и для кого работает</div>
+          <p>
+            Открытый, тёплый и уверенный тон без оправданий и сложных терминов. Лучше всего подходит маркетинг-менеджерам и владельцам брендов, которым нужна ясная логика: что делаете → какие кейсы → как начнём.
+          </p>
+        </aside>
+      </div>
+      <div class="cp-messages-label cr-ignore">Ключевые сообщения для аудитории</div>
+      <div class="cm-grid">
+        <article class="cm-card">
+          <span class="cm-num cr-ignore">01 · ГОЛОС БРЕНДА</span>
+          <h3>Своя интонация вместо шаблонов</h3>
+          <p>Помогаем бренду звучать тепло и узнаваемо, чтобы на него подписывались по любви, а не ради разовых конкурсов.</p>
+        </article>
+        <article class="cm-card">
+          <span class="cm-num cr-ignore">02 · СПЕЦИАЛИЗАЦИЯ</span>
+          <h3>Три понятных направления работы</h3>
+          <p>Вместо длинного перечня второстепенных услуг фокусируемся на трёх сильных делах: SMM и комьюнити, спецпроекты, инфлюенс и UGC.</p>
+        </article>
+        <article class="cm-card">
+          <span class="cm-num cr-ignore">03 · ДОКАЗАТЕЛЬСТВО</span>
+          <h3>Живой почерк за цифрами охвата</h3>
+          <p>В каждом кейсе показываем не только показатели, но и конкретные решения стратегов, редакторов и арт-директоров.</p>
+        </article>
+        <article class="cm-card">
+          <span class="cm-num cr-ignore">04 · ПЕРВЫЙ ШАГ</span>
+          <h3>Предметный разбор до старта договора</h3>
+          <p>Вместо сухой анкеты предлагаем короткое знакомство и экспресс-разбор вашей категории и конкурентов за 3–5 дней.</p>
+        </article>
+      </div>
+      <div class="cp-divider cr-ignore">↓ Ниже — тексты главной страницы в логике варианта «Бережная пересборка» ↓</div>
+    </div>
+  </section>
+
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
       <a href="#top" class="brand-left" aria-label="Креативное агентство «Сёстры»">
@@ -1504,7 +1552,8 @@
   <script>
     (function () {
       const header = document.getElementById('siteHeader');
-      const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 40);
+      const heroEl = document.querySelector('.hero');
+      const onScroll = () => header.classList.toggle('scrolled', heroEl ? heroEl.getBoundingClientRect().bottom <= 80 : window.scrollY > 40);
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
 
@@ -1615,5 +1664,7 @@
       });
     })();
   </script>
+  <script src="./assets/js/firebase-config.js"></script>
+  <script src="./assets/js/copy-review.js"></script>
 </body>
 </html>

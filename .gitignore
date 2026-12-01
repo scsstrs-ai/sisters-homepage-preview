@@ -5,3 +5,9 @@
 ~$*
 .DS_Store
 Thumbs.db
+.firebase/
+.firebaserc
+firebase.json
+firestore.rules
+firestore.indexes.json
+*debug.log*

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Сёстры — 3 варианта новой главной страницы</title>
+  <title>Сёстры — согласование текстов и концепций</title>
   <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -55,10 +55,10 @@
     a { color: inherit; text-decoration: none; }
 
     .hub-bar {
-      height: 54px;
+      min-height: 52px;
       background: var(--wine-deep);
       border-bottom: 1px solid rgba(250, 247, 242, 0.14);
-      padding: 0 14px;
+      padding: 6px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -92,6 +92,9 @@
     }
     .variant-tabs::-webkit-scrollbar { display: none; }
     .v-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       padding: 6px 11px;
       border-radius: 999px;
       font-size: 12.5px;
@@ -111,41 +114,55 @@
       border-color: var(--ivory);
       font-weight: 600;
     }
+    .tab-badge {
+      display: none;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--wine);
+      color: var(--ivory);
+    }
+    .tab-badge.visible { display: inline-block; }
 
     .hub-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       flex-shrink: 0;
     }
-    .vp-group {
-      display: flex;
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
       background: rgba(250, 247, 242, 0.08);
-      border-radius: 999px;
-      padding: 3px;
-      border: 1px solid rgba(250, 247, 242, 0.14);
+      border: 1px solid rgba(250, 247, 242, 0.16);
+      color: #FDE68A;
+      white-space: nowrap;
     }
-    .vp-btn {
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 500;
-      color: rgba(250, 247, 242, 0.76);
-    }
-    .vp-btn.active {
-      background: var(--wine);
-      color: var(--ivory);
+    .sync-badge.cloud {
+      color: #86EFAC;
+      border-color: rgba(134, 239, 172, 0.35);
     }
     .hub-action {
-      padding: 7px 12px;
+      padding: 6px 10px;
       border-radius: 999px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       background: rgba(250, 247, 242, 0.12);
       border: 1px solid rgba(250, 247, 242, 0.22);
       white-space: nowrap;
     }
     .hub-action:hover { background: rgba(250, 247, 242, 0.22); }
+    .hub-action.active {
+      background: var(--ivory);
+      color: var(--wine-deep);
+      border-color: var(--ivory);
+    }
     .hub-action.primary {
       background: var(--wine);
       border-color: rgba(250, 247, 242, 0.3);
@@ -180,18 +197,11 @@
       transition: padding 0.2s ease, height 0.2s ease;
     }
     .stage-wrap.full-h { height: 100vh; }
-    .stage-wrap.framed { padding: 18px; }
     .preview-frame {
       width: 100%;
       height: 100%;
       border: 0;
       background: var(--ivory);
-      transition: width 0.25s ease, border-radius 0.25s ease;
-    }
-    .stage-wrap.framed .preview-frame {
-      border-radius: 22px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-      border: 6px solid #17080A;
     }
 
     /* Explanation & Plan Drawer */
@@ -308,9 +318,10 @@
       background: var(--paper);
     }
 
-    @media (max-width: 980px) {
-      .vp-group, .hub-logo { display: none; }
-      .hub-bar { padding: 0 12px; }
+    @media (max-width: 1320px) {
+      .sync-badge, .hub-logo { display: none; }
+      .hub-bar { flex-wrap: wrap; padding: 8px 12px; }
+      .stage-wrap { height: calc(100vh - 88px); }
     }
   </style>
 </head>
@@ -318,22 +329,31 @@
   <header class="hub-bar" id="hubBar">
     <div class="hub-left">
       <img src="./assets/img/logo-oval-ivory.svg" alt="Сёстры" class="hub-logo" />
-      <div class="variant-tabs" role="tablist" aria-label="Варианты главной страницы">
-        <button type="button" class="v-tab active" data-src="./variant-1-rebuild.html">1 · Бережная пересборка</button>
-        <button type="button" class="v-tab" data-src="./variant-2-atelier.html">2 · Авторский крафт</button>
-        <button type="button" class="v-tab" data-src="./variant-3-editorial.html">3 · Редакционный флагман</button>
+      <div class="variant-tabs" role="tablist" aria-label="Варианты концепции и текстов">
+        <button type="button" class="v-tab active" data-variant="v1" data-src="./variant-1-rebuild.html">
+          <span>1 · Бережная пересборка</span>
+          <span class="tab-badge" data-badge="v1">0</span>
+        </button>
+        <button type="button" class="v-tab" data-variant="v2" data-src="./variant-2-atelier.html">
+          <span>2 · Авторский крафт</span>
+          <span class="tab-badge" data-badge="v2">0</span>
+        </button>
+        <button type="button" class="v-tab" data-variant="v3" data-src="./variant-3-editorial.html">
+          <span>3 · Редакционный флагман</span>
+          <span class="tab-badge" data-badge="v3">0</span>
+        </button>
       </div>
     </div>
 
     <div class="hub-right">
-      <div class="vp-group" aria-label="Ширина просмотра">
-        <button type="button" class="vp-btn active" data-width="100%">Десктоп</button>
-        <button type="button" class="vp-btn" data-width="768px">Планшет 768</button>
-        <button type="button" class="vp-btn" data-width="390px">Мобильный 390</button>
-      </div>
-      <button type="button" class="hub-action primary" id="openNotes">Пояснение и план</button>
-      <a href="./variant-1-rebuild.html" target="_blank" rel="noopener" class="hub-action" id="openSeparate">Открыть отдельно ↗</a>
-      <button type="button" class="hub-action" id="hideBarBtn" title="Свернуть верхнюю панель">Скрыть панель</button>
+      <span class="sync-badge" id="syncBadge" title="Статус синхронизации с общим облаком">● Локально</span>
+      <button type="button" class="hub-action" id="authorBtn">👤 Имя</button>
+      <button type="button" class="hub-action active" id="modeToggleBtn">✏️ Правки: ВКЛ</button>
+      <button type="button" class="hub-action primary" id="openReviewDrawerBtn">💬 Правки (0)</button>
+      <button type="button" class="hub-action" id="exportSummaryBtn">📋 Сводка</button>
+      <button type="button" class="hub-action" id="openNotes">О концепциях</button>
+      <a href="./variant-1-rebuild.html" target="_blank" rel="noopener" class="hub-action" id="openSeparate" title="Открыть вариант в отдельной вкладке">Отдельно ↗</a>
+      <button type="button" class="hub-action" id="hideBarBtn" title="Свернуть верхнюю панель">Скрыть</button>
     </div>
   </header>
 
@@ -448,8 +468,24 @@
       const frame = document.getElementById('previewFrame');
       const openSeparate = document.getElementById('openSeparate');
       const vTabs = document.querySelectorAll('.v-tab');
-      const vpBtns = document.querySelectorAll('.vp-btn');
       const stageWrap = document.getElementById('stageWrap');
+      const syncBadge = document.getElementById('syncBadge');
+      const authorBtn = document.getElementById('authorBtn');
+      const modeToggleBtn = document.getElementById('modeToggleBtn');
+      const openReviewDrawerBtn = document.getElementById('openReviewDrawerBtn');
+      const exportSummaryBtn = document.getElementById('exportSummaryBtn');
+
+      let editMode = true;
+      let latestState = {
+        allBlocks: {},
+        allEvents: [],
+        authorName: (localStorage.getItem('sisters_reviewer_name') || '').trim()
+      };
+
+      function sendCmd(cmd, payload) {
+        if (!frame.contentWindow) return;
+        frame.contentWindow.postMessage({ type: 'cr:cmd', cmd, ...payload }, '*');
+      }
 
       vTabs.forEach((tab) => {
         tab.addEventListener('click', () => {
@@ -461,14 +497,103 @@
         });
       });
 
-      vpBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          vpBtns.forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-          const w = btn.dataset.width;
-          frame.style.width = w;
-          stageWrap.classList.toggle('framed', w !== '100%');
+      frame.addEventListener('load', () => {
+        sendCmd('setMode', { value: editMode });
+      });
+
+      modeToggleBtn.addEventListener('click', () => {
+        editMode = !editMode;
+        modeToggleBtn.textContent = editMode ? '✏️ Правки: ВКЛ' : '👁 Чтение';
+        modeToggleBtn.classList.toggle('active', editMode);
+        sendCmd('setMode', { value: editMode });
+      });
+
+      authorBtn.addEventListener('click', () => {
+        const cur = latestState.authorName || (localStorage.getItem('sisters_reviewer_name') || '').trim();
+        const next = prompt('Как подписывать ваши правки и комментарии?', cur);
+        if (next !== null) {
+          const clean = next.trim().slice(0, 60);
+          if (clean) localStorage.setItem('sisters_reviewer_name', clean);
+          latestState.authorName = clean;
+          authorBtn.textContent = '👤 ' + (clean || 'Имя');
+          sendCmd('setAuthor', { value: clean });
+        }
+      });
+
+      openReviewDrawerBtn.addEventListener('click', () => {
+        sendCmd('openDrawer', {});
+      });
+
+      exportSummaryBtn.addEventListener('click', async () => {
+        const names = {
+          v1: 'Вариант 1 · Бережная пересборка',
+          v2: 'Вариант 2 · Авторский крафт',
+          v3: 'Вариант 3 · Редакционный флагман'
+        };
+        const blocks = Object.values(latestState.allBlocks || {});
+        const events = latestState.allEvents || [];
+        const lines = ['# Сводка правок и комментариев к текстам сайта «Сёстры»', ''];
+        ['v1', 'v2', 'v3'].forEach((v) => {
+          const vBlocks = blocks.filter((b) => b && b.variant === v && b.isEdited);
+          const vComments = events.filter((e) => e && e.variant === v && e.type === 'comment');
+          if (!vBlocks.length && !vComments.length) return;
+          lines.push('## ' + names[v], '');
+          if (vBlocks.length) {
+            lines.push('### Правки текста (' + vBlocks.length + ')', '');
+            vBlocks.forEach((b, i) => {
+              lines.push(
+                `${i + 1}. **${b.sectionTitle || 'Раздел'}** (автор: ${b.updatedByName || 'коллега'})`,
+                `   - Было: ${b.originalText}`,
+                `   - Стало: ${b.currentText}`,
+                ''
+              );
+            });
+          }
+          if (vComments.length) {
+            lines.push('### Комментарии (' + vComments.length + ')', '');
+            vComments.forEach((c, i) => {
+              lines.push(
+                `${i + 1}. ${c.resolved ? '[Решено]' : '[Открыт]'} **${c.sectionTitle || 'Раздел'}** — *${c.authorName || 'коллега'}*: ${c.text}`,
+                ''
+              );
+            });
+          }
         });
+        if (lines.length <= 2) lines.push('Пока нет сохранённых правок или комментариев.');
+        const md = lines.join('\n');
+        try {
+          await navigator.clipboard.writeText(md);
+          exportSummaryBtn.textContent = '✓ Скопировано';
+          setTimeout(() => (exportSummaryBtn.textContent = '📋 Сводка'), 2000);
+        } catch (_) {
+          sendCmd('downloadMd', {});
+        }
+      });
+
+      window.addEventListener('message', (e) => {
+        const msg = e.data;
+        if (!msg || typeof msg !== 'object' || msg.type !== 'cr:state') return;
+        latestState = {
+          allBlocks: msg.allBlocks || {},
+          allEvents: msg.allEvents || [],
+          authorName: msg.authorName || ''
+        };
+        const isCloud = msg.syncMode === 'cloud';
+        syncBadge.textContent = isCloud ? '● Облако' : '● Локально';
+        syncBadge.classList.toggle('cloud', isCloud);
+        authorBtn.textContent = '👤 ' + (msg.authorName || 'Имя');
+
+        const byVar = msg.allStatsByVariant || {};
+        ['v1', 'v2', 'v3'].forEach((v) => {
+          const badge = document.querySelector(`[data-badge="${v}"]`);
+          const cnt = byVar[v] ? byVar[v].total : 0;
+          if (badge) {
+            badge.textContent = String(cnt);
+            badge.classList.toggle('visible', cnt > 0);
+          }
+        });
+        const totalAll = ['v1', 'v2', 'v3'].reduce((s, v) => s + (byVar[v] ? byVar[v].total : 0), 0);
+        openReviewDrawerBtn.textContent = `💬 Правки (${totalAll})`;
       });
 
       const hubBar = document.getElementById('hubBar');
