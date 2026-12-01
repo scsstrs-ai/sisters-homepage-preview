@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Креативное агентство «Сёстры» — Вариант 3: Редакционный флагман</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    @font-face {
+      font-family: 'TT Ricks';
+      src: url('./assets/fonts/TT_Ricks_Regular.woff') format('woff');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'TT Ricks';
+      src: url('./assets/fonts/TT_Ricks_Medium.woff') format('woff');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Onest Local';
+      src: url('./assets/fonts/Onest-Medium.woff') format('woff');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Onest Local';
+      src: url('./assets/fonts/Onest-SemiBold.woff') format('woff');
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --wine: #801E16;
+      --wine-hover: #64150F;
+      --wine-deep: #380C13;
+      --paper: #EBE3D7;
+      --ivory: #FAF7F2;
+      --white: #FFFFFF;
+      --ink: #212121;
+      --muted: #5C534C;
+      --line: rgba(33, 33, 33, 0.14);
+      --line-wine: rgba(128, 30, 22, 0.22);
+      --font-display: 'TT Ricks', Georgia, serif;
+      --font-sans: 'Onest Local', 'Onest', -apple-system, BlinkMacSystemFont, sans-serif;
+      --container: 1260px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    [id] { scroll-margin-top: 108px; }
+    body {
+      margin: 0;
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.54;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
+
+    .container {
+      width: min(var(--container), calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    /* Two-tier Editorial Masthead */
+    .masthead {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(250, 247, 242, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .masthead-top {
+      border-bottom: 1px solid var(--line);
+      padding: 7px 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .masthead-top-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .masthead-top-links {
+      display: flex;
+      gap: 18px;
+      font-weight: 500;
+    }
+    .masthead-top-links a:hover { color: var(--wine); }
+
+    .masthead-main {
+      padding: 13px 0;
+    }
+    .masthead-main-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .brand-left img { height: 28px; width: auto; }
+
+    .ed-nav {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+    .ed-nav a {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      transition: color 0.18s ease;
+    }
+    .ed-nav a span {
+      font-size: 11px;
+      color: var(--wine);
+      font-weight: 600;
+    }
+    .ed-nav a:hover { color: var(--wine); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 999px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-wine {
+      background: var(--wine);
+      color: var(--ivory);
+      padding: 11px 22px;
+      font-size: 13.5px;
+    }
+    .btn-wine:hover { background: var(--wine-hover); }
+    .btn-outline {
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      padding: 13px 24px;
+      font-size: 14.5px;
+    }
+    .btn-outline:hover { background: var(--ink); color: var(--ivory); }
+
+    .burger-btn {
+      display: none;
+      width: 40px; height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      align-items: center;
+      justify-content: center;
+    }
+    .mobile-sheet {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: var(--wine-deep);
+      color: var(--ivory);
+      padding: 26px 24px 36px;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .mobile-sheet.open { display: flex; }
+    .mobile-sheet nav { display: grid; gap: 16px; margin-top: 28px; }
+    .mobile-sheet nav a { font-family: var(--font-display); font-size: 32px; line-height: 1.1; }
+
+    /* HERO: Split Editorial Cover + Interactive Showcase */
+    .ed-hero {
+      border-bottom: 1px solid var(--line);
+      overflow-x: clip;
+    }
+    .ed-hero-split {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      min-height: 610px;
+    }
+    .ed-hero-left {
+      padding: 58px 44px 52px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--line);
+    }
+    .ed-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--wine);
+      margin-bottom: 18px;
+    }
+    .ed-h1 {
+      font-family: var(--font-display);
+      font-size: clamp(38px, 4.5vw, 58px);
+      font-weight: 400;
+      line-height: 1.04;
+      margin: 0 0 22px;
+      color: var(--ink);
+      max-width: 660px;
+    }
+    .ed-h1 span { color: var(--wine); }
+    .ed-lead {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 0 30px;
+    }
+    .ed-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Right Wine Interactive Showcase */
+    .ed-hero-right {
+      background: var(--wine);
+      color: var(--ivory);
+      padding: 36px 0 36px 36px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    /* Extend wine block right to edge on wide screens via pseudo-element */
+    .ed-hero-right::after {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0; left: 100%;
+      width: 50vw;
+      background: var(--wine);
+      pointer-events: none;
+    }
+    .showcase-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .showcase-label {
+      font-size: 11.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(250, 247, 242, 0.78);
+    }
+    .showcase-controls {
+      display: flex;
+      gap: 8px;
+    }
+    .sc-btn {
+      width: 34px; height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(250, 247, 242, 0.36);
+      color: var(--ivory);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      transition: background-color 0.18s ease;
+    }
+    .sc-btn:hover { background: rgba(250, 247, 242, 0.14); }
+    .showcase-stage {
+      background: var(--wine-deep);
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(250, 247, 242, 0.16);
+    }
+    .showcase-img-wrap {
+      aspect-ratio: 16 / 11;
+      overflow: hidden;
+      background: var(--paper);
+    }
+    .showcase-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .showcase-caption {
+      padding: 18px 20px;
+    }
+    .showcase-caption .sc-metric {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--paper);
+      margin-bottom: 4px;
+    }
+    .showcase-caption h3 {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 400;
+      margin: 0 0 4px;
+    }
+    .showcase-caption p {
+      margin: 0;
+      font-size: 13.5px;
+      color: rgba(250, 247, 242, 0.82);
+    }
+    .showcase-dots {
+      display: flex;
+      gap: 6px;
+      margin-top: 14px;
+    }
+    .sc-dot {
+      height: 4px;
+      flex: 1;
+      border-radius: 99px;
+      background: rgba(250, 247, 242, 0.25);
+      transition: background-color 0.2s ease;
+    }
+    .sc-dot.active { background: var(--ivory); }
+
+    /* Architectural Proof Bar */
+    .proof-bar {
+      background: var(--white);
+      border-top: 1px solid var(--line);
+    }
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .proof-cell {
+      padding: 22px 24px;
+      border-right: 1px solid var(--line);
+    }
+    .proof-cell:first-child { padding-left: 0; }
+    .proof-cell:last-child { border-right: 0; }
+    .proof-cell strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 400;
+      color: var(--wine);
+      line-height: 1.05;
+      margin-bottom: 4px;
+    }
+    .proof-cell span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Section 2: Flagship Matrix (Accordion Rows) */
+    .matrix-section {
+      padding: 84px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 38px;
+    }
+    .sec-title {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 3.6vw, 48px);
+      font-weight: 400;
+      line-height: 1.06;
+      margin: 0;
+    }
+    .matrix-list {
+      border-top: 1px solid var(--line);
+    }
+    .matrix-row {
+      border-bottom: 1px solid var(--line);
+      transition: background-color 0.2s ease;
+    }
+    .matrix-trigger {
+      width: 100%;
+      text-align: left;
+      padding: 26px 0;
+      display: grid;
+      grid-template-columns: 90px 1fr 1.2fr 120px;
+      gap: 20px;
+      align-items: center;
+    }
+    .m-num {
+      font-family: var(--font-display);
+      font-size: 38px;
+      color: rgba(128, 30, 22, 0.34);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+      line-height: 1;
+      transition: color 0.2s ease;
+    }
+    .matrix-row.open .m-num, .matrix-trigger:hover .m-num { color: var(--wine); }
+    .m-title {
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 400;
+    }
+    .m-brief {
+      font-size: 15px;
+      color: var(--muted);
+    }
+    .m-toggle {
+      justify-self: end;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--wine);
+    }
+    .matrix-row.open .m-toggle {
+      background: var(--wine);
+      color: var(--ivory);
+      border-color: var(--wine);
+    }
+    .matrix-body {
+      display: none;
+      padding: 0 0 30px 90px;
+    }
+    .matrix-row.open .matrix-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr 0.75fr;
+      gap: 26px;
+      align-items: start;
+    }
+    .m-col h4 {
+      margin: 0 0 8px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--wine);
+    }
+    .m-col p, .m-col ul {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+    .m-col ul { padding-left: 18px; display: grid; gap: 6px; }
+    .m-proof-box {
+      background: var(--paper);
+      padding: 18px;
+      border-radius: 14px;
+    }
+    .m-proof-box strong {
+      display: block;
+      font-size: 14px;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .ecosystem-grid {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .eco-card {
+      background: var(--paper);
+      border-radius: 14px;
+      padding: 18px 20px;
+      border: 1px solid rgba(56, 12, 19, 0.08);
+    }
+    .eco-card strong {
+      display: block;
+      font-size: 15px;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .eco-card span {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Section 3: Asymmetric Case Grid with Live Filters */
+    .ed-cases {
+      padding: 84px 0;
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+    }
+    .case-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .cf-btn {
+      padding: 9px 17px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--muted);
+      background: var(--ivory);
+      transition: all 0.18s ease;
+    }
+    .cf-btn.active, .cf-btn:hover {
+      background: var(--wine);
+      color: var(--ivory);
+      border-color: var(--wine);
+    }
+    .ed-case-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+    }
+    .ed-case-card {
+      grid-column: span 4;
+      background: var(--ivory);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .ed-case-card.wide { grid-column: span 6; }
+    .ed-case-card.full {
+      grid-column: span 12;
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      align-items: stretch;
+    }
+    .ed-case-card.full .ed-case-img { aspect-ratio: auto; min-height: 280px; }
+    .ed-case-card.hidden { display: none; }
+    .ed-case-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 40px rgba(56, 12, 19, 0.09);
+    }
+    .ed-case-img {
+      aspect-ratio: 16 / 10.5;
+      background: var(--paper);
+      overflow: hidden;
+      position: relative;
+    }
+    .ed-case-card.wide .ed-case-img { aspect-ratio: 16 / 9.4; }
+    .ed-case-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .ed-case-body {
+      padding: 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .ed-case-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--wine);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .ed-case-body h3 {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 400;
+      line-height: 1.12;
+      margin: 0 0 8px;
+    }
+    .ed-case-body p {
+      margin: 0 0 14px;
+      font-size: 14.5px;
+      color: var(--muted);
+      flex: 1;
+    }
+    .ed-case-team {
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .ed-case-team strong { color: var(--wine); }
+
+    /* Section 4: Mature Partnership Principles + Awards (Wine Deep Band) */
+    .ed-principles {
+      background: var(--wine);
+      color: var(--ivory);
+      padding: 88px 0;
+    }
+    .principles-split {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 52px;
+      align-items: start;
+    }
+    .principles-sticky {
+      position: sticky;
+      top: 120px;
+    }
+    .principles-sticky h2 {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 3.6vw, 48px);
+      font-weight: 400;
+      line-height: 1.07;
+      margin: 0 0 18px;
+    }
+    .principles-sticky p {
+      color: rgba(250, 247, 242, 0.88);
+      font-size: 16px;
+      margin: 0 0 24px;
+    }
+    .award-pills {
+      display: grid;
+      gap: 10px;
+    }
+    .award-pill {
+      background: rgba(56, 12, 19, 0.44);
+      border: 1px solid rgba(250, 247, 242, 0.18);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .award-pill strong {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--paper);
+    }
+    .award-pill span {
+      font-size: 13px;
+      color: rgba(250, 247, 242, 0.82);
+      text-align: right;
+    }
+
+    .principles-cards {
+      display: grid;
+      gap: 16px;
+    }
+    .p-card {
+      background: var(--wine-deep);
+      border: 1px solid rgba(250, 247, 242, 0.14);
+      border-radius: 18px;
+      padding: 26px 28px;
+    }
+    .p-card .p-tag {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--paper);
+      opacity: 0.78;
+      margin-bottom: 8px;
+    }
+    .p-card h3 {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 400;
+      margin: 0 0 8px;
+    }
+    .p-card p {
+      margin: 0;
+      font-size: 15px;
+      color: rgba(250, 247, 242, 0.84);
+    }
+
+    /* Section 5: Client Matrix + 5-Day Onboarding Brief */
+    .ed-clients-brief {
+      background: var(--paper);
+      padding: 84px 0;
+    }
+    .client-matrix {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line-wine);
+      border-left: 1px solid var(--line-wine);
+      background: var(--ivory);
+      margin: 30px 0 60px;
+    }
+    .cm-cell {
+      padding: 24px;
+      border-right: 1px solid var(--line-wine);
+      border-bottom: 1px solid var(--line-wine);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .cm-cell img {
+      max-height: 24px;
+      max-width: 125px;
+      object-fit: contain;
+    }
+    .cm-cell span {
+      font-size: 12.5px;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .brief-grid {
+      background: var(--ivory);
+      border: 1px solid var(--line-wine);
+      border-radius: 26px;
+      padding: 42px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 44px;
+      align-items: start;
+    }
+    .timeline-5d {
+      display: grid;
+      gap: 14px;
+      margin-top: 22px;
+    }
+    .t5-step {
+      display: grid;
+      grid-template-columns: 84px 1fr;
+      gap: 14px;
+      padding: 14px 16px;
+      background: var(--paper);
+      border-radius: 14px;
+    }
+    .t5-day {
+      font-family: var(--font-display);
+      font-size: 20px;
+      color: var(--wine);
+    }
+    .t5-step strong { display: block; font-size: 14.5px; margin-bottom: 2px; }
+    .t5-step span { font-size: 13.5px; color: var(--muted); }
+
+    .brief-form {
+      display: grid;
+      gap: 13px;
+    }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .chip-btn.active {
+      background: var(--wine);
+      color: var(--ivory);
+      border-color: var(--wine);
+    }
+    .input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(33, 33, 33, 0.16);
+      background: var(--white);
+      font: inherit;
+      font-size: 14.5px;
+    }
+    .input:focus {
+      outline: none;
+      border-color: var(--wine);
+      box-shadow: 0 0 0 3px rgba(128, 30, 22, 0.12);
+    }
+    .brief-success {
+      display: none;
+      padding: 26px;
+      background: var(--paper);
+      border-radius: 16px;
+      text-align: center;
+    }
+    .brief-success.open { display: block; }
+    .cases-end-bar {
+      margin-top: 26px;
+      padding: 20px 24px;
+      background: var(--ivory);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .coop-hr-box {
+      margin-top: 20px;
+      padding: 16px 20px;
+      background: var(--ivory);
+      border: 1px dashed rgba(128, 30, 22, 0.28);
+      border-radius: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13.5px;
+    }
+    .field-lbl {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .pdn-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .pdn-check input {
+      margin-top: 3px;
+      accent-color: var(--wine);
+      flex-shrink: 0;
+    }
+    .pdn-check a {
+      color: var(--wine);
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    .ed-footer {
+      background: var(--wine-deep);
+      color: var(--ivory);
+      padding: 50px 0 32px;
+    }
+    .footer-cols {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 30px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(250, 247, 242, 0.14);
+    }
+    .footer-cols h4 {
+      margin: 0 0 12px;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: rgba(250, 247, 242, 0.58);
+    }
+    .f-list { display: grid; gap: 8px; font-size: 14.5px; }
+    .f-list a:hover { text-decoration: underline; }
+    .footer-bar {
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12.5px;
+      color: rgba(250, 247, 242, 0.62);
+    }
+
+    /* Modal */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(33, 18, 18, 0.56);
+      backdrop-filter: blur(4px);
+      padding: 20px;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      width: min(490px, 100%);
+      background: var(--ivory);
+      border-radius: 22px;
+      padding: 28px;
+      position: relative;
+    }
+    .modal-x {
+      position: absolute;
+      top: 16px; right: 16px;
+      width: 34px; height: 34px;
+      border-radius: 999px;
+      background: var(--paper);
+      display: grid;
+      place-items: center;
+    }
+
+    @media (max-width: 1060px) {
+      .ed-hero-split, .principles-split, .brief-grid { grid-template-columns: 1fr; }
+      .ed-hero-left { padding: 40px 0; border-right: 0; }
+      .ed-hero-right { padding: 28px; border-radius: 22px; margin-bottom: 24px; }
+      .ed-hero-right::after { display: none; }
+      .principles-sticky { position: static; }
+      .matrix-trigger { grid-template-columns: 56px 1fr; gap: 10px; }
+      .m-brief, .m-toggle { grid-column: 2; justify-self: start; }
+      .matrix-row.open .matrix-body { grid-template-columns: 1fr; padding-left: 0; }
+      .ed-case-card, .ed-case-card.wide { grid-column: span 6; }
+      .ed-case-card.full { grid-column: span 12; grid-template-columns: 1fr; }
+      .ecosystem-grid, .proof-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 860px) {
+      .masthead-top, .ed-nav, .masthead-main .btn-wine { display: none; }
+      .burger-btn { display: inline-flex; }
+      .client-matrix, .footer-cols { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .container { width: calc(100% - 32px); }
+      .ed-case-card, .ed-case-card.wide { grid-column: span 12; }
+      .ecosystem-grid, .proof-grid { grid-template-columns: 1fr; }
+      .proof-cell { padding: 16px 0; border-right: 0; border-bottom: 1px solid var(--line); }
+      .brief-grid { padding: 24px 18px; }
+      .t5-step { grid-template-columns: 1fr; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-top">
+      <div class="container masthead-top-inner">
+        <span>Креативное агентство «Сёстры» · Работаем с брендами с 2017 года · Средний срок контракта — 2+ года</span>
+        <div class="masthead-top-links">
+          <a href="https://drive.google.com/file/d/1VAwCf9RfhMiAAys_fpfehHnyWE8hgiDJ/view?usp=sharing" target="_blank" rel="noopener">Портфолио PDF</a>
+          <a href="https://t.me/sistersagency" target="_blank" rel="noopener">Telegram @sistersagency</a>
+        </div>
+      </div>
+    </div>
+    <div class="masthead-main">
+      <div class="container masthead-main-inner">
+        <a href="#top" class="brand-left" aria-label="Сёстры — главная">
+          <img src="./assets/img/logo-oval-wine.svg" alt="Сёстры" />
+        </a>
+        <nav class="ed-nav" aria-label="Разделы сайта">
+          <a href="#services"><span>01</span> Услуги</a>
+          <a href="#cases"><span>02</span> Кейсы</a>
+          <a href="#principles"><span>03</span> Принципы</a>
+          <a href="#cooperation"><span>04</span> Сотрудничество</a>
+          <a href="#contacts"><span>05</span> Контакты</a>
+        </nav>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <button type="button" class="btn btn-wine" data-open-modal>Обсудить задачу</button>
+          <button type="button" class="burger-btn" id="burgerBtn" aria-label="Меню">☰</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-sheet" id="mobileSheet">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <img src="./assets/img/logo-oval-ivory.svg" alt="Сёстры" style="height:28px;" />
+      <button type="button" id="closeSheet" style="font-size:24px;color:var(--ivory);">✕</button>
+    </div>
+    <nav>
+      <a href="#services" class="s-link">Услуги</a>
+      <a href="#cases" class="s-link">Кейсы</a>
+      <a href="#principles" class="s-link">Принципы</a>
+      <a href="#cooperation" class="s-link">Сотрудничество</a>
+      <a href="#contacts" class="s-link">Контакты</a>
+    </nav>
+    <button type="button" class="btn" style="background:var(--ivory);color:var(--wine);padding:14px;width:100%;" data-open-modal>Обсудить задачу</button>
+  </div>
+
+  <main id="top">
+    <!-- SPLIT EDITORIAL HERO -->
+    <section class="ed-hero">
+      <div class="container">
+        <div class="ed-hero-split">
+          <div class="ed-hero-left">
+            <div>
+              <div class="ed-kicker">Креативное агентство для потребительских брендов</div>
+              <h1 class="ed-h1">
+                Состав и упаковку легко повторить. <span>Характер бренда</span> и доверие людей — нет.
+              </h1>
+              <p class="ed-lead">
+                Помогаем брендам звучать своим голосом и выигрывать выбор покупателя ещё до полки. Три ключевых направления — SMM, спецпроекты, инфлюенс и UGC — с погружением команды в продукт и прозрачной отдачей.
+              </p>
+              <div class="ed-hero-actions">
+                <button type="button" class="btn btn-wine" style="padding:14px 28px;font-size:15px;" data-open-modal>Обсудить проект</button>
+                <a href="#cases" class="btn btn-outline">Смотреть избранные кейсы</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="ed-hero-right">
+            <div class="showcase-head">
+              <span class="showcase-label">Витрина проектов · <span id="scCounter">01 / 04</span></span>
+              <div class="showcase-controls">
+                <button type="button" class="sc-btn" id="scPrev" aria-label="Предыдущий кейс">←</button>
+                <button type="button" class="sc-btn" id="scNext" aria-label="Следующий кейс">→</button>
+              </div>
+            </div>
+            <div class="showcase-stage">
+              <div class="showcase-img-wrap">
+                <img id="scImg" src="./assets/img/case-lovegen.png" alt="Love Generation" />
+              </div>
+              <div class="showcase-caption">
+                <div class="sc-metric" id="scMetric">22,9 млн показов за 6 месяцев · SMM и UGC</div>
+                <h3 id="scTitle">Love Generation</h3>
+                <p id="scDesc">Вывели марку декоративной косметики в инфополе поколения Z с нуля, собрали клуб авторов и поддержали выездные бьюти-корнеры.</p>
+              </div>
+            </div>
+            <div class="showcase-dots" id="scDots">
+              <span class="sc-dot active"></span>
+              <span class="sc-dot"></span>
+              <span class="sc-dot"></span>
+              <span class="sc-dot"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proof-bar">
+        <div class="container proof-grid">
+          <div class="proof-cell">
+            <strong>2+ года</strong>
+            <span>средняя длительность партнёрства с брендом</span>
+          </div>
+          <div class="proof-cell">
+            <strong>22,9 млн</strong>
+            <span>показов за полгода при запуске бьюти-бренда с нуля</span>
+          </div>
+          <div class="proof-cell">
+            <strong>200+ авторов</strong>
+            <span>собственная база проверенных UGC-креаторов</span>
+          </div>
+          <div class="proof-cell">
+            <strong>WDA ’25 &amp; G8</strong>
+            <span>1-е место Workspace Digital Awards и Золото G8</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLAGSHIP SERVICES MATRIX -->
+    <section class="matrix-section" id="services">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="ed-kicker">Специализация</div>
+            <h2 class="sec-title">Три направления, в которых мы держим планку</h2>
+          </div>
+          <p style="max-width:420px;color:var(--muted);margin:0;font-size:15px;">
+            Нажмите на любое направление, чтобы увидеть состав работы, бизнес-задачу и релевантный результат.
+          </p>
+        </div>
+
+        <div class="matrix-list">
+          <div class="matrix-row open">
+            <button type="button" class="matrix-trigger">
+              <span class="m-num">01</span>
+              <span class="m-title">SMM и комьюнити</span>
+              <span class="m-brief">Системные соцсети, которые формируют привязанность к бренду между покупками</span>
+              <span class="m-toggle">Свернуть</span>
+            </button>
+            <div class="matrix-body">
+              <div class="m-col">
+                <h4>Бизнес-задача</h4>
+                <p>Сделать так, чтобы покупатель узнавал характер бренда и выбирал его на полке без бесконечных скидок. Подходит как для федеральных запусков, так и для долгой системной работы.</p>
+              </div>
+              <div class="m-col">
+                <h4>Что делаем</h4>
+                <ul>
+                  <li>Исследование полки, отзывов и интонации конкурентов</li>
+                  <li>Визуальный код, рубрики и регулярный выпуск контента</li>
+                  <li>Вовлекающее комьюнити и живой диалог в комментариях</li>
+                </ul>
+              </div>
+              <div class="m-proof-box">
+                <strong>Ориентир: Lapochka и Nume</strong>
+                <span style="font-size:13.5px;color:var(--muted);display:block;margin-bottom:12px;">Lapochka — 4+ года партнёрства и 1 000+ точек в ритейле; Nume — +10 000 подписчиков за первые 3 месяца запуска.</span>
+                <button type="button" class="btn btn-wine" style="padding:9px 16px;font-size:13px;" data-open-modal="SMM">Запросить подход →</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="matrix-row">
+            <button type="button" class="matrix-trigger">
+              <span class="m-num">02</span>
+              <span class="m-title">Спецпроекты</span>
+              <span class="m-brief">Коллаборации, анимация, игры и инфоповоды под ключ</span>
+              <span class="m-toggle">Подробнее</span>
+            </button>
+            <div class="matrix-body">
+              <div class="m-col">
+                <h4>Бизнес-задача</h4>
+                <p>Пробить баннерную слепоту, превратить сложную продуктовую задачу в понятный сюжет или продлить федеральную рекламную кампанию в соцсетях и медиа.</p>
+              </div>
+              <div class="m-col">
+                <h4>Что делаем</h4>
+                <ul>
+                  <li>Концепция, сценарий и продюсирование от идеи до релиза</li>
+                  <li>Мультсериалы, стикерпаки, чат-боты и кросс-промо с партнёрами</li>
+                  <li>Связка онлайн-активаций с офлайн-точками продаж</li>
+                </ul>
+              </div>
+              <div class="m-proof-box">
+                <strong>Ориентир: VIPS и ВкусВилл</strong>
+                <span style="font-size:13.5px;color:var(--muted);display:block;margin-bottom:12px;">1,4 млн+ показов, +32% к ERR и Золото G8 за продление ТВ-кампании VIPS в социальных сетях.</span>
+                <button type="button" class="btn btn-wine" style="padding:9px 16px;font-size:13px;" data-open-modal="Спецпроекты">Обсудить спецпроект →</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="matrix-row">
+            <button type="button" class="matrix-trigger">
+              <span class="m-num">03</span>
+              <span class="m-title">Инфлюенс и UGC</span>
+              <span class="m-brief">Нативные интеграции и регулярный UGC-контент от 200+ креаторов</span>
+              <span class="m-toggle">Подробнее</span>
+            </button>
+            <div class="matrix-body">
+              <div class="m-col">
+                <h4>Бизнес-задача</h4>
+                <p>Получить доверие аудитории через искренние рекомендации и быстро масштабировать выпуск нативных роликов для рилсов, карточек маркетплейсов и перформанса.</p>
+              </div>
+              <div class="m-col">
+                <h4>Что делаем</h4>
+                <ul>
+                  <li>Отбор авторов по совпадению ценностей и вовлечённости, а не по накруткам</li>
+                  <li>Индивидуальные сценарии, которые звучат естественно в речи блогера</li>
+                  <li>Замер охватов, переходов и стоимости целевого контакта</li>
+                </ul>
+              </div>
+              <div class="m-proof-box">
+                <strong>Ориентир: Love Generation и МИФ</strong>
+                <span style="font-size:13.5px;color:var(--muted);display:block;margin-bottom:12px;">22,9 млн показов за полгода для Love Generation на связке SMM и инфлюенс-маркетинга.</span>
+                <button type="button" class="btn btn-wine" style="padding:9px 16px;font-size:13px;" data-open-modal="Инфлюенс и UGC">Подобрать авторов →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ecosystem-grid">
+          <div class="eco-card">
+            <strong>Полевые исследования и стратегия</strong>
+            <span>Позиционирование и большая идея на основе разговоров с покупателями</span>
+          </div>
+          <div class="eco-card">
+            <strong>Брендинг и упаковка</strong>
+            <span>Нейминг и дизайн этикетки, которые заметны на полке среди конкурентов</span>
+          </div>
+          <div class="eco-card">
+            <strong>Фото, видео и анимация</strong>
+            <span>Собственное продюсирование съёмок, 2D/3D-анимации и моушна</span>
+          </div>
+          <div class="eco-card">
+            <strong>Промо-сайты и лендинги</strong>
+            <span>Быстрые точки входа под запуски и дистрибуцию (опыт ТОП-100 Тильды)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ASYMMETRIC CASES WITH FILTER -->
+    <section class="ed-cases" id="cases">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="ed-kicker">Портфолио</div>
+            <h2 class="sec-title">Проекты с измеримым эффектом</h2>
+          </div>
+          <div class="case-filters" role="tablist">
+            <button type="button" class="cf-btn active" data-filter="all">Все проекты (6)</button>
+            <button type="button" class="cf-btn" data-filter="smm">SMM</button>
+            <button type="button" class="cf-btn" data-filter="spec">Спецпроекты</button>
+            <button type="button" class="cf-btn" data-filter="ugc">Инфлюенс и UGC</button>
+          </div>
+        </div>
+
+        <div class="ed-case-grid">
+          <article class="ed-case-card wide" data-tags="smm ugc spec">
+            <div class="ed-case-img"><img src="./assets/img/case-lovegen.png" alt="Love Generation" /></div>
+            <div class="ed-case-body">
+              <div class="ed-case-top"><span>Красота · SMM · UGC · Спецпроекты</span><span>22,9 млн показов</span></div>
+              <h3>Love Generation: запуск бьюти-бренда с нуля</h3>
+              <p>Собрали соцсети и клуб авторов <em>Love Generation Girls</em> (20+ креаторов), выпустили кастомный эмодзи-пак с тушами Empathy и Happiness (256% выполнения плана по упоминаниям) и поддержали выездные бьюти-корнеры: 17 млн показов в ВК, 4,9 млн в IG* и 1 млн+ в TT.</p>
+              <div class="ed-case-team"><strong>Вклад команды:</strong> ручной кастинг Gen-Z авторов и живые съёмочные тесты до запуска.</div>
+            </div>
+          </article>
+
+          <article class="ed-case-card wide" data-tags="smm spec ugc">
+            <div class="ed-case-img"><img src="./assets/img/case-lapochka.png" alt="Lapochka" /></div>
+            <div class="ed-case-body">
+              <div class="ed-case-top"><span>Напитки · 4+ года работы</span><span>1 000+ точек РФ</span></div>
+              <h3>Lapochka: от локального крафта до федеральных сетей</h3>
+              <p>Выстроили экосистему в соцсетях, сняли мультсериал про наклейки QR (700 тыс.+ просмотров, +1 600 подписчиков и 1-е место Workspace Digital Awards 2025), за 2 дня проанимировали ролик к коллаборации с «Союзмультфильмом» и запустили сайт в ТОП-100 Тильды.</p>
+              <div class="ed-case-team"><strong>Вклад команды:</strong> разбор реальных жалоб с маркетплейсов и сценарии с теплотой вместо оправданий.</div>
+            </div>
+          </article>
+
+          <article class="ed-case-card" data-tags="smm">
+            <div class="ed-case-img"><img src="./assets/img/case-nume.jpg" alt="Nume × Lamoda" /></div>
+            <div class="ed-case-body">
+              <div class="ed-case-top"><span>Мода · SMM с нуля</span><span>+10 000 за 3 мес.</span></div>
+              <h3>Nume: запуск соцсетей нового бренда Lamoda</h3>
+              <p>В партнёрстве с Trend Surfers запустили соцсети собственной марки Lamoda с нуля на платформе «игривой элегантности» — выстроили визуальный код, редакционные рубрики и собрали +10 000 подписчиков за первые 3 месяца.</p>
+              <div class="ed-case-team"><strong>Вклад команды:</strong> арт-дирекшн первых съёмок и спокойная тональность бренда.</div>
+            </div>
+          </article>
+
+          <article class="ed-case-card" data-tags="smm spec">
+            <div class="ed-case-img"><img src="./assets/img/case-vips.png" alt="VIPS" /></div>
+            <div class="ed-case-body">
+              <div class="ed-case-top"><span>Напитки · Спецпроект</span><span>Золото G8 · 1,4 млн+</span></div>
+              <h3>VIPS: продление ТВ-кампании в соцсетях</h3>
+              <p>Превратили соцсети газировки в ироничную картинную галерею с нейросетевыми квестами и коллажами: 1,4 млн+ показов в ВК при цене старта просмотра 0,05 ₽, +32% к ERR и победа на G8 в номинации «Отлетевший SMM».</p>
+              <div class="ed-case-team"><strong>Вклад команды:</strong> серия ручных коллажей и ирония на основе классической живописи.</div>
+            </div>
+          </article>
+
+          <article class="ed-case-card" data-tags="ugc smm">
+            <div class="ed-case-img"><img src="./assets/img/case-konfitery.png" alt="Ура, Кондитеры!" /></div>
+            <div class="ed-case-body">
+              <div class="ed-case-top"><span>FMCG · Контент и UGC</span><span>ERV 5,6% · рост ×2</span></div>
+              <h3>Ура, Кондитеры!: смена пачки и ролики без логотипа</h3>
+              <p>Запустили серию тёплых «безлоготипных» роликов с постоянной героиней под переход упаковки в цвет Тиффани и перехватывали вопросы «где купить?» ссылками на Ozon и WB — ERV 5,6% и рост базы подписчиков в 2 раза за месяц.</p>
+              <div class="ed-case-team"><strong>Вклад команды:</strong> бытовые сценарии, чтобы покупатели безошибочно узнавали новую пачку.</div>
+            </div>
+          </article>
+
+          <article class="ed-case-card full" data-tags="spec smm">
+            <div class="ed-case-img"><img src="./assets/img/fmcg-shelf.png" alt="Степь и Ветер, Concept и Ягод Сок — упаковка и отстройка на полке" /></div>
+            <div class="ed-case-body">
+              <div class="ed-case-top"><span>Брендинг и полка · Спецпроекты и SMM</span><span>Шортлист «1Й»</span></div>
+              <h3>Степь и Ветер, Concept и «Ягод Сок»: исследования, ребрендинг и отстройка на полке</h3>
+              <p>Проводили полевые исследования категории и обновляли дизайн упаковки, чтобы продукты выделялись на полке без скидок: от безалкогольного чая «Степь и Ветер» с отстройкой от медоварни до морса «Ягод Сок» (шортлист фестиваля «1Й»).</p>
+              <div class="ed-case-team"><strong>Вклад команды:</strong> интервью с покупателями, аудит полки и отстройка от смежных линеек.</div>
+            </div>
+          </article>
+        </div>
+
+        <div class="cases-end-bar">
+          <div>
+            <strong style="display:block;font-size:15px;">Нужны кейсы по вашей категории?</strong>
+            <span style="font-size:13.5px;color:var(--muted);">В портфеле агентства 30+ проектов для FMCG, фэшн, бьюти и ритейла.</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a href="https://www.behance.net/sisters_team" target="_blank" rel="noopener" class="btn btn-outline">Все 30+ кейсов на Behance ↗</a>
+            <button type="button" class="btn btn-wine" data-open-modal="Комплекс">Запросить подборку кейсов</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRINCIPLES + AWARDS -->
+    <section class="ed-principles" id="principles">
+      <div class="container principles-split">
+        <div class="principles-sticky">
+          <div class="ed-kicker" style="color:var(--paper);">Принципы партнёрства</div>
+          <h2>Спокойная уверенность вместо громких лозунгов</h2>
+          <p>
+            Мы растём вместе с клиентами, потому что бережём и бизнес-смысл, и человеческое отношение. За каждым проектом в «Сёстрах» стоят конкретные авторы, которым важно качество результата.
+          </p>
+          <div class="award-pills">
+            <div class="award-pill">
+              <strong>1-е место · 2025</strong>
+              <span>Workspace Digital Awards · «Контент-маркетинг» (Lapochka)</span>
+            </div>
+            <div class="award-pill">
+              <strong>23 место · 2025</strong>
+              <span>Рейтинг Рунета · «SMM-агентства»</span>
+            </div>
+            <div class="award-pill">
+              <strong>Золото G8 &amp; Шортлист «1Й»</strong>
+              <span>«Отлетевший SMM» (VIPS) и разработка бренда «Ягод Сок»</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="principles-cards">
+          <article class="p-card">
+            <div class="p-tag">01 · Диалог на равных</div>
+            <h3>Никакой суеты и уступок вопреки смыслу</h3>
+            <p>Говорим на языке бизнес-задач, честно обозначаем риски и аргументируем каждую креативную идею наблюдениями за рынком.</p>
+          </article>
+          <article class="p-card">
+            <div class="p-tag">02 · Вдумчивое погружение</div>
+            <h3>Сначала изучаем продукт и покупателя</h3>
+            <p>Прежде чем писать посты или звать блогеров, разговариваем с отделом продаж, читаем отзывы и смотрим полку рядом с конкурентами.</p>
+          </article>
+          <article class="p-card">
+            <div class="p-tag">03 · Бережная среда внутри</div>
+            <h3>Собираем команду под сильные стороны</h3>
+            <p>Гибко подбираем авторов под задачу так, чтобы каждый вносил свой почерк — и направляем энергию команды в результат, а не в бюрократию.</p>
+          </article>
+          <article class="p-card">
+            <div class="p-tag">04 · Ответственность за финал</div>
+            <h3>Один контур от стратегии до релиза</h3>
+            <p>Берём под ключ все этапы выбранного направления: клиенту не нужно связывать подрядчиков и заново объяснять суть бренда.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLIENT MATRIX + 5-DAY CONCIERGE BRIEF -->
+    <section class="ed-clients-brief" id="clients">
+      <div class="container">
+        <div class="ed-kicker">Клиенты агентства</div>
+        <h2 class="sec-title">Опыт в FMCG, моде, бьюти и сервисах</h2>
+
+        <div class="client-matrix">
+          <div class="cm-cell"><img src="./assets/img/clients/vkusvill.svg" alt="ВкусВилл" /><span>Стикерпак «Сгоряча» и маскоты</span></div>
+          <div class="cm-cell"><img src="./assets/img/clients/lovegen.svg" alt="Love Generation" /><span>22,9 млн показов · SMM и UGC</span></div>
+          <div class="cm-cell"><img src="./assets/img/clients/lapochka.svg" alt="Lapochka" /><span>4+ года SMM · 1-е место WDA ’25</span></div>
+          <div class="cm-cell"><img src="./assets/img/clients/nume.svg" alt="Nume" /><span>SMM с нуля · +10 000 за 3 мес.</span></div>
+          <div class="cm-cell"><img src="./assets/img/clients/mif.svg" alt="МИФ" /><span>Инфлюенс · книжный маркет</span></div>
+          <div class="cm-cell"><img src="./assets/img/clients/aviasales.svg" alt="Aviasales" /><span>Тревел-рилсы «Короче» в ЕКБ</span></div>
+          <div class="cm-cell"><img src="./assets/img/clients/vips.svg" alt="VIPS" /><span>1,4 млн+ показов · Золото G8</span></div>
+          <div class="cm-cell"><img src="./assets/img/clients/stepiveter.svg" alt="Степь и Ветер" /><span>Исследование и упаковка</span></div>
+          <div class="cm-cell"><img src="./assets/img/clients/deephouse.svg" alt="DeepHouse" /><span>SMM-стратегия и продакшн</span></div>
+        </div>
+
+        <div class="brief-grid" id="cooperation">
+          <div>
+            <div class="ed-kicker">Сотрудничество</div>
+            <h2 class="sec-title" style="font-size:clamp(28px,3vw,40px);">Первая встреча — уже с фактурой по вашему рынку</h2>
+            <p style="color:var(--muted);margin:12px 0 0;">
+              Первый ответ — в течение 1 рабочего дня; за 3–5 дней подготовим предметный разбор категории вместо общей презентации.
+            </p>
+            <div class="timeline-5d">
+              <div class="t5-step">
+                <div class="t5-day">День 1</div>
+                <div><strong>Короткое знакомство</strong><span>Отвечаем за 1 рабочий день, уточняем цели, аудиторию, ограничения и сроки.</span></div>
+              </div>
+              <div class="t5-step">
+                <div class="t5-day">День 2–4</div>
+                <div><strong>Полевой аудит категории</strong><span>Смотрим ваши текущие каналы, 3–5 ключевых конкурентов и реальные отзывы покупателей.</span></div>
+              </div>
+              <div class="t5-step">
+                <div class="t5-day">День 5</div>
+                <div><strong>Встреча с предложением</strong><span>Приносим первые направления идей, состав команды и прозрачную смету.</span></div>
+              </div>
+            </div>
+            <div class="coop-hr-box">
+              <span><strong>Авторам, дизайнерам и проджектам:</strong> собираем команды под сильные стороны каждого.</span>
+              <a href="https://sisters.team/vacancies" target="_blank" rel="noopener" style="color:var(--wine);font-weight:600;text-decoration:underline;">Вакансии и команда ↗</a>
+            </div>
+          </div>
+
+          <div id="contacts">
+            <form class="brief-form" id="briefForm">
+              <input type="hidden" name="direction" id="briefDirection" value="SMM" />
+              <div>
+                <span class="field-lbl">Что планируете развивать (можно выбрать несколько)</span>
+                <div class="chip-row" data-chips data-target="briefDirection">
+                  <button type="button" class="chip-btn active" data-val="SMM">SMM</button>
+                  <button type="button" class="chip-btn" data-val="Спецпроекты">Спецпроекты</button>
+                  <button type="button" class="chip-btn" data-val="Инфлюенс и UGC">Инфлюенс и UGC</button>
+                  <button type="button" class="chip-btn" data-val="Комплекс">Комплекс</button>
+                </div>
+              </div>
+              <div>
+                <label class="field-lbl" for="edName">Имя и должность *</label>
+                <input class="input" id="edName" type="text" placeholder="Например: Анна, бренд-директор" required />
+              </div>
+              <div>
+                <label class="field-lbl" for="edBrand">Бренд или ссылка на сайт / соцсети *</label>
+                <input class="input" id="edBrand" type="text" placeholder="Сайт, соцсеть или категория продукта" required />
+              </div>
+              <div>
+                <label class="field-lbl" for="edContact">Telegram, почта или телефон *</label>
+                <input class="input" id="edContact" type="text" placeholder="@username, name@company.ru или +7 ..." required />
+              </div>
+              <div>
+                <label class="field-lbl" for="edTask">Комментарий: сроки или задача</label>
+                <input class="input" id="edTask" type="text" placeholder="Запуск новинки, аудит соцсетей, спецпроект" />
+              </div>
+              <label class="pdn-check">
+                <input type="checkbox" required />
+                <span>Согласен на обработку персональных данных в соответствии с <a href="https://sisters.team/policy" target="_blank" rel="noopener">политикой агентства</a>.</span>
+              </label>
+              <button type="submit" class="btn btn-wine" style="width:100%;padding:14px;font-size:15px;">Отправить заявку и получить разбор</button>
+              <p style="margin:0;font-size:12.5px;color:var(--muted);text-align:center;">
+                Для быстрой связи — <a href="https://t.me/sistersagency" target="_blank" rel="noopener" style="color:var(--wine);font-weight:600;">@sistersagency</a> или <a href="mailto:hello@sisters.team" style="color:var(--wine);font-weight:600;">hello@sisters.team</a>
+              </p>
+            </form>
+            <div class="brief-success" id="briefSuccess">
+              <h3 style="font-family:var(--font-display);font-size:28px;font-weight:400;margin:0 0 8px;color:var(--wine);">Мы получили бриф</h3>
+              <p style="margin:0 0 14px;color:var(--muted);font-size:14.5px;">Ответим в ближайший рабочий день, а за 3–5 дней принесём разбор категории и первые идеи.</p>
+              <button type="button" class="btn btn-outline" style="padding:10px 18px;font-size:13.5px;" id="briefReset">Заполнить заново</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ed-footer">
+    <div class="container">
+      <div class="footer-cols">
+        <div>
+          <img src="./assets/img/logo-oval-ivory.svg" alt="Сёстры" style="height:34px;margin-bottom:14px;" />
+          <p style="margin:0 0 14px;font-size:14px;color:rgba(250,247,242,0.78);max-width:340px;">
+            Креативное агентство «Сёстры». Зрелое партнёрство, тёплое отношение и ручная работа с брендами · с 2017 года.
+          </p>
+          <a href="https://drive.google.com/file/d/1VAwCf9RfhMiAAys_fpfehHnyWE8hgiDJ/view?usp=sharing" target="_blank" rel="noopener" class="btn" style="border:1px solid rgba(250,247,242,0.4);color:var(--ivory);padding:10px 18px;font-size:13.5px;">Скачать презентацию (PDF)</a>
+        </div>
+        <div>
+          <h4>Навигация</h4>
+          <div class="f-list">
+            <a href="#services">Услуги</a>
+            <a href="#cases">Кейсы</a>
+            <a href="#principles">Принципы</a>
+            <a href="#cooperation">Сотрудничество</a>
+            <a href="#contacts">Контакты</a>
+            <a href="https://sisters.team/vacancies" target="_blank" rel="noopener">Вакансии</a>
+          </div>
+        </div>
+        <div>
+          <h4>Контакты и площадки</h4>
+          <div class="f-list">
+            <a href="mailto:hello@sisters.team">hello@sisters.team</a>
+            <a href="https://t.me/sistersagency" target="_blank" rel="noopener">Telegram @sistersagency</a>
+            <a href="https://vk.com/sstrs_go" target="_blank" rel="noopener">ВКонтакте</a>
+            <a href="https://www.behance.net/sisters_team" target="_blank" rel="noopener">Behance</a>
+            <a href="https://vc.ru/u/3163296-sisters-agency" target="_blank" rel="noopener">VC.ru</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bar">
+        <span>© 2017–2026 Креативное агентство «Сёстры»</span>
+        <a href="https://sisters.team/policy" target="_blank" rel="noopener" style="text-decoration:underline;">Политика в отношении обработки персональных данных</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal-bg" id="modalBg">
+    <div class="modal-card">
+      <button type="button" class="modal-x" id="modalX" aria-label="Закрыть">✕</button>
+      <div class="ed-kicker" style="margin-bottom:6px;">Запрос в агентство</div>
+      <h3 id="modalTitle" style="font-family:var(--font-display);font-size:28px;font-weight:400;margin:0 0 8px;">Обсудить проект</h3>
+      <p style="margin:0 0 18px;font-size:14px;color:var(--muted);">Первый ответ — за 1 рабочий день. Разбор вашей категории — за 3–5 дней.</p>
+      <form class="brief-form" id="modalForm">
+        <input type="hidden" name="direction" id="modalDirection" value="SMM" />
+        <div>
+          <span class="field-lbl">Направления (можно выбрать несколько)</span>
+          <div class="chip-row" data-chips data-target="modalDirection">
+            <button type="button" class="chip-btn active" data-val="SMM">SMM</button>
+            <button type="button" class="chip-btn" data-val="Спецпроекты">Спецпроекты</button>
+            <button type="button" class="chip-btn" data-val="Инфлюенс и UGC">Инфлюенс и UGC</button>
+            <button type="button" class="chip-btn" data-val="Комплекс">Комплекс</button>
+          </div>
+        </div>
+        <div>
+          <label class="field-lbl" for="mName">Ваше имя *</label>
+          <input class="input" id="mName" type="text" placeholder="Как к вам обращаться" required />
+        </div>
+        <div>
+          <label class="field-lbl" for="mBrand">Бренд или проект *</label>
+          <input class="input" id="mBrand" type="text" placeholder="Название или ссылка" required />
+        </div>
+        <div>
+          <label class="field-lbl" for="mContact">Telegram, почта или телефон *</label>
+          <input class="input" id="mContact" type="text" placeholder="@username или +7 ..." required />
+        </div>
+        <label class="pdn-check">
+          <input type="checkbox" required />
+          <span>Согласен на обработку персональных данных в соответствии с <a href="https://sisters.team/policy" target="_blank" rel="noopener">политикой агентства</a>.</span>
+        </label>
+        <button type="submit" class="btn btn-wine" style="width:100%;padding:14px;">Отправить заявку</button>
+      </form>
+      <div class="brief-success" id="modalSuccess">
+        <h4 style="font-family:var(--font-display);font-size:24px;font-weight:400;margin:0 0 6px;color:var(--wine);">Мы получили запрос</h4>
+        <p style="margin:0;font-size:14px;color:var(--muted);">Свяжемся в ближайший рабочий день, а за 3–5 дней принесём разбор категории.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Mobile menu
+      const sheet = document.getElementById('mobileSheet');
+      document.getElementById('burgerBtn').addEventListener('click', () => sheet.classList.add('open'));
+      document.getElementById('closeSheet').addEventListener('click', () => sheet.classList.remove('open'));
+      sheet.querySelectorAll('.s-link').forEach((a) => a.addEventListener('click', () => sheet.classList.remove('open')));
+
+      // Hero showcase carousel
+      const SLIDES = [
+        {
+          img: './assets/img/case-lovegen.png',
+          metric: '22,9 млн показов за 6 месяцев · SMM и UGC',
+          title: 'Love Generation',
+          desc: 'Вывели марку декоративной косметики в инфополе поколения Z с нуля, собрали клуб авторов и поддержали выездные бьюти-корнеры.'
+        },
+        {
+          img: './assets/img/case-lapochka.png',
+          metric: '4+ года партнёрства · 1 000+ точек РФ',
+          title: 'Лимонады Lapochka',
+          desc: 'От крафтового старта до федеральных сетей: мультсериал с 1-м местом WDA ’25, анимация за 2 дня и сайт в ТОП-100 Тильды.'
+        },
+        {
+          img: './assets/img/case-nume.jpg',
+          metric: '+10 000 подписчиков за 3 мес. · SMM',
+          title: 'Nume × Lamoda',
+          desc: 'Запустили соцсети нового модного бренда Lamoda с нуля, собрав визуальный код, рубрики и тёплую подачу.'
+        },
+        {
+          img: './assets/img/case-vips.png',
+          metric: '1,4 млн+ показов · Золото G8',
+          title: 'VIPS (НВК «Ниагара»)',
+          desc: 'Превратили соцсети газировки в ироничную картинную галерею, продлив ТВ-ролик и получив +32% к ERR.'
+        }
+      ];
+      let idx = 0;
+      const scImg = document.getElementById('scImg');
+      const scMetric = document.getElementById('scMetric');
+      const scTitle = document.getElementById('scTitle');
+      const scDesc = document.getElementById('scDesc');
+      const scCounter = document.getElementById('scCounter');
+      const dots = document.querySelectorAll('.sc-dot');
+
+      function renderSlide(i) {
+        idx = (i + SLIDES.length) % SLIDES.length;
+        const s = SLIDES[idx];
+        scImg.src = s.img;
+        scImg.alt = s.title;
+        scMetric.textContent = s.metric;
+        scTitle.textContent = s.title;
+        scDesc.textContent = s.desc;
+        scCounter.textContent = '0' + (idx + 1) + ' / 0' + SLIDES.length;
+        dots.forEach((d, di) => d.classList.toggle('active', di === idx));
+      }
+      document.getElementById('scPrev').addEventListener('click', () => renderSlide(idx - 1));
+      document.getElementById('scNext').addEventListener('click', () => renderSlide(idx + 1));
+
+      // Accordion matrix
+      const rows = document.querySelectorAll('.matrix-row');
+      rows.forEach((row) => {
+        const trigger = row.querySelector('.matrix-trigger');
+        const toggle = row.querySelector('.m-toggle');
+        trigger.addEventListener('click', () => {
+          const isOpen = row.classList.contains('open');
+          rows.forEach((r) => {
+            r.classList.remove('open');
+            r.querySelector('.m-toggle').textContent = 'Подробнее';
+          });
+          if (!isOpen) {
+            row.classList.add('open');
+            toggle.textContent = 'Свернуть';
+          }
+        });
+      });
+
+      // Case filter
+      const cfBtns = document.querySelectorAll('.cf-btn');
+      const caseCards = document.querySelectorAll('.ed-case-card');
+      cfBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          cfBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const f = btn.dataset.filter;
+          caseCards.forEach((card) => {
+            const tags = (card.dataset.tags || '').split(' ');
+            card.classList.toggle('hidden', f !== 'all' && !tags.includes(f));
+          });
+        });
+      });
+
+      // Chips (multi-select with at least 1 selected)
+      function syncChips(group) {
+        const targetId = group.dataset.target;
+        const hidden = targetId ? document.getElementById(targetId) : null;
+        if (!hidden) return;
+        const vals = Array.from(group.querySelectorAll('.chip-btn.active')).map((b) => b.dataset.val);
+        hidden.value = vals.join(', ');
+      }
+      document.querySelectorAll('[data-chips]').forEach((group) => {
+        syncChips(group);
+        group.querySelectorAll('.chip-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const activeCount = group.querySelectorAll('.chip-btn.active').length;
+            if (btn.classList.contains('active') && activeCount <= 1) return;
+            btn.classList.toggle('active');
+            syncChips(group);
+          });
+        });
+      });
+
+      // Modal
+      const modalBg = document.getElementById('modalBg');
+      const modalForm = document.getElementById('modalForm');
+      const modalSuccess = document.getElementById('modalSuccess');
+      const modalTitle = document.getElementById('modalTitle');
+      document.querySelectorAll('[data-open-modal]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          sheet.classList.remove('open');
+          const pre = btn.getAttribute('data-open-modal');
+          if (modalTitle) {
+            modalTitle.textContent = pre ? 'Обсудить: ' + pre : 'Обсудить проект';
+          }
+          if (pre) {
+            const mGroup = modalForm.querySelector('[data-chips]');
+            mGroup.querySelectorAll('.chip-btn').forEach((c) => c.classList.toggle('active', c.dataset.val === pre));
+            syncChips(mGroup);
+          }
+          modalForm.style.display = 'grid';
+          modalSuccess.classList.remove('open');
+          modalBg.classList.add('open');
+        });
+      });
+      document.getElementById('modalX').addEventListener('click', () => modalBg.classList.remove('open'));
+      modalBg.addEventListener('click', (e) => { if (e.target === modalBg) modalBg.classList.remove('open'); });
+
+      // Forms
+      const briefForm = document.getElementById('briefForm');
+      const briefSuccess = document.getElementById('briefSuccess');
+      briefForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        briefForm.style.display = 'none';
+        briefSuccess.classList.add('open');
+      });
+      document.getElementById('briefReset').addEventListener('click', () => {
+        briefForm.reset();
+        const bGroup = briefForm.querySelector('[data-chips]');
+        bGroup.querySelectorAll('.chip-btn').forEach((c) => c.classList.toggle('active', c.dataset.val === 'SMM'));
+        syncChips(bGroup);
+        briefSuccess.classList.remove('open');
+        briefForm.style.display = 'grid';
+      });
+      modalForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        modalForm.style.display = 'none';
+        modalSuccess.classList.add('open');
+      });
+    })();
+  </script>
+</body>
+</html>

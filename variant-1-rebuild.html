@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Креативное агентство «Сёстры» — Вариант 1: Бережная пересборка</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    @font-face {
+      font-family: 'TT Ricks';
+      src: url('./assets/fonts/TT_Ricks_Regular.woff') format('woff');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'TT Ricks';
+      src: url('./assets/fonts/TT_Ricks_Medium.woff') format('woff');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Onest Local';
+      src: url('./assets/fonts/Onest-Medium.woff') format('woff');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Onest Local';
+      src: url('./assets/fonts/Onest-SemiBold.woff') format('woff');
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --wine: #801E16;
+      --wine-hover: #64150F;
+      --wine-deep: #380C13;
+      --paper: #EBE3D7;
+      --ivory: #FAF7F2;
+      --white: #FFFFFF;
+      --ink: #212121;
+      --muted: #5C534C;
+      --border: rgba(33, 33, 33, 0.11);
+      --border-wine: rgba(128, 30, 22, 0.18);
+      --font-display: 'TT Ricks', Georgia, serif;
+      --font-sans: 'Onest Local', 'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --shadow-soft: 0 12px 34px rgba(56, 12, 19, 0.06);
+      --shadow-card: 0 18px 42px rgba(56, 12, 19, 0.09);
+      --container: 1200px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    [id] { scroll-margin-top: 86px; }
+    body {
+      margin: 0;
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
+
+    .container {
+      width: min(var(--container), calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    /* Header (small-left-logo + classic 5 sections + CTA) */
+    .site-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 60;
+      padding: 14px 0;
+      transition: background-color 0.28s ease, box-shadow 0.28s ease, color 0.28s ease, border-color 0.28s ease;
+      color: var(--ivory);
+      border-bottom: 1px solid rgba(250, 247, 242, 0.12);
+      background: rgba(128, 30, 22, 0.88);
+      backdrop-filter: blur(10px);
+    }
+    .site-header.scrolled {
+      background: rgba(250, 247, 242, 0.96);
+      color: var(--ink);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 6px 24px rgba(33, 33, 33, 0.05);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .brand-left img {
+      height: 30px;
+      width: auto;
+    }
+    .brand-left .logo-wine { display: none; }
+    .site-header.scrolled .brand-left .logo-ivory { display: none; }
+    .site-header.scrolled .brand-left .logo-wine { display: block; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .nav-links a {
+      position: relative;
+      padding: 4px 0;
+      opacity: 0.92;
+      transition: opacity 0.2s ease;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 1.5px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.22s ease;
+    }
+    .nav-links a:hover { opacity: 1; }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-header {
+      background: var(--ivory);
+      color: var(--wine);
+    }
+    .btn-header:hover { background: var(--white); }
+    .site-header.scrolled .btn-header {
+      background: var(--wine);
+      color: var(--ivory);
+    }
+    .site-header.scrolled .btn-header:hover { background: var(--wine-hover); }
+
+    .burger-btn {
+      display: none;
+      width: 40px; height: 40px;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Mobile drawer */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: var(--wine-deep);
+      color: var(--ivory);
+      padding: 28px 24px 36px;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-top: 32px;
+    }
+    .mobile-menu-nav a {
+      font-family: var(--font-display);
+      font-size: 30px;
+      line-height: 1.15;
+    }
+
+    /* Hero: Deep wine, centered lace medallion replacing the cold stone */
+    .hero {
+      background: radial-gradient(circle at 50% 42%, #91241B 0%, var(--wine) 52%, #681610 100%);
+      color: var(--ivory);
+      padding: 88px 0 44px;
+      min-height: min(90vh, 800px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(250, 247, 242, 0.05) 1px, transparent 1px);
+      background-size: 24px 24px;
+      pointer-events: none;
+      opacity: 0.45;
+    }
+    .hero-meta-row {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: rgba(250, 247, 242, 0.8);
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(250, 247, 242, 0.16);
+    }
+    .hero-center {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 20px 0 10px;
+    }
+    .medallion-wrap {
+      position: relative;
+      width: min(390px, 82vw);
+      margin-bottom: 18px;
+      display: grid;
+      place-items: center;
+      filter: drop-shadow(0 20px 38px rgba(32, 6, 8, 0.34));
+    }
+    .medallion-wrap img.lace-bg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .medallion-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16% 20%;
+    }
+    .medallion-kicker {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--wine);
+      margin-bottom: 6px;
+    }
+    .medallion-inner img.wordmark {
+      width: min(176px, 42vw);
+      height: auto;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4.3vw, 52px);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      max-width: 780px;
+      margin: 0 0 16px;
+      color: var(--ivory);
+    }
+    .hero-desc {
+      max-width: 650px;
+      font-size: clamp(16px, 1.4vw, 18px);
+      line-height: 1.55;
+      color: rgba(250, 247, 242, 0.9);
+      margin: 0 0 26px;
+      font-weight: 400;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .btn-ivory {
+      background: var(--ivory);
+      color: var(--wine);
+      padding: 14px 28px;
+      font-size: 15px;
+    }
+    .btn-ivory:hover {
+      background: var(--white);
+      transform: translateY(-1px);
+    }
+    .btn-outline-ivory {
+      border: 1.5px solid rgba(250, 247, 242, 0.52);
+      color: var(--ivory);
+      padding: 14px 26px;
+      font-size: 15px;
+    }
+    .btn-outline-ivory:hover {
+      background: rgba(250, 247, 242, 0.12);
+      border-color: var(--ivory);
+    }
+    .hero-pillars {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .hero-pill {
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(250, 247, 242, 0.28);
+      background: rgba(56, 12, 19, 0.24);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ivory);
+      transition: background-color 0.2s ease;
+    }
+    .hero-pill:hover { background: rgba(56, 12, 19, 0.45); }
+
+    /* Shared section typography */
+    section { padding: 84px 0; }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--wine);
+      margin-bottom: 10px;
+    }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+    .sec-title {
+      font-family: var(--font-display);
+      font-size: clamp(30px, 3.4vw, 44px);
+      font-weight: 400;
+      line-height: 1.08;
+      margin: 0;
+      color: var(--ink);
+      max-width: 720px;
+    }
+    .sec-sub {
+      max-width: 400px;
+      font-size: 15px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Section 2: 3 Flagship Services + 4-column Case Row (preserving original rhythm) */
+    .services-section {
+      background: var(--ivory);
+      border-bottom: 1px solid var(--border);
+    }
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .pillar-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 26px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .pillar-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-wine);
+      box-shadow: var(--shadow-card);
+    }
+    .pillar-num {
+      font-family: var(--font-display);
+      font-size: 32px;
+      line-height: 1;
+      color: var(--wine);
+      margin-bottom: 14px;
+    }
+    .pillar-card h3 {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 400;
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+    .pillar-card p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .pillar-meta {
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--wine);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .supporting-strip {
+      margin-top: 22px;
+      padding: 18px 24px;
+      border-radius: var(--radius-md);
+      background: var(--paper);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .supporting-strip strong { color: var(--wine); font-weight: 600; }
+
+    /* Cases 4-column row (rebuilt cleanly from original site structure) */
+    .cases-block {
+      margin-top: 64px;
+    }
+    .cases-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .case-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .case-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-card);
+    }
+    .case-media {
+      aspect-ratio: 4 / 4.8;
+      background: var(--paper);
+      overflow: hidden;
+      position: relative;
+    }
+    .case-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .case-card:hover .case-media img { transform: scale(1.03); }
+    .case-tag {
+      position: absolute;
+      top: 12px; left: 12px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(250, 247, 242, 0.94);
+      color: var(--wine);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .case-body {
+      padding: 18px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .case-metric {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--wine);
+      margin-bottom: 6px;
+    }
+    .case-body h3 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 400;
+      margin: 0 0 8px;
+      line-height: 1.15;
+    }
+    .case-body p {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: var(--muted);
+      flex: 1;
+    }
+    .case-note {
+      font-size: 12.5px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(128, 30, 22, 0.22);
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+    .case-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--wine);
+    }
+    .case-link:hover { text-decoration: underline; }
+
+    .coop-strip {
+      margin-top: 26px;
+      background: var(--ivory);
+      border: 1px solid rgba(128, 30, 22, 0.16);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .coop-strip h3 {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 400;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+    .coop-strip p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+    .coop-hr-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+    .coop-hr-box strong {
+      display: block;
+      font-size: 14.5px;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+    .pdn-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+      cursor: pointer;
+    }
+    .pdn-check input {
+      margin-top: 2px;
+      accent-color: var(--wine);
+      flex-shrink: 0;
+    }
+    .pdn-check a { color: var(--wine); text-decoration: underline; }
+
+    .case-card-portfolio {
+      background: var(--wine);
+      color: var(--ivory);
+      border-color: var(--wine);
+      padding: 28px 24px;
+      justify-content: space-between;
+      position: relative;
+    }
+    .case-card-portfolio::after {
+      content: '';
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(250, 247, 242, 0.25);
+      border-radius: 14px;
+      pointer-events: none;
+    }
+    .case-card-portfolio h3 {
+      font-family: var(--font-display);
+      font-size: 32px;
+      line-height: 1.08;
+      font-weight: 400;
+      margin: 0 0 14px;
+    }
+    .case-card-portfolio p {
+      color: rgba(250, 247, 242, 0.86);
+      font-size: 14.5px;
+      margin: 0;
+    }
+    .portfolio-cta-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ivory);
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(250, 247, 242, 0.45);
+      width: fit-content;
+      transition: background-color 0.2s ease;
+    }
+    .case-card-portfolio:hover .portfolio-cta-arrow {
+      background: rgba(250, 247, 242, 0.14);
+    }
+
+    /* Section 3: Clients & Awards */
+    .clients-section {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+    }
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-tab {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--muted);
+      background: var(--ivory);
+      transition: all 0.2s ease;
+    }
+    .filter-tab.active, .filter-tab:hover {
+      background: var(--wine);
+      color: var(--ivory);
+      border-color: var(--wine);
+    }
+    .clients-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .client-item {
+      background: var(--ivory);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px 22px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 132px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .client-item:hover {
+      border-color: var(--border-wine);
+      transform: translateY(-2px);
+    }
+    .client-item.hidden { display: none; }
+    .client-logo-box {
+      height: 36px;
+      display: flex;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .client-logo-box img {
+      max-height: 28px;
+      max-width: 150px;
+      width: auto;
+      object-fit: contain;
+    }
+    .client-role {
+      font-size: 13.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .client-role span.cat {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--wine);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .awards-strip {
+      margin-top: 28px;
+      padding: 22px 26px;
+      border-radius: var(--radius-lg);
+      background: var(--paper);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .award-box strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--wine);
+      margin-bottom: 4px;
+    }
+    .award-box span {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Section 4: Process Principles (replaces the apologetic chat simulator) */
+    .process-section {
+      background: var(--paper);
+      position: relative;
+    }
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .principle-note {
+      background: var(--ivory);
+      border: 1px solid rgba(128, 30, 22, 0.14);
+      border-radius: var(--radius-lg);
+      padding: 28px 28px 26px;
+      box-shadow: 0 8px 24px rgba(56, 12, 19, 0.04);
+      position: relative;
+    }
+    .principle-note .p-idx {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--wine);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--paper);
+      margin-bottom: 14px;
+    }
+    .principle-note h3 {
+      font-family: var(--font-display);
+      font-size: 25px;
+      font-weight: 400;
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+    .principle-note p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    /* Section 5: Commercial CTA + Inline Request Form */
+    .cta-section {
+      background: var(--ivory);
+    }
+    .cta-card {
+      background: var(--white);
+      border: 1px solid var(--border-wine);
+      border-radius: 28px;
+      padding: 44px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 40px;
+      align-items: center;
+      box-shadow: var(--shadow-card);
+    }
+    .cta-copy h2 {
+      font-family: var(--font-display);
+      font-size: clamp(30px, 3.3vw, 42px);
+      font-weight: 400;
+      line-height: 1.08;
+      margin: 0 0 14px;
+    }
+    .cta-copy p {
+      color: var(--muted);
+      font-size: 15.5px;
+      margin: 0 0 22px;
+      max-width: 480px;
+    }
+    .cta-bullets {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+    .cta-bullets li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .cta-bullets li::before {
+      content: '✦';
+      color: var(--wine);
+      font-size: 12px;
+      margin-top: 3px;
+    }
+
+    .lead-form {
+      background: var(--ivory);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      display: grid;
+      gap: 14px;
+    }
+    .field-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(33, 33, 33, 0.16);
+      background: var(--white);
+      font: inherit;
+      font-size: 14.5px;
+      color: var(--ink);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .input:focus {
+      outline: none;
+      border-color: var(--wine);
+      box-shadow: 0 0 0 3px rgba(128, 30, 22, 0.12);
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .service-chip {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: all 0.18s ease;
+    }
+    .service-chip.selected {
+      background: var(--wine);
+      border-color: var(--wine);
+      color: var(--ivory);
+    }
+    .btn-wine {
+      background: var(--wine);
+      color: var(--ivory);
+      padding: 14px 24px;
+      font-size: 15px;
+      width: 100%;
+    }
+    .btn-wine:hover { background: var(--wine-hover); }
+    .form-note {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      margin: 0;
+    }
+    .form-success {
+      display: none;
+      padding: 22px;
+      border-radius: 16px;
+      background: var(--paper);
+      border: 1px solid var(--border-wine);
+      text-align: center;
+    }
+    .form-success.visible { display: block; }
+    .form-success h4 {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 400;
+      margin: 0 0 8px;
+      color: var(--wine);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--wine-deep);
+      color: var(--ivory);
+      padding: 56px 0 34px;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 32px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(250, 247, 242, 0.14);
+    }
+    .footer-brand img {
+      height: 36px;
+      width: auto;
+      margin-bottom: 14px;
+    }
+    .footer-brand p {
+      margin: 0;
+      font-size: 14px;
+      color: rgba(250, 247, 242, 0.78);
+      max-width: 320px;
+    }
+    .footer-col h4 {
+      margin: 0 0 14px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: rgba(250, 247, 242, 0.6);
+    }
+    .footer-nav {
+      display: grid;
+      gap: 10px;
+      font-size: 14.5px;
+    }
+    .footer-nav a:hover { text-decoration: underline; }
+    .footer-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .footer-bottom {
+      padding-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 12.5px;
+      color: rgba(250, 247, 242, 0.64);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(33, 18, 18, 0.58);
+      backdrop-filter: blur(4px);
+      padding: 20px;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: min(500px, 100%);
+      background: var(--ivory);
+      border-radius: 24px;
+      padding: 30px;
+      position: relative;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
+    }
+    .modal-close {
+      position: absolute;
+      top: 18px; right: 18px;
+      width: 36px; height: 36px;
+      border-radius: 999px;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 18px;
+      display: grid;
+      place-items: center;
+    }
+    .modal-box h3 {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 400;
+      margin: 0 0 6px;
+    }
+    .modal-box .modal-sub {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 1024px) {
+      .cases-grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .cta-card { grid-template-columns: minmax(0, 1fr); padding: 30px; }
+      .cta-card > * { min-width: 0; }
+    }
+    @media (max-width: 860px) {
+      .nav-links, .header-actions .btn-header { display: none; }
+      .burger-btn { display: inline-flex; }
+      .pillars-grid, .clients-grid, .process-grid, .awards-strip, .footer-top, .coop-strip {
+        grid-template-columns: 1fr;
+      }
+      .sec-head { flex-direction: column; align-items: flex-start; }
+      .hero-meta-row { flex-direction: column; align-items: flex-start; gap: 4px; }
+    }
+    @media (max-width: 560px) {
+      .container { width: calc(100% - 32px); }
+      section { padding: 56px 0; }
+      .cases-grid-4 { grid-template-columns: 1fr; }
+      .hero { padding: 92px 0 46px; }
+      .cta-card { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand-left" aria-label="Креативное агентство «Сёстры»">
+        <img src="./assets/img/logo-oval-ivory.svg" alt="Сёстры" class="logo-ivory" />
+        <img src="./assets/img/logo-oval-wine.svg" alt="Сёстры" class="logo-wine" />
+      </a>
+      <nav class="nav-links" aria-label="Основная навигация">
+        <a href="#services">Услуги</a>
+        <a href="#cases">Кейсы</a>
+        <a href="#principles">Принципы</a>
+        <a href="#cooperation">Сотрудничество</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn btn-header" data-open-modal>Обсудить проект</button>
+        <button type="button" class="burger-btn" id="burgerBtn" aria-label="Открыть меню">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <img src="./assets/img/logo-oval-ivory.svg" alt="Сёстры" style="height:28px;" />
+      <button type="button" id="closeMobileMenu" style="font-size:24px;color:var(--ivory);">✕</button>
+    </div>
+    <nav class="mobile-menu-nav">
+      <a href="#services" class="m-link">Услуги</a>
+      <a href="#cases" class="m-link">Кейсы</a>
+      <a href="#principles" class="m-link">Принципы</a>
+      <a href="#cooperation" class="m-link">Сотрудничество</a>
+      <a href="#contacts" class="m-link">Контакты</a>
+    </nav>
+    <div>
+      <button type="button" class="btn btn-ivory" style="width:100%;" data-open-modal>Обсудить проект</button>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-meta-row">
+          <span>С 2017 года · Средний контракт с клиентом — 2+ года</span>
+          <span>FMCG · Бьюти · Мода · Ритейл · Сервисы</span>
+        </div>
+
+        <div class="hero-center">
+          <div class="medallion-wrap">
+            <img src="./assets/img/lace-frame-white.png" alt="Ажурный знак ручной работы агентства «Сёстры»" class="lace-bg" />
+            <div class="medallion-inner">
+              <span class="medallion-kicker">креативное агентство</span>
+              <img src="./assets/img/logo-wordmark-wine.svg" alt="Сёстры" class="wordmark" />
+            </div>
+          </div>
+
+          <h1 class="hero-title">Помогаем брендам говорить с людьми тепло, точно и своим голосом</h1>
+          <p class="hero-desc">
+            Ведём SMM и комьюнити, запускаем спецпроекты и снимаем контент с авторами (инфлюенс и UGC). Вникаем в продукт с головой, собираем команду под задачу и отвечаем за каждую деталь.
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-ivory" data-open-modal>Обсудить проект</button>
+            <a href="#cases" class="btn btn-outline-ivory">Смотреть кейсы ↓</a>
+          </div>
+
+          <div class="hero-pillars">
+            <a href="#services" class="hero-pill">SMM и комьюнити</a>
+            <a href="#services" class="hero-pill">Спецпроекты</a>
+            <a href="#services" class="hero-pill">Инфлюенс и UGC</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES + 4-COLUMN CASES -->
+    <section class="services-section" id="services">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="eyebrow">Услуги</div>
+            <h2 class="sec-title">Три направления, в которых мы сильнее всего</h2>
+          </div>
+          <p class="sec-sub">
+            Можно прийти с точечной задачей на запуск или доверить нам долгую системную работу — в среднем бренды остаются с «Сёстрами» больше двух лет.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div>
+              <div class="pillar-num">01</div>
+              <h3>SMM</h3>
+              <p>Ведём соцсети так, чтобы на бренд подписывались по любви, а не ради конкурсов. Находим визуальный стиль, выстраиваем рубрики и общаемся с подписчиками по-человечески.</p>
+            </div>
+            <div class="pillar-meta">
+              <span>Клиенты работают с нами по 2–5 лет</span>
+              <a href="#contacts" data-prefill="SMM">Обсудить →</a>
+            </div>
+          </article>
+
+          <article class="pillar-card">
+            <div>
+              <div class="pillar-num">02</div>
+              <h3>Спецпроекты</h3>
+              <p>Придумываем и продюсируем под ключ коллаборации, мини-игры, мультсериалы, стикерпаки и офлайн-активации — чтобы о бренде заговорили покупатели и медиа.</p>
+            </div>
+            <div class="pillar-meta">
+              <span>От идеи и сценария до запуска</span>
+              <a href="#contacts" data-prefill="Спецпроекты">Обсудить →</a>
+            </div>
+          </article>
+
+          <article class="pillar-card">
+            <div>
+              <div class="pillar-num">03</div>
+              <h3>Инфлюенс и UGC</h3>
+              <p>Подбираем блогеров, которым действительно близка ваша марка, и снимаем нативные ролики со своей базой из 200+ авторов — для Reels, карточек товаров и рекламы.</p>
+            </div>
+            <div class="pillar-meta">
+              <span>Ручной отбор авторов без накруток</span>
+              <a href="#contacts" data-prefill="Инфлюенс и UGC">Обсудить →</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="supporting-strip">
+          <span><strong>Внутри комплексных проектов также берём на себя:</strong> исследования аудитории, бренд-стратегию, нейминг и упаковку, фото- и видеопродакшн, промо-сайты.</span>
+          <a href="#contacts" data-prefill="Комплекс" style="color:var(--wine);font-weight:600;">Обсудить комплексную задачу →</a>
+        </div>
+
+        <div class="cases-block" id="cases">
+          <div class="sec-head" style="margin-bottom:28px;">
+            <div>
+              <div class="eyebrow">Избранные проекты</div>
+              <h2 class="sec-title">Проекты, в которых видны результат и почерк команды</h2>
+            </div>
+            <p class="sec-sub">Показываем не только охваты и цифры бизнеса, но и конкретные находки стратегов, редакторов и арт-директоров на каждом проекте.</p>
+          </div>
+
+          <div class="cases-grid-4">
+            <article class="case-card">
+              <div class="case-media">
+                <span class="case-tag">SMM · UGC</span>
+                <img src="./assets/img/case-lovegen.png" alt="Кейс Love Generation" />
+              </div>
+              <div class="case-body">
+                <div class="case-metric">22,9 млн показов за полгода · 256% плана</div>
+                <h3>Love Generation</h3>
+                <p>Запустили соцсети нового бьюти-бренда с нуля, собрали вокруг него комьюнити авторов, отрисовали эмодзи-пак с тушами и поддержали выезды бьюти-фургонов.</p>
+                <div class="case-note">Штрих команды: вручную отобрали 20+ героинь Love Generation Girls по естественной мимике и превратили туши Empathy и Happiness в кастомные TG-эмодзи (190+ упоминаний).</div>
+                <a href="https://sisters.team/lovegeneration" target="_blank" rel="noopener" class="case-link">Смотреть кейс ↗</a>
+              </div>
+            </article>
+
+            <article class="case-card">
+              <div class="case-media">
+                <span class="case-tag">SMM · Спецпроект</span>
+                <img src="./assets/img/case-lapochka.png" alt="Кейс Lapochka" />
+              </div>
+              <div class="case-body">
+                <div class="case-metric">2020–2025 · 1 000+ точек РФ</div>
+                <h3>Лимонады Lapochka</h3>
+                <p>Пять лет растём вместе с маркой от крафтового старта до федеральных сетей: ведём соцсети, выпустили коллаборацию с «Союзмультфильмом» и сделали сайт из ТОП-100 Тильды.</p>
+                <div class="case-note">Штрих команды: превратили жалобы покупателей на наклейки «Честного знака» в добрый мультсериал с зайчиком — 700 тыс. просмотров и 1-е место Workspace Digital Awards ’25.</div>
+                <a href="https://sisters.team/lapochkasmm" target="_blank" rel="noopener" class="case-link">Смотреть кейс ↗</a>
+              </div>
+            </article>
+
+            <article class="case-card">
+              <div class="case-media">
+                <span class="case-tag">SMM · Тональность</span>
+                <img src="./assets/img/case-nume.jpg" alt="Кейс Nume от Lamoda" />
+              </div>
+              <div class="case-body">
+                <div class="case-metric">+10 000 подписчиков за 3 месяца</div>
+                <h3>Соцсети для Nume (Lamoda)</h3>
+                <p>Запустили соцсети новой марки одежды от Lamoda, переведя платформу «игривой элегантности» на язык ежедневных рубрик без фэшн-снобизма.</p>
+                <div class="case-note">Штрих команды: модераторы вели диалоги с покупательницами с тактом внимательного стилиста, выстраивая комьюнити вокруг бренда с первых дропов.</div>
+                <a href="https://sisters.team/nume" target="_blank" rel="noopener" class="case-link">Смотреть кейс ↗</a>
+              </div>
+            </article>
+
+            <div class="case-card case-card-portfolio">
+              <div>
+                <div style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;opacity:0.78;margin-bottom:14px;">Портфолио агентства</div>
+                <h3>Ещё 30+ историй в портфолио</h3>
+                <p>Подберём кейсы из вашей категории — еда и напитки, бьюти, мода, ритейл и сервисы — и пришлём полную презентацию с цифрами.</p>
+              </div>
+              <div style="display:grid;gap:10px;position:relative;z-index:2;">
+                <button type="button" class="portfolio-cta-arrow" data-open-modal="Комплекс" data-modal-title="Пришлём подборку кейсов" style="width:100%;justify-content:center;">Получить подборку под нишу →</button>
+                <a href="https://drive.google.com/file/d/1VAwCf9RfhMiAAys_fpfehHnyWE8hgiDJ/view?usp=sharing" target="_blank" rel="noopener" style="font-size:13px;color:rgba(250,247,242,0.88);text-align:center;text-decoration:underline;">Открыть PDF-портфолио ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLIENTS & AWARDS -->
+    <section class="clients-section">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="eyebrow">Партнёры</div>
+            <h2 class="sec-title">Бренды, которым мы помогаем звучать по-своему</h2>
+          </div>
+          <div class="filter-tabs" role="tablist" aria-label="Фильтр клиентов по категориям">
+            <button type="button" class="filter-tab active" data-cat="all">Все</button>
+            <button type="button" class="filter-tab" data-cat="food">Еда и напитки</button>
+            <button type="button" class="filter-tab" data-cat="beauty">Мода и красота</button>
+            <button type="button" class="filter-tab" data-cat="other">Сервисы и медиа</button>
+          </div>
+        </div>
+
+        <div class="clients-grid" id="clientsGrid">
+          <div class="client-item" data-cat="food">
+            <div class="client-logo-box"><img src="./assets/img/clients/vkusvill.svg" alt="ВкусВилл" /></div>
+            <div class="client-role"><span>Маскоты и стикерпак «Сгоряча»</span><span class="cat">Ритейл</span></div>
+          </div>
+          <div class="client-item" data-cat="beauty">
+            <div class="client-logo-box"><img src="./assets/img/clients/lovegen.svg" alt="Love Generation" /></div>
+            <div class="client-role"><span>SMM с нуля, UGC и эмодзи-пак</span><span class="cat">Красота</span></div>
+          </div>
+          <div class="client-item" data-cat="food">
+            <div class="client-logo-box"><img src="./assets/img/clients/lapochka.svg" alt="Lapochka" /></div>
+            <div class="client-role"><span>5 лет SMM, сайт, анимация</span><span class="cat">Напитки</span></div>
+          </div>
+          <div class="client-item" data-cat="beauty">
+            <div class="client-logo-box"><img src="./assets/img/clients/nume.svg" alt="Nume" /></div>
+            <div class="client-role"><span>Запуск соцсетей бренда Lamoda</span><span class="cat">Мода</span></div>
+          </div>
+          <div class="client-item" data-cat="other">
+            <div class="client-logo-box"><img src="./assets/img/clients/mif.svg" alt="Издательство МИФ" /></div>
+            <div class="client-role"><span>Инфлюенс-кампания книжного маркета</span><span class="cat">Медиа</span></div>
+          </div>
+          <div class="client-item" data-cat="other">
+            <div class="client-logo-box"><img src="./assets/img/clients/aviasales.svg" alt="Aviasales" /></div>
+            <div class="client-role"><span>Тревел-рилсы для гида «Короче»</span><span class="cat">Сервисы</span></div>
+          </div>
+          <div class="client-item" data-cat="food">
+            <div class="client-logo-box"><img src="./assets/img/clients/vips.svg" alt="VIPS" /></div>
+            <div class="client-role"><span>«VIPSкусство» · Золото G8</span><span class="cat">Напитки</span></div>
+          </div>
+          <div class="client-item" data-cat="food">
+            <div class="client-logo-box"><img src="./assets/img/clients/stepiveter.svg" alt="Степь и Ветер" /></div>
+            <div class="client-role"><span>Отстройка линейки и этикетки</span><span class="cat">Напитки</span></div>
+          </div>
+          <div class="client-item" data-cat="other">
+            <div class="client-logo-box"><img src="./assets/img/clients/deephouse.svg" alt="DeepHouse" /></div>
+            <div class="client-role"><span>SMM «Стул. Спасибо, что живой»</span><span class="cat">Интерьер</span></div>
+          </div>
+        </div>
+
+        <div class="awards-strip">
+          <div class="award-box">
+            <strong>1-е место Workspace Digital Awards ’25</strong>
+            <span>Номинация «Контент-маркетинг» за мультсериал для Lapochka</span>
+          </div>
+          <div class="award-box">
+            <strong>23 место в Рейтинге Рунета ’25</strong>
+            <span>В федеральном рейтинге «SMM-агентства» среди студий России</span>
+          </div>
+          <div class="award-box">
+            <strong>Золото G8 и шорт-лист «1Й»</strong>
+            <span>Победа «Отлетевший SMM» (VIPS) и шорт-лист за разработку бренда</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS & COOPERATION -->
+    <section class="process-section" id="principles">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="eyebrow">Как мы работаем</div>
+            <h2 class="sec-title">Вдумчивый подход и личное участие на каждом этапе</h2>
+          </div>
+          <p class="sec-sub">
+            Включаемся в задачи бренда как своя команда, усиливая вас насмотренностью и продакшном агентства.
+          </p>
+        </div>
+
+        <div class="process-grid">
+          <article class="principle-note">
+            <span class="p-idx">01 · Погружение</span>
+            <h3>Начинаем с продукта и разговоров людей</h3>
+            <p>До первых идей пробуем продукт сами, изучаем конкурентов и читаем отзывы покупателей. На созвон приходим уже с наблюдениями по вашему рынку.</p>
+          </article>
+          <article class="principle-note">
+            <span class="p-idx">02 · Команда</span>
+            <h3>Зовём в проект тех, кому близка ваша сфера</h3>
+            <p>На бренд выходят не случайные свободные руки, а авторы, дизайнеры и продюсеры, которые понимают эстетику вашей категории.</p>
+          </article>
+          <article class="principle-note">
+            <span class="p-idx">03 · Авторский почерк</span>
+            <h3>Отвечаем за детали своим именем</h3>
+            <p>У нас не работают по заученным шаблонам: стратег, редактор и арт-директор вкладывают в проект собственный вкус и доводят мелочи вручную.</p>
+          </article>
+          <article class="principle-note">
+            <span class="p-idx">04 · Партнёрство</span>
+            <h3>Говорим открыто и бережём ваше время</h3>
+            <p>Честно обсуждаем гипотезы и риски, не прячемся за сложными терминами и выстраиваем спокойный, предсказуемый ритм работы.</p>
+          </article>
+        </div>
+
+        <div class="coop-strip" id="cooperation">
+          <div>
+            <div class="eyebrow" style="margin-bottom:6px;">Сотрудничество</div>
+            <h3>Форматы работы с брендами и командой</h3>
+            <p>
+              С брендами работаем в трёх форматах: долгий ретейнер по SMM, разовый спецпроект под ключ или регулярный выпуск UGC-роликов. Старт — с бесплатного экспресс-разбора категории за 3–5 дней.
+            </p>
+          </div>
+          <div class="coop-hr-box">
+            <strong>Для специалистов и UGC-авторов</strong>
+            <p style="margin-bottom:10px;font-size:13.5px;">Хотите работать в команде «Сестёр» или снимать ролики для наших брендов?</p>
+            <a href="https://sisters.team/vacancies" target="_blank" rel="noopener" class="case-link">Вакансии и анкета автора ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMMERCIAL CTA -->
+    <section class="cta-section" id="contacts">
+      <div class="container">
+        <div class="cta-card">
+          <div class="cta-copy">
+            <div class="eyebrow">Давайте знакомиться</div>
+            <h2>Расскажите о задаче — вернёмся с разбором вашей категории</h2>
+            <p>
+              Ответим в течение 1 рабочего дня, проведём короткое знакомство на 20 минут и за 3–5 дней подготовим предметный взгляд на ваши соцсети и конкурентов.
+            </p>
+            <ul class="cta-bullets">
+              <li>Предложим формат: SMM, спецпроект, инфлюенс или комплекс</li>
+              <li>Покажем релевантные кейсы с цифрами и ролью команды</li>
+              <li>Назовём прозрачную вилку бюджета и состав авторов</li>
+            </ul>
+            <p style="margin-top:16px;font-size:14px;color:var(--ink);">
+              Для тендеров и брифов: <a href="mailto:hello@sisters.team" style="color:var(--wine);font-weight:600;">hello@sisters.team</a> · <a href="https://t.me/sistersagency" target="_blank" rel="noopener" style="color:var(--wine);font-weight:600;">Telegram @sistersagency</a>
+            </p>
+          </div>
+
+          <div>
+            <form class="lead-form" id="inlineForm">
+              <div>
+                <span class="field-label">Какие направления актуальны (можно несколько)</span>
+                <div class="chip-row" data-chip-group>
+                  <button type="button" class="service-chip selected" data-val="SMM">SMM</button>
+                  <button type="button" class="service-chip" data-val="Спецпроекты">Спецпроекты</button>
+                  <button type="button" class="service-chip" data-val="Инфлюенс и UGC">Инфлюенс и UGC</button>
+                  <button type="button" class="service-chip" data-val="Комплекс">Комплекс</button>
+                </div>
+                <input type="hidden" name="direction" value="SMM" />
+              </div>
+              <div>
+                <label class="field-label" for="v1-name">Как к вам обращаться</label>
+                <input class="input" id="v1-name" name="name" type="text" placeholder="Анна, бренд-директор" required />
+              </div>
+              <div>
+                <label class="field-label" for="v1-brand">Бренд или ссылка на сайт / соцсети</label>
+                <input class="input" id="v1-brand" name="brand" type="text" placeholder="Название марки или @account" required />
+              </div>
+              <div>
+                <label class="field-label" for="v1-contact">Куда удобно написать (Telegram, почта или телефон)</label>
+                <input class="input" id="v1-contact" name="contact" type="text" placeholder="@username, name@brand.ru или +7..." required />
+              </div>
+              <div>
+                <label class="field-label" for="v1-note">Коротко о задаче</label>
+                <input class="input" id="v1-note" name="note" type="text" placeholder="Например: запускаем новую линейку, нужен SMM и UGC" />
+              </div>
+              <label class="pdn-check">
+                <input type="checkbox" name="pdn" checked required />
+                <span>Соглашаюсь на обработку персональных данных в соответствии с <a href="https://sisters.team/policy" target="_blank" rel="noopener">Политикой конфиденциальности</a></span>
+              </label>
+              <button type="submit" class="btn btn-wine">Обсудить проект и получить разбор</button>
+            </form>
+            <div class="form-success" id="inlineSuccess">
+              <h4>Спасибо, заявка у нас</h4>
+              <p style="margin:0 0 12px;color:var(--muted);font-size:14.5px;">Напишем вам в течение 1 рабочего дня туда, где вы оставили контакт: уточним пару деталей и за 3–5 дней подготовим предметные наблюдения по вашей категории.</p>
+              <button type="button" class="btn btn-wine" style="width:auto;" id="resetInlineForm">Отправить ещё одну заявку</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="./assets/img/logo-oval-ivory.svg" alt="Сёстры" />
+          <p>Креативное агентство «Сёстры». Внимательный маркетинг с характером и уважением к людям · с 2017 года.</p>
+          <div class="footer-btns">
+            <button type="button" class="btn btn-ivory" style="padding:10px 18px;font-size:13.5px;" data-open-modal>Обсудить проект</button>
+            <a href="https://drive.google.com/file/d/1VAwCf9RfhMiAAys_fpfehHnyWE8hgiDJ/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-outline-ivory" style="padding:10px 18px;font-size:13.5px;">Скачать портфолио</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Разделы сайта</h4>
+          <div class="footer-nav">
+            <a href="#services">Услуги</a>
+            <a href="#cases">Кейсы</a>
+            <a href="#principles">Принципы</a>
+            <a href="#cooperation">Сотрудничество</a>
+            <a href="#contacts">Контакты</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Мы на связи</h4>
+          <div class="footer-nav">
+            <a href="mailto:hello@sisters.team">hello@sisters.team</a>
+            <a href="https://t.me/sistersagency" target="_blank" rel="noopener">Telegram · @sistersagency</a>
+            <a href="https://vk.com/sstrs_go" target="_blank" rel="noopener">ВКонтакте · sstrs_go</a>
+            <a href="https://www.behance.net/sisters_team" target="_blank" rel="noopener">Behance · sisters_team</a>
+            <a href="https://vc.ru/u/3163296-sisters-agency" target="_blank" rel="noopener">VC.ru · Sisters Agency</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2017–2026 Креативное агентство «Сёстры»</span>
+        <a href="https://sisters.team/policy" target="_blank" rel="noopener" style="text-decoration:underline;">Политика в отношении обработки персональных данных</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="leadModal" aria-hidden="true">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="closeModal" aria-label="Закрыть окно">✕</button>
+      <h3 id="modalTitle">Обсудить проект с «Сёстрами»</h3>
+      <p class="modal-sub">Напишем в течение 1 рабочего дня, уточним задачу и подготовим наблюдения по вашему бренду.</p>
+      <form class="lead-form" id="modalForm" style="background:var(--white);">
+        <div>
+          <span class="field-label">Какие направления актуальны (можно несколько)</span>
+          <div class="chip-row" data-chip-group>
+            <button type="button" class="service-chip selected" data-val="SMM">SMM</button>
+            <button type="button" class="service-chip" data-val="Спецпроекты">Спецпроекты</button>
+            <button type="button" class="service-chip" data-val="Инфлюенс и UGC">Инфлюенс и UGC</button>
+            <button type="button" class="service-chip" data-val="Комплекс">Комплекс</button>
+          </div>
+          <input type="hidden" name="direction" value="SMM" />
+        </div>
+        <div>
+          <label class="field-label" for="m1-name">Как к вам обращаться</label>
+          <input class="input" id="m1-name" name="name" type="text" placeholder="Елена, бренд-директор" required />
+        </div>
+        <div>
+          <label class="field-label" for="m1-brand">Бренд или ссылка на сайт / соцсети</label>
+          <input class="input" id="m1-brand" name="brand" type="text" placeholder="Чтобы мы посмотрели категорию до созвона" required />
+        </div>
+        <div>
+          <label class="field-label" for="m1-contact">Куда удобно написать (Telegram, почта или телефон)</label>
+          <input class="input" id="m1-contact" name="contact" type="text" placeholder="@username, name@brand.ru или +7..." required />
+        </div>
+        <label class="pdn-check">
+          <input type="checkbox" name="pdn" checked required />
+          <span>Соглашаюсь на обработку персональных данных в соответствии с <a href="https://sisters.team/policy" target="_blank" rel="noopener">Политикой конфиденциальности</a></span>
+        </label>
+        <button type="submit" class="btn btn-wine">Обсудить проект</button>
+      </form>
+      <div class="form-success" id="modalSuccess">
+        <h4>Спасибо, заявка у нас</h4>
+        <p style="margin:0;color:var(--muted);font-size:14px;">Напишем вам в течение 1 рабочего дня туда, где вы оставили контакт: уточним пару деталей и за 3–5 дней подготовим предметные наблюдения по вашей категории.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const header = document.getElementById('siteHeader');
+      const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 40);
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      // Mobile menu
+      const burger = document.getElementById('burgerBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const closeMobile = document.getElementById('closeMobileMenu');
+      burger.addEventListener('click', () => mobileMenu.classList.add('open'));
+      closeMobile.addEventListener('click', () => mobileMenu.classList.remove('open'));
+      mobileMenu.querySelectorAll('.m-link').forEach((a) => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+      // Client category filter
+      const tabs = document.querySelectorAll('.filter-tab');
+      const items = document.querySelectorAll('.client-item');
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((t) => t.classList.remove('active'));
+          tab.classList.add('active');
+          const cat = tab.dataset.cat;
+          items.forEach((item) => {
+            item.classList.toggle('hidden', cat !== 'all' && item.dataset.cat !== cat);
+          });
+        });
+      });
+
+      // Chip selectors (multi-select)
+      function syncGroupHidden(group) {
+        const hidden = group.parentElement.querySelector('input[type="hidden"]');
+        if (hidden) {
+          const vals = Array.from(group.querySelectorAll('.service-chip.selected')).map((c) => c.dataset.val);
+          hidden.value = vals.join(', ');
+        }
+      }
+      document.querySelectorAll('[data-chip-group]').forEach((group) => {
+        group.querySelectorAll('.service-chip').forEach((chip) => {
+          chip.addEventListener('click', () => {
+            const activeCount = group.querySelectorAll('.service-chip.selected').length;
+            if (chip.classList.contains('selected') && activeCount === 1) return;
+            chip.classList.toggle('selected');
+            syncGroupHidden(group);
+          });
+        });
+      });
+
+      // Prefill direction from service cards
+      document.querySelectorAll('[data-prefill]').forEach((link) => {
+        link.addEventListener('click', () => {
+          const val = link.dataset.prefill;
+          const inlineGroup = document.querySelector('#inlineForm [data-chip-group]');
+          if (inlineGroup) {
+            inlineGroup.querySelectorAll('.service-chip').forEach((c) => {
+              c.classList.toggle('selected', c.dataset.val === val);
+            });
+            syncGroupHidden(inlineGroup);
+          }
+        });
+      });
+
+      // Modal
+      const modal = document.getElementById('leadModal');
+      const modalForm = document.getElementById('modalForm');
+      const modalSuccess = document.getElementById('modalSuccess');
+      const modalTitle = document.getElementById('modalTitle');
+      document.querySelectorAll('[data-open-modal]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          mobileMenu.classList.remove('open');
+          modalTitle.textContent = btn.getAttribute('data-modal-title') || 'Обсудить проект с «Сёстрами»';
+          const pre = btn.getAttribute('data-open-modal');
+          const mGroup = modalForm.querySelector('[data-chip-group]');
+          if (mGroup) {
+            const targetVal = pre || 'SMM';
+            mGroup.querySelectorAll('.service-chip').forEach((c) => c.classList.toggle('selected', c.dataset.val === targetVal));
+            syncGroupHidden(mGroup);
+          }
+          modalForm.style.display = 'grid';
+          modalSuccess.classList.remove('visible');
+          modal.classList.add('open');
+        });
+      });
+      document.getElementById('closeModal').addEventListener('click', () => modal.classList.remove('open'));
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.remove('open');
+      });
+
+      // Forms submit
+      const inlineForm = document.getElementById('inlineForm');
+      const inlineSuccess = document.getElementById('inlineSuccess');
+      inlineForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        inlineForm.style.display = 'none';
+        inlineSuccess.classList.add('visible');
+      });
+      document.getElementById('resetInlineForm').addEventListener('click', () => {
+        inlineForm.reset();
+        const inlineGroup = inlineForm.querySelector('[data-chip-group]');
+        if (inlineGroup) {
+          inlineGroup.querySelectorAll('.service-chip').forEach((c) => c.classList.toggle('selected', c.dataset.val === 'SMM'));
+          syncGroupHidden(inlineGroup);
+        }
+        inlineSuccess.classList.remove('visible');
+        inlineForm.style.display = 'grid';
+      });
+      modalForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        modalForm.style.display = 'none';
+        modalSuccess.classList.add('visible');
+      });
+    })();
+  </script>
+</body>
+</html>

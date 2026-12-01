@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Сёстры — 3 варианта новой главной страницы</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    @font-face {
+      font-family: 'TT Ricks';
+      src: url('./assets/fonts/TT_Ricks_Regular.woff') format('woff');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Onest Local';
+      src: url('./assets/fonts/Onest-Medium.woff') format('woff');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Onest Local';
+      src: url('./assets/fonts/Onest-SemiBold.woff') format('woff');
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --wine: #801E16;
+      --wine-deep: #380C13;
+      --paper: #EBE3D7;
+      --ivory: #FAF7F2;
+      --ink: #212121;
+      --muted: #5C534C;
+      --font-display: 'TT Ricks', Georgia, serif;
+      --font-sans: 'Onest Local', 'Onest', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--font-sans);
+      background: #281013;
+      color: var(--ivory);
+    }
+    button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
+    a { color: inherit; text-decoration: none; }
+
+    .hub-bar {
+      height: 54px;
+      background: var(--wine-deep);
+      border-bottom: 1px solid rgba(250, 247, 242, 0.14);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+      z-index: 40;
+    }
+    .hub-bar.collapsed {
+      height: 0;
+      padding: 0;
+      overflow: hidden;
+      border-bottom: 0;
+    }
+    .hub-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .hub-logo {
+      height: 22px;
+      width: auto;
+      flex-shrink: 0;
+    }
+    .variant-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .variant-tabs::-webkit-scrollbar { display: none; }
+    .v-tab {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: rgba(250, 247, 242, 0.78);
+      border: 1px solid rgba(250, 247, 242, 0.16);
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .v-tab:hover {
+      color: var(--ivory);
+      border-color: rgba(250, 247, 242, 0.42);
+    }
+    .v-tab.active {
+      background: var(--ivory);
+      color: var(--wine-deep);
+      border-color: var(--ivory);
+      font-weight: 600;
+    }
+
+    .hub-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .vp-group {
+      display: flex;
+      background: rgba(250, 247, 242, 0.08);
+      border-radius: 999px;
+      padding: 3px;
+      border: 1px solid rgba(250, 247, 242, 0.14);
+    }
+    .vp-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(250, 247, 242, 0.76);
+    }
+    .vp-btn.active {
+      background: var(--wine);
+      color: var(--ivory);
+    }
+    .hub-action {
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: rgba(250, 247, 242, 0.12);
+      border: 1px solid rgba(250, 247, 242, 0.22);
+      white-space: nowrap;
+    }
+    .hub-action:hover { background: rgba(250, 247, 242, 0.22); }
+    .hub-action.primary {
+      background: var(--wine);
+      border-color: rgba(250, 247, 242, 0.3);
+    }
+
+    .restore-bar-btn {
+      display: none;
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 60;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--wine-deep);
+      color: var(--ivory);
+      border: 1px solid rgba(250, 247, 242, 0.3);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+    .restore-bar-btn.visible { display: inline-flex; }
+
+    /* Stage */
+    .stage-wrap {
+      height: calc(100vh - 54px);
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      padding: 0;
+      background: #230E11;
+      transition: padding 0.2s ease, height 0.2s ease;
+    }
+    .stage-wrap.full-h { height: 100vh; }
+    .stage-wrap.framed { padding: 18px; }
+    .preview-frame {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: var(--ivory);
+      transition: width 0.25s ease, border-radius 0.25s ease;
+    }
+    .stage-wrap.framed .preview-frame {
+      border-radius: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      border: 6px solid #17080A;
+    }
+
+    /* Explanation & Plan Drawer */
+    .notes-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(20, 7, 9, 0.62);
+      backdrop-filter: blur(4px);
+      justify-content: flex-end;
+    }
+    .notes-backdrop.open { display: flex; }
+    .notes-drawer {
+      width: min(620px, 100%);
+      height: 100%;
+      background: var(--ivory);
+      color: var(--ink);
+      overflow-y: auto;
+      padding: 28px 30px 44px;
+      box-shadow: -18px 0 50px rgba(0, 0, 0, 0.35);
+    }
+    .notes-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(33, 33, 33, 0.12);
+      margin-bottom: 22px;
+    }
+    .notes-head h2 {
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 400;
+      margin: 0;
+      line-height: 1.1;
+      color: var(--wine);
+    }
+    .notes-close {
+      width: 36px; height: 36px;
+      border-radius: 999px;
+      background: var(--paper);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .notes-block {
+      margin-bottom: 24px;
+    }
+    .notes-block h3 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 400;
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+    .notes-block p, .notes-block li {
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .notes-block ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 6px; }
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .swatch {
+      background: #fff;
+      border: 1px solid rgba(33, 33, 33, 0.1);
+      border-radius: 12px;
+      padding: 8px;
+      font-size: 12px;
+    }
+    .swatch-box {
+      height: 34px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      border: 1px solid rgba(33, 33, 33, 0.08);
+    }
+    .compare-cards {
+      display: grid;
+      gap: 10px;
+    }
+    .compare-card {
+      background: var(--paper);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .compare-card strong {
+      display: block;
+      color: var(--wine);
+      margin-bottom: 4px;
+      font-size: 14.5px;
+    }
+    .plan-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+    .plan-table th, .plan-table td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid rgba(33, 33, 33, 0.1);
+      vertical-align: top;
+    }
+    .plan-table th {
+      color: var(--wine);
+      font-weight: 600;
+      background: var(--paper);
+    }
+
+    @media (max-width: 980px) {
+      .vp-group, .hub-logo { display: none; }
+      .hub-bar { padding: 0 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hub-bar" id="hubBar">
+    <div class="hub-left">
+      <img src="./assets/img/logo-oval-ivory.svg" alt="Сёстры" class="hub-logo" />
+      <div class="variant-tabs" role="tablist" aria-label="Варианты главной страницы">
+        <button type="button" class="v-tab active" data-src="./variant-1-rebuild.html">1 · Бережная пересборка</button>
+        <button type="button" class="v-tab" data-src="./variant-2-atelier.html">2 · Авторский крафт</button>
+        <button type="button" class="v-tab" data-src="./variant-3-editorial.html">3 · Редакционный флагман</button>
+      </div>
+    </div>
+
+    <div class="hub-right">
+      <div class="vp-group" aria-label="Ширина просмотра">
+        <button type="button" class="vp-btn active" data-width="100%">Десктоп</button>
+        <button type="button" class="vp-btn" data-width="768px">Планшет 768</button>
+        <button type="button" class="vp-btn" data-width="390px">Мобильный 390</button>
+      </div>
+      <button type="button" class="hub-action primary" id="openNotes">Пояснение и план</button>
+      <a href="./variant-1-rebuild.html" target="_blank" rel="noopener" class="hub-action" id="openSeparate">Открыть отдельно ↗</a>
+      <button type="button" class="hub-action" id="hideBarBtn" title="Свернуть верхнюю панель">Скрыть панель</button>
+    </div>
+  </header>
+
+  <button type="button" class="restore-bar-btn" id="restoreBarBtn">Показать панель вариантов</button>
+
+  <main class="stage-wrap" id="stageWrap">
+    <iframe
+      id="previewFrame"
+      class="preview-frame"
+      src="./variant-1-rebuild.html"
+      title="Предпросмотр варианта главной страницы агентства «Сёстры»"
+    ></iframe>
+  </main>
+
+  <aside class="notes-backdrop" id="notesBackdrop" aria-hidden="true">
+    <div class="notes-drawer">
+      <div class="notes-head">
+        <div>
+          <div style="font-size:11.5px;text-transform:uppercase;letter-spacing:0.12em;color:var(--muted);margin-bottom:4px;">Артефакт переупаковки сайта</div>
+          <h2>Что изменили и как выбрать вариант</h2>
+        </div>
+        <button type="button" class="notes-close" id="closeNotes" aria-label="Закрыть">✕</button>
+      </div>
+
+      <div class="notes-block">
+        <h3>Новая цветовая и смысловая логика</h3>
+        <p>
+          Во всех трёх вариантах заменили яркий красный на винную палитру брендбука, отказались от старой метафоры камня и случайного пина с фото, убрали длинную строку второстепенных услуг и смягчили подачу команды. В фокусе 3 ключевых направления: <strong>SMM</strong>, <strong>Спецпроекты</strong> и <strong>Инфлюенс и UGC</strong>.
+        </p>
+        <div class="swatches">
+          <div class="swatch">
+            <div class="swatch-box" style="background:#801E16;"></div>
+            <strong>#801E16</strong><br />Глубокий винный
+          </div>
+          <div class="swatch">
+            <div class="swatch-box" style="background:#EBE3D7;"></div>
+            <strong>#EBE3D7</strong><br />Состаренная бумага
+          </div>
+          <div class="swatch">
+            <div class="swatch-box" style="background:#FAF7F2;"></div>
+            <strong>#FAF7F2</strong><br />Тёплая кость
+          </div>
+          <div class="swatch">
+            <div class="swatch-box" style="background:#212121;"></div>
+            <strong>#212121</strong><br />Тёплый графит
+          </div>
+        </div>
+      </div>
+
+      <div class="notes-block">
+        <h3>Сравнение трёх вариантов</h3>
+        <div class="compare-cards">
+          <div class="compare-card">
+            <strong>Вариант 1 · Бережная пересборка текущего сайта</strong>
+            Сохраняет привычную архитектуру <code>sisters.team</code> (красный первый экран, 4 вертикальные карточки кейсов, сетка клиентов, блок подхода и заявка), но полностью очищает визуал и тексты. Самый быстрый и безопасный путь внедрения на Тильде.
+          </div>
+          <div class="compare-card">
+            <strong>Вариант 2 · Сильное обновление: «Авторский крафт»</strong>
+            Раскрывает бриф и «Визуальную концепцию»: асимметричный разворот с бумажной папкой и сургучной печатью, картотека 3 направлений, кейсы с личным вкладом команды, кружевной медальон в винном блоке принципов и открытка-конверт для заявки.
+          </div>
+          <div class="compare-card">
+            <strong>Вариант 3 · Сильное обновление: «Редакционный флагман»</strong>
+            Ориентирован на бренд-директоров крупных компаний: журнальный сплит-первый экран с каруселью, аккордеон услуг с тиснеными цифрами, асимметричная сетка кейсов с фильтром и пошаговый 5-дневный старт работы.
+          </div>
+        </div>
+      </div>
+
+      <div class="notes-block">
+        <h3>План обновления остального сайта до конца года</h3>
+        <table class="plan-table">
+          <thead>
+            <tr>
+              <th>Этап</th>
+              <th>Страницы</th>
+              <th>Что меняем</th>
+              <th>Формат и команда</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Неделя 1–2</td>
+              <td>Главная + шапка/подвал</td>
+              <td>Выбор 1 из 3 концепций, вёрстка, перенос на домен</td>
+              <td>Дизайн и вёрстка на Тильде (ПМ, дизайнер, разработчик)</td>
+            </tr>
+            <tr>
+              <td>Неделя 3–4</td>
+              <td><code>/services</code> и <code>/principles</code></td>
+              <td>Новая палитра, отказ от прежних метафор, фокус на 3 направлениях</td>
+              <td>Редактура и дизайн (копирайтер, дизайнер)</td>
+            </tr>
+            <tr>
+              <td>Неделя 5–6</td>
+              <td><code>/cases</code> и карточки кейсов</td>
+              <td>Блок «Вклад команды», уточнённые метрики, винные акценты</td>
+              <td>Контент-сборка и вёрстка (ПМ, копирайтер)</td>
+            </tr>
+            <tr>
+              <td>Неделя 7–8</td>
+              <td><code>/vacancies</code> и <code>/contacts</code></td>
+              <td>Единый тон в разделе «Сотрудничество», политика ПДн, полировка адаптива</td>
+              <td>Финальный QA и публикация (ПМ, разработчик)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      const frame = document.getElementById('previewFrame');
+      const openSeparate = document.getElementById('openSeparate');
+      const vTabs = document.querySelectorAll('.v-tab');
+      const vpBtns = document.querySelectorAll('.vp-btn');
+      const stageWrap = document.getElementById('stageWrap');
+
+      vTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          vTabs.forEach((t) => t.classList.remove('active'));
+          tab.classList.add('active');
+          const src = tab.dataset.src;
+          frame.setAttribute('src', src);
+          openSeparate.setAttribute('href', src);
+        });
+      });
+
+      vpBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          vpBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const w = btn.dataset.width;
+          frame.style.width = w;
+          stageWrap.classList.toggle('framed', w !== '100%');
+        });
+      });
+
+      const hubBar = document.getElementById('hubBar');
+      const restoreBtn = document.getElementById('restoreBarBtn');
+      document.getElementById('hideBarBtn').addEventListener('click', () => {
+        hubBar.classList.add('collapsed');
+        stageWrap.classList.add('full-h');
+        restoreBtn.classList.add('visible');
+      });
+      restoreBtn.addEventListener('click', () => {
+        hubBar.classList.remove('collapsed');
+        stageWrap.classList.remove('full-h');
+        restoreBtn.classList.remove('visible');
+      });
+
+      const notes = document.getElementById('notesBackdrop');
+      document.getElementById('openNotes').addEventListener('click', () => notes.classList.add('open'));
+      document.getElementById('closeNotes').addEventListener('click', () => notes.classList.remove('open'));
+      notes.addEventListener('click', (e) => { if (e.target === notes) notes.classList.remove('open'); });
+    })();
+  </script>
+</body>
+</html>
