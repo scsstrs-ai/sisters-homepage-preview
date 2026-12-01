@@ -148,8 +148,8 @@
 
     /* Clients & Awards */
     .clients-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .client-box { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
-    .client-box img { height: 24px; max-width: 128px; object-fit: contain; object-align: left; }
+    .client-box { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: flex; align-items: center; justify-content: center; min-height: 70px; }
+    .client-box img { height: 26px; max-width: 136px; object-fit: contain; }
     .client-meta { font-size: 13px; color: var(--muted); }
     .awards-row { margin-top: 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
     .award-pill { background: var(--paper); border-radius: 14px; padding: 16px 18px; }
@@ -207,56 +207,61 @@
     }
   </style>
 </head>
-<body data-variant="v6" data-variant-title="Вариант 6 · Ткём полотно и рюшечки">
+<body data-variant="v6" data-variant-title="Вариант 6 · В четыре руки">
   <section class="concept-prologue" id="big-idea" data-section-title="Большая идея и ключевые сообщения">
     <div class="cp-wrap">
       <div class="cp-not-site-banner cr-ignore">
         <span class="cp-not-site-badge">Служебный блок · Это ещё не сайт, а стратегическая подводка</span>
-        <span class="cp-not-site-note">Ниже — большая идея и тезисы для внутренней команды. Сам макет сайта начинается ниже после тёмной полосы.</span>
+        <span class="cp-not-site-note">Ниже — большая идея и тезисы для внутренней команды. Сам макет сайта начинается после тёмной полосы.</span>
       </div>
       <div class="cp-vote-mount cr-ignore" data-vote-mount></div>
       <div class="cp-top-bar">
-        <span class="cp-eyebrow cr-ignore">Вариант 6 · Формат совместного ручного труда</span>
-        <span class="cp-hint cr-ignore">Нажмите на любой заголовок или абзац ниже, чтобы поправить формулировку или оставить комментарий</span>
+        <span class="cp-eyebrow cr-ignore">Вариант 6 · Работа в четыре руки</span>
+        <span class="cp-hint cr-ignore">Нажмите на любой текст ниже, чтобы поправить формулировку или оставить комментарий</span>
       </div>
-      <div class="cp-head-grid">
-        <div class="cp-big-idea">
-          <h2>Большая идея: вместе с вами ткём полотно коммуникаций — с любовью вышивая каждую рюшечку</h2>
-          <div class="cp-hook">Хук: «Конвейер делает ровно, но холодно. Мы плетём историю бренда в четыре руки с вами — вручную выверяя каждую деталь, на которой теплеет взгляд».</div>
-          <p>
-            Покупатель за 1,65 секунды отличает живую заботу от пластикового потока. Когда вы приносите знание продукта, а наши мастера добавляют вкус, юмор и внимание к каждой мелочи, аудитория платит доверием и покупкой без скидок.
-          </p>
+      <div class="cp-big-idea">
+        <h2>Большая идея: работаем в четыре руки с командой клиента — с вниманием к каждой детали</h2>
+        <div class="cp-hook">Хук: «Конвейер делает ровно, но холодно. Мы собираем проекты вместе с вами, вручную выверяя детали — от реквизита в кадре до ответа в комментариях».</div>
+      </div>
+      <details class="cp-details">
+        <summary class="cp-details-summary cr-ignore">Развернуть тезисы концепции и TOV ▾</summary>
+        <div class="cp-head-grid">
+          <div class="cp-big-idea">
+            <p>
+              Покупатель за секунду отличает живую работу от шаблона. Когда вы приносите знание продукта, а наши авторы добавляют вкус, юмор и внимание к мелочам, бренд выбирают без скидок.
+            </p>
+          </div>
+          <aside class="cp-tov-card">
+            <div class="cp-tov-label cr-ignore">Интонация и нерв</div>
+            <p>
+              Тёплая команда для взрослых брендов: показываем конкретные детали и связываем ручную выделку прямо с охватами и продажами.
+            </p>
+          </aside>
         </div>
-        <aside class="cp-tov-card">
-          <div class="cp-tov-label cr-ignore">Интонация и нерв</div>
-          <p>
-            Тёплая ремесленная мастерская для взрослых брендов: говорим через конкретные детали («стежки»), показываем имена людей и связываем ручную выделку прямо с охватами и продажами.
-          </p>
-        </aside>
-      </div>
-      <div class="cp-messages-label cr-ignore">Ключевые сообщения для аудитории</div>
-      <div class="cm-grid">
-        <article class="cm-card">
-          <span class="cm-num cr-ignore">01 · В ЧЕТЫРЕ РУКИ</span>
-          <h3>Не отгружаем макеты в закрытой коробке</h3>
-          <p>Соединяем ваше знание продукта изнутри с нашей насмотренностью — соавторство вместо формальной приёмки по акту.</p>
-        </article>
-        <article class="cm-card">
-          <span class="cm-num cr-ignore">02 · МЕЛОЧИ РЕШАЮТ</span>
-          <h3>Каждая «рюшечка» работает на цифру</h3>
-          <p>Кастомный TG-эмодзи, живой ответ модератора или домашняя скатерть в кадре повышают ERR, досмотры и переходы.</p>
-        </article>
-        <article class="cm-card">
-          <span class="cm-num cr-ignore">03 · ЗАЩИТА ОТ КЛОНОВ</span>
-          <h3>Тонкую интонацию нельзя скопировать</h3>
-          <p>Упаковку и состав конкурент повторит за полгода, а живую ткань вокруг бренда придётся растить годами.</p>
-        </article>
-        <article class="cm-card">
-          <span class="cm-num cr-ignore">04 · ДРУЖНЫЙ СТАНОК</h3>
-          <h3>Нить не рвётся между отделами</h3>
-          <p>Когда стратег, иллюстратор и продюсер любят работать вместе, замысел доходит до зрителя без потерь.</p>
-        </article>
-      </div>
+        <div class="cp-messages-label cr-ignore">Ключевые сообщения для аудитории</div>
+        <div class="cm-grid">
+          <article class="cm-card">
+            <span class="cm-num cr-ignore">01 · В ЧЕТЫРЕ РУКИ</span>
+            <h3>Не отгружаем макеты в закрытой коробке</h3>
+            <p>Соединяем ваше знание продукта изнутри с нашей насмотренностью — соавторство вместо формальной приёмки по акту.</p>
+          </article>
+          <article class="cm-card">
+            <span class="cm-num cr-ignore">02 · МЕЛОЧИ РЕШАЮТ</span>
+            <h3>Каждая деталь работает на цифру</h3>
+            <p>Кастомный TG-эмодзи, живой ответ модератора или домашний ролик повышают ERR, досмотры и переходы.</p>
+          </article>
+          <article class="cm-card">
+            <span class="cm-num cr-ignore">03 · ЗАЩИТА ОТ КЛОНОВ</span>
+            <h3>Тонкую интонацию нельзя скопировать</h3>
+            <p>Упаковку и состав конкурент повторит за полгода, а живое комьюнити вокруг бренда придётся растить годами.</p>
+          </article>
+          <article class="cm-card">
+            <span class="cm-num cr-ignore">04 · ОДНА КОМАНДА</span>
+            <h3>Идея не теряется по дороге к съёмкам</h3>
+            <p>Стратег, иллюстратор и продюсер работают вместе с первого дня запуска.</p>
+          </article>
+        </div>
+      </details>
     </div>
     <div class="cp-divider cr-ignore">▼ Конец стратегической подводки · Ниже начинается сам макет главной страницы сайта ▼</div>
   </section>
@@ -267,14 +272,12 @@
         <img src="./assets/img/logo-wordmark-wine.svg" alt="Сёстры" />
       </a>
       <nav class="nav-links" aria-label="Разделы сайта">
-        <a href="#services">Услуги</a>
         <a href="#cases">Кейсы</a>
-        <a href="#principles">Принципы</a>
-        <a href="#cooperation">Сотрудничество</a>
+        <a href="#services">Услуги</a>
         <a href="#contacts">Контакты</a>
       </nav>
       <div style="display:flex;align-items:center;gap:10px;">
-        <button type="button" class="btn btn-wine" data-open-modal>Собирать вместе</button>
+        <button type="button" class="btn btn-wine" data-open-modal>Обсудить проект</button>
         <button type="button" class="burger-btn" id="burgerBtn" aria-label="Меню">☰</button>
       </div>
     </div>
@@ -286,25 +289,24 @@
       <button type="button" id="closeSheet" style="font-size:24px;color:var(--ivory);">✕</button>
     </div>
     <nav>
-      <a href="#services" class="s-link">Услуги</a><a href="#cases" class="s-link">Кейсы</a><a href="#principles" class="s-link">Принципы</a><a href="#cooperation" class="s-link">Сотрудничество</a><a href="#contacts" class="s-link">Контакты</a>
+      <a href="#cases" class="s-link">Кейсы</a><a href="#services" class="s-link">Услуги</a><a href="#contacts" class="s-link">Контакты</a>
     </nav>
-    <button type="button" class="btn btn-ivory" data-open-modal>Собирать вместе</button>
+    <button type="button" class="btn btn-ivory" data-open-modal>Обсудить проект</button>
   </div>
 
   <main id="top">
     <section class="craft-hero" data-section-title="Первый экран">
       <div class="container craft-hero-grid">
         <div>
-          <span class="eyebrow">Креативное агентство «Сёстры» · С 2017 года</span>
           <h1 class="craft-h1">
-            Вместе с вами ткём полотно бренда — с теплом вышивая <span>каждую рюшечку</span> и смысл
+            Работаем над брендом <span>в четыре руки</span> — с вниманием к мелочам
           </h1>
           <p class="craft-lead">
-            Конвейерные агентства делают ровно, но без души — поэтому их ленты пролистывают за секунду. Мы работаем с клиентом в четыре руки: от интонации ночного ответа в комментариях до реквизита в кадре, превращая заботу о деталях в миллионы просмотров и лояльность на полке.
+            Соединяем ваше знание продукта со своим опытом в SMM, спецпроектах и UGC — без конвейера.
           </p>
           <div style="display:flex;flex-wrap:wrap;gap:12px;">
-            <button type="button" class="btn btn-wine" data-open-modal>Обсудить ваш проект</button>
-            <a href="#cases" class="btn btn-outline">Посмотреть стежки в кейсах ↓</a>
+            <button type="button" class="btn btn-wine" data-open-modal>Обсудить проект</button>
+            <a href="#cases" class="btn btn-outline">Кейсы ↓</a>
           </div>
         </div>
         <aside class="medallion-stage">
@@ -314,36 +316,31 @@
               <img src="./assets/img/logo-wordmark-wine.svg" alt="Сёстры" />
             </div>
           </div>
-          <p class="hand-note">«Каждая ручная деталь заметна зрителю — и работает на доверие лучше скидок»</p>
         </aside>
       </div>
     </section>
 
-    <section class="stitches-sec" id="cases" data-section-title="Лупа на стежке: кейсы">
+    <section class="stitches-sec" id="cases" data-section-title="Детали и цифры">
       <div class="container">
         <div class="sec-head">
-          <span class="eyebrow">Лупа на стежке</span>
-          <h2 class="sec-title">Маленькие ручные находки, которые сделали большую кассу</h2>
-          <p class="sec-sub">Показываем рядом две вещи: тёплую «рюшечку», придуманную командой от сердца, и твёрдую цифру, которую она дала бизнесу.</p>
+          <h2 class="sec-title">Детали, которые дали большие цифры</h2>
         </div>
         <div class="stitches-grid">
           <article class="stitch-card">
             <div class="stitch-media"><img src="./assets/img/case-lovegen.png" alt="Love Generation" /></div>
             <div class="stitch-body">
-              <div class="case-metric">22,9 млн показов · 256% выполнения плана</div>
-              <h3>Love Generation: клуб авторов и эмодзи тушей</h3>
-              <div class="stitch-zoom"><strong>Тот самый стежок:</strong> иллюстратор вручную отрисовала кастомный TG-эмодзи-пак тушей Empathy и Happiness, а менеджеры отсмотрели сотни проб первых 20 авторов Love Generation Girls.</div>
-              <p>Итог: 190+ органических упоминаний в Telegram, 17 млн показов в ВК, 4,9 млн в IG* и 1 млн+ в TT с полного нуля.</p>
+              <div class="case-metric">22,9 млн показов · 256% плана</div>
+              <h3>Love Generation</h3>
+              <div class="stitch-zoom"><strong>Что сработало:</strong> отрисовали вручную TG-эмодзи тушей Empathy и Happiness и отобрали 20 авторов в клуб бренда.</div>
             </div>
           </article>
 
           <article class="stitch-card">
             <div class="stitch-media"><img src="./assets/img/case-vips.png" alt="VIPS" /></div>
             <div class="stitch-body">
-              <div class="case-metric">Золото G8 «Отлетевший SMM» · 1,4 млн+ показов</div>
-              <h3>VIPS: ироничный Ренессанс вместо скучного промо</h3>
-              <div class="stitch-zoom"><strong>Тот самый стежок:</strong> арт-директор сшила коллажи с классической живописью и бумажной аппликацией, а копирайтер вживую вела нейросетевые квесты в комментариях.</div>
-              <p>Итог: цена старта просмотра 0,05 ₽, +32% к ERR и главная награда фестиваля G8.</p>
+              <div class="case-metric">Золото G8 · 1,4 млн+ показов · +32% ERR</div>
+              <h3>VIPS («VIPSкусство»)</h3>
+              <div class="stitch-zoom"><strong>Что сработало:</strong> собрали коллажи с классической живописью и вживую вели нейросетевые квесты в комментариях.</div>
             </div>
           </article>
 
@@ -351,43 +348,40 @@
             <div class="stitch-media"><img src="./assets/img/case-konfitery.png" alt="Ура, Кондитеры!" /></div>
             <div class="stitch-body">
               <div class="case-metric">ERV 5,6% · рост базы ×2 за месяц</div>
-              <h3>Ура, Кондитеры!: уютные ролики без логотипа</h3>
-              <div class="stitch-zoom"><strong>Тот самый стежок:</strong> вместо рекламных плашек сняли тёплые домашние сюжеты с постоянной героиней и руками отвечали на каждый комментарий ссылкой на WB/Ozon.</div>
-              <p>Итог: покупатели мягко запомнили смену упаковки в цвет Тиффани и не потеряли марку на полке.</p>
+              <h3>Ура, Кондитеры!</h3>
+              <div class="stitch-zoom"><strong>Что сработало:</strong> сняли домашние сюжеты без рекламных плашек и переводили комментаторов ссылкой на WB и Ozon.</div>
             </div>
           </article>
 
           <article class="stitch-card">
-            <div class="stitch-media"><img src="./assets/img/fmcg-shelf.png" alt="Степь и Ветер, Concept и Ягод Сок" /></div>
+            <div class="stitch-media"><img src="./assets/img/case-lapochka.png" alt="Lapochka" /></div>
             <div class="stitch-body">
-              <div class="case-metric">1-е место WDA ’25 · Шортлист «1Й»</div>
-              <h3>Lapochka, Степь и Ветер и «Ягод Сок»: полка и сюжеты</h3>
-              <div class="stitch-zoom"><strong>Тот самый стежок:</strong> для Lapochka превратили отзывы с Ozon в мультсериал на 700 тыс.+ просмотров (и за 48 ч собрали ролик с «Союзмультфильмом»), а «Степь и Ветер» отстроили по упаковке через полевые интервью.</div>
-              <p>Итог: 1 000+ точек в ритейле для Lapochka и шортлист фестиваля «1Й» за разработку бренда «Ягод Сок».</p>
+              <div class="case-metric">1-е место WDA ’25 · 700 тыс.+ просмотров</div>
+              <h3>Лимонады Lapochka</h3>
+              <div class="stitch-zoom"><strong>Что сработало:</strong> превратили жалобы на наклейки с Ozon в мультсериал и за 48 часов собрали ролик с «Союзмультфильмом».</div>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="services" data-section-title="Три нити полотна (Услуги)">
+    <section id="services" data-section-title="Услуги агентства">
       <div class="container">
         <div class="sec-head">
-          <span class="eyebrow">Услуги агентства</span>
-          <h2 class="sec-title">Три нити, из которых мы ткём присутствие бренда</h2>
+          <h2 class="sec-title">Три главных направления</h2>
         </div>
         <div class="srv-grid">
           <article class="srv-card">
-            <div><h3>SMM и комьюнити</h3><p>Тонкая настройка голоса, визуальный код и тёплые диалоги с покупателями вместо сухого автопостинга.</p></div>
-            <div class="srv-foot">+10 000 за 3 мес. в Nume × Lamoda · 5 лет с Lapochka</div>
+            <div><h3>SMM и комьюнити</h3><p>Настройка голоса, визуальный код и тёплые диалоги с покупателями вместо автопостинга.</p></div>
+            <div class="srv-foot">Средний контракт — 2+ года</div>
           </article>
           <article class="srv-card">
-            <div><h3>Спецпроекты</h3><p>Мультсериалы, стикерпаки, интерактивные квесты и коллабы с партнёрами, сшитые вручную под продукт.</p></div>
-            <div class="srv-foot">Стикеры ВкусВилл «Сгоряча» · Золото G8</div>
+            <div><h3>Спецпроекты</h3><p>Мультсериалы, стикерпаки, интерактивные квесты и коллабы, собранные под задачу продукта.</p></div>
+            <div class="srv-foot">Золото G8 · 1-е место WDA ’25</div>
           </article>
           <article class="srv-card">
-            <div><h3>Инфлюенс и UGC</h3><p>Снимаем честные ролики и интеграции с базой из 200+ авторов, которые реально любят вашу категорию.</p></div>
-            <div class="srv-foot">МИФ · Love Generation · Ура, Кондитеры!</div>
+            <div><h3>Инфлюенс и UGC</h3><p>Живые ролики и интеграции со своей базой из 200+ авторов без накруток.</p></div>
+            <div class="srv-foot">Для Reels, WB и Ozon</div>
           </article>
         </div>
       </div>
@@ -395,60 +389,39 @@
 
     <section id="clients" data-section-title="Клиенты и награды" style="background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
       <div class="container">
-        <div class="sec-head"><span class="eyebrow">Кому помогаем</span><h2 class="sec-title">Бренды, в историю которых вплели свой штрих</h2></div>
+        <div class="sec-head"><h2 class="sec-title">Нам доверяют</h2></div>
         <div class="clients-grid">
-          <div class="client-box"><img src="./assets/img/clients/vkusvill.svg" alt="ВкусВилл" /><span class="client-meta">Маскоты и стикерпак «Сгоряча»</span></div>
-          <div class="client-box"><img src="./assets/img/clients/lovegen.svg" alt="Love Generation" /><span class="client-meta">22,9 млн показов · TG-эмодзи</span></div>
-          <div class="client-box"><img src="./assets/img/clients/lapochka.svg" alt="Lapochka" /><span class="client-meta">1-е место WDA ’25 · 1 000+ точек</span></div>
-          <div class="client-box"><img src="./assets/img/clients/nume.svg" alt="Nume" /><span class="client-meta">Запуск соцсетей Lamoda с нуля</span></div>
-          <div class="client-box"><img src="./assets/img/clients/mif.svg" alt="МИФ" /><span class="client-meta">Инфлюенс книжного маркета</span></div>
-          <div class="client-box"><img src="./assets/img/clients/aviasales.svg" alt="Aviasales" /><span class="client-meta">Тревел-рилсы «Короче» в ЕКБ</span></div>
-          <div class="client-box"><img src="./assets/img/clients/vips.svg" alt="VIPS" /><span class="client-meta">Золото G8 · коллажи и квесты</span></div>
-          <div class="client-box"><img src="./assets/img/clients/stepiveter.svg" alt="Степь и Ветер" /><span class="client-meta">Полевые исследования и дизайн</span></div>
-          <div class="client-box"><img src="./assets/img/clients/deephouse.svg" alt="DeepHouse" /><span class="client-meta">SMM «Стул. Спасибо, что живой»</span></div>
+          <div class="client-box"><img src="./assets/img/clients/vkusvill.svg" alt="ВкусВилл" /></div>
+          <div class="client-box"><img src="./assets/img/clients/lovegen.svg" alt="Love Generation" /></div>
+          <div class="client-box"><img src="./assets/img/clients/lapochka.svg" alt="Lapochka" /></div>
+          <div class="client-box"><img src="./assets/img/clients/nume.svg" alt="Nume" /></div>
+          <div class="client-box"><img src="./assets/img/clients/mif.svg" alt="МИФ" /></div>
+          <div class="client-box"><img src="./assets/img/clients/aviasales.svg" alt="Aviasales" /></div>
+          <div class="client-box"><img src="./assets/img/clients/vips.svg" alt="VIPS" /></div>
+          <div class="client-box"><img src="./assets/img/clients/stepiveter.svg" alt="Степь и Ветер" /></div>
+          <div class="client-box"><img src="./assets/img/clients/deephouse.svg" alt="DeepHouse" /></div>
         </div>
         <div class="awards-row">
-          <div class="award-pill"><strong>1-е место WDA ’25</strong><span>«Контент-маркетинг» · Lapochka</span></div>
-          <div class="award-pill"><strong>23 место Рейтинга Рунета ’25</strong><span>Среди SMM-агентств России</span></div>
-          <div class="award-pill"><strong>Золото G8 &amp; Шортлист «1Й»</strong><span>VIPS и бренд морса «Ягод Сок»</span></div>
+          <div class="award-pill"><strong>1-е место WDA ’25</strong><span>Контент-маркетинг · Lapochka</span></div>
+          <div class="award-pill"><strong>23 место Рейтинга Рунета ’25</strong><span>Топ SMM-агентств России</span></div>
+          <div class="award-pill"><strong>Золото G8 · Шорт-лист «1Й»</strong><span>Спецпроект VIPS · бренд «Ягод Сок»</span></div>
         </div>
       </div>
     </section>
 
-    <section class="principles-band" id="principles" data-section-title="Принципы мастерской">
+    <section id="contacts" data-section-title="Контакты">
       <div class="container">
-        <div class="sec-head"><span class="eyebrow" style="color:var(--paper);">Дружная мастерская</span><h2 class="sec-title">Четыре руки за одним станком — как работаем с вами</h2></div>
-        <div class="principles-grid">
-          <article class="p-card"><h3>Никакой проходной рутины</h3><p>Даже будничный пост или ответ в комментариях держит планку марки — иначе ткань бренда быстро ползёт по швам.</p></article>
-          <article class="p-card"><h3>Соавторство без стен</h3><p>Мы дружим внутри команды и строим такой же тёплый круг с вами: вместе докручиваем идеи до блеска.</p></article>
-          <article class="p-card"><h3>Каждую «рюшечку» проверяем задачей</h3><p>Любим красоту, но рисуем и вышиваем детали не для портфолио, а чтобы покупатель улыбнулся и выбрал вас.</p></article>
-          <article class="p-card"><h3>Растим долгую ценность марки</h3><p>С нами остаются в среднем на 2+ года — потому что год за годом полотно бренда становится только богаче.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section id="cooperation" data-section-title="Сотрудничество и контакты">
-      <div class="container">
-        <div class="coop-band">
+        <div class="brief-grid">
           <div>
-            <strong style="display:block;font-size:17px;color:var(--wine);margin-bottom:4px;">Сотрудничество с брендами и в команде</strong>
-            <span style="font-size:14.5px;color:var(--muted);">Готовы взять одно направление или сшить комплекс целиком. Авторам и дизайнерам, любящим детали, всегда рады в команде.</span>
-          </div>
-          <a href="https://sisters.team/vacancies" target="_blank" rel="noopener" class="btn btn-outline">Вакансии и авторы ↗</a>
-        </div>
-
-        <div class="brief-grid" id="contacts">
-          <div>
-            <span class="eyebrow">Познакомиться</span>
-            <h2 class="sec-title" style="font-size:34px;">Начните рассказ — мы принесём первые эскизы и разбор за 3–5 дней</h2>
-            <p style="color:var(--muted);margin:10px 0 18px;">Первый ответ в течение 1 рабочего дня, затем — разбор вашей полки, конкурентов и первые направления идей.</p>
+            <h2 class="sec-title" style="font-size:34px;">Расскажите о проекте</h2>
+            <p style="color:var(--muted);margin:10px 0 18px;">Ответим в течение рабочего дня, посмотрим ваши соцсети и вернёмся с первыми идеями и сметой.</p>
             <p style="margin:0;font-size:14.5px;"><a href="mailto:hello@sisters.team" style="color:var(--wine);text-decoration:underline;">hello@sisters.team</a> · <a href="https://t.me/sistersagency" target="_blank" rel="noopener" style="color:var(--wine);text-decoration:underline;">Telegram @sistersagency</a></p>
           </div>
           <div>
             <form class="brief-form" id="briefForm">
               <input type="hidden" name="direction" value="SMM" />
               <div>
-                <span class="field-lbl">Направления (можно несколько)</span>
+                <span class="field-lbl">Направление</span>
                 <div class="chip-row" data-chips>
                   <button type="button" class="chip-btn active" data-val="SMM">SMM</button>
                   <button type="button" class="chip-btn" data-val="Спецпроекты">Спецпроекты</button>
@@ -459,13 +432,13 @@
               <div><label class="field-lbl" for="v6Name">Имя *</label><input class="input" id="v6Name" type="text" placeholder="Ваше имя" required /></div>
               <div><label class="field-lbl" for="v6Brand">Бренд или ссылка *</label><input class="input" id="v6Brand" type="text" placeholder="Сайт или соцсеть" required /></div>
               <div><label class="field-lbl" for="v6Contact">Telegram, почта или телефон *</label><input class="input" id="v6Contact" type="text" placeholder="@username или +7 ..." required /></div>
-              <label class="pdn-check"><input type="checkbox" required /><span>Согласен на обработку персональных данных согласно <a href="https://sisters.team/policy" target="_blank" rel="noopener">политике агентства</a>.</span></label>
+              <label class="pdn-check"><input type="checkbox" required /><span>Согласен с <a href="https://sisters.team/policy" target="_blank" rel="noopener">политикой конфиденциальности</a>.</span></label>
               <button type="submit" class="btn btn-wine" style="width:100%;">Отправить заявку</button>
             </form>
             <div class="brief-success" id="briefSuccess">
               <h3 style="font-family:var(--font-display);font-size:26px;font-weight:400;margin:0 0 8px;color:var(--wine);">Заявка получена</h3>
-              <p style="margin:0 0 12px;font-size:14px;color:var(--muted);">Ответим за 1 рабочий день, а через 3–5 дней принесём разбор категории.</p>
-              <button type="button" class="btn btn-outline" id="briefReset">Заполнить заново</button>
+              <p style="margin:0 0 12px;font-size:14px;color:var(--muted);">Ответим в течение рабочего дня и вернёмся с идеями.</p>
+              <button type="button" class="btn btn-outline" id="briefReset">Отправить ещё</button>
             </div>
           </div>
         </div>
@@ -478,10 +451,10 @@
       <div class="footer-cols">
         <div>
           <img src="./assets/img/logo-oval-ivory.svg" alt="Сёстры" style="height:32px;margin-bottom:12px;" />
-          <p style="margin:0 0 12px;font-size:14px;color:rgba(250,247,242,0.8);">Креативное агентство «Сёстры». Ручная выделка, любовь к деталям и твёрдые цифры · с 2017 года.</p>
+          <p style="margin:0 0 12px;font-size:14px;color:rgba(250,247,242,0.8);">Креативное агентство «Сёстры» · с 2017 года.</p>
           <a href="https://drive.google.com/file/d/1VAwCf9RfhMiAAys_fpfehHnyWE8hgiDJ/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-ivory">Портфолио PDF</a>
         </div>
-        <div><h4>Навигация</h4><div class="f-list"><a href="#services">Услуги</a><a href="#cases">Кейсы</a><a href="#principles">Принципы</a><a href="#cooperation">Сотрудничество</a><a href="#contacts">Контакты</a></div></div>
+        <div><h4>Навигация</h4><div class="f-list"><a href="#cases">Кейсы</a><a href="#services">Услуги</a><a href="#contacts">Контакты</a><a href="https://sisters.team/vacancies" target="_blank" rel="noopener">Вакансии</a></div></div>
         <div><h4>Площадки</h4><div class="f-list"><a href="mailto:hello@sisters.team">hello@sisters.team</a><a href="https://t.me/sistersagency" target="_blank" rel="noopener">@sistersagency</a><a href="https://vk.com/sstrs_go" target="_blank" rel="noopener">ВКонтакте</a><a href="https://www.behance.net/sisters_team" target="_blank" rel="noopener">Behance</a></div></div>
       </div>
       <div class="footer-bar">
@@ -494,9 +467,8 @@
   <div class="modal-bg" id="modalBg">
     <div class="modal-card">
       <button type="button" class="modal-x" id="modalX" aria-label="Закрыть">✕</button>
-      <span class="eyebrow">В мастерскую «Сестёр»</span>
       <h3 id="modalTitle" style="font-family:var(--font-display);font-size:28px;font-weight:400;margin:0 0 8px;">Обсудить проект</h3>
-      <p style="margin:0 0 14px;font-size:14px;color:var(--muted);">Первый ответ за 1 рабочий день, разбор вашей категории — за 3–5 дней.</p>
+      <p style="margin:0 0 14px;font-size:14px;color:var(--muted);">Ответим в течение рабочего дня и вернёмся с идеями.</p>
       <form class="brief-form" id="modalForm">
         <input type="hidden" name="direction" value="SMM" />
         <div class="chip-row" data-chips>
@@ -508,12 +480,12 @@
         <div><label class="field-lbl" for="mName6">Имя *</label><input class="input" id="mName6" type="text" required /></div>
         <div><label class="field-lbl" for="mBrand6">Бренд или ссылка *</label><input class="input" id="mBrand6" type="text" required /></div>
         <div><label class="field-lbl" for="mContact6">Telegram, почта или телефон *</label><input class="input" id="mContact6" type="text" required /></div>
-        <label class="pdn-check"><input type="checkbox" required /><span>Согласен на обработку персональных данных согласно <a href="https://sisters.team/policy" target="_blank" rel="noopener">политике агентства</a>.</span></label>
+        <label class="pdn-check"><input type="checkbox" required /><span>Согласен с <a href="https://sisters.team/policy" target="_blank" rel="noopener">политикой конфиденциальности</a>.</span></label>
         <button type="submit" class="btn btn-wine" style="width:100%;">Отправить заявку</button>
       </form>
       <div class="brief-success" id="modalSuccess">
         <h4 style="font-family:var(--font-display);font-size:24px;font-weight:400;margin:0 0 6px;color:var(--wine);">Заявка отправлена</h4>
-        <p style="margin:0;font-size:14px;color:var(--muted);">Свяжемся в ближайший рабочий день, а за 3–5 дней принесём разбор категории.</p>
+        <p style="margin:0;font-size:14px;color:var(--muted);">Свяжемся в ближайший рабочий день.</p>
       </div>
     </div>
   </div>

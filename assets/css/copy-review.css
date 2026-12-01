@@ -6,7 +6,7 @@
   background: #FFFFFF;
   color: var(--ink, #212121);
   border-bottom: 0;
-  padding: 28px 0 0;
+  padding: 20px 0 0;
   font-family: var(--font-sans, 'Onest', sans-serif);
   position: relative;
   z-index: 2;
@@ -22,8 +22,8 @@
   border: 1px solid rgba(128, 30, 22, 0.22);
   border-left: 4px solid #801E16;
   border-radius: 12px;
-  padding: 12px 16px;
-  margin-bottom: 18px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -32,7 +32,7 @@
 }
 
 .cp-not-site-badge {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -40,8 +40,8 @@
 }
 
 .cp-not-site-note {
-  font-size: 13.5px;
-  line-height: 1.45;
+  font-size: 13px;
+  line-height: 1.4;
   color: #3D3530;
 }
 
@@ -50,8 +50,8 @@
   background: #F8F4ED;
   border: 1px solid rgba(128, 30, 22, 0.22);
   border-radius: 16px;
-  padding: 16px 20px;
-  margin-bottom: 22px;
+  padding: 14px 18px;
+  margin-bottom: 16px;
 }
 
 .cp-vote-head {
@@ -215,7 +215,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 20px;
+  margin-bottom: 12px;
 }
 
 .cp-eyebrow {
@@ -243,28 +243,57 @@
   grid-template-columns: 1.25fr 0.75fr;
   gap: 24px;
   align-items: stretch;
-  margin-bottom: 22px;
+  margin-bottom: 18px;
 }
 
 .cp-big-idea h2 {
   font-family: var(--font-display, 'TT Ricks', Georgia, serif);
-  font-size: clamp(26px, 2.8vw, 38px);
+  font-size: clamp(22px, 2.2vw, 30px);
   font-weight: 400;
-  line-height: 1.1;
+  line-height: 1.12;
   color: #801E16;
-  margin: 0 0 12px;
+  margin: 0 0 10px;
 }
 
 .cp-hook {
   border-left: 3px solid #801E16;
   background: #F8F4ED;
-  padding: 10px 14px;
+  padding: 9px 14px;
   border-radius: 0 12px 12px 0;
-  margin: 0 0 12px;
+  margin: 0 0 10px;
   font-weight: 600;
-  font-size: 15.5px;
-  line-height: 1.45;
+  font-size: 14.5px;
+  line-height: 1.42;
   color: #380C13;
+}
+
+.cp-details {
+  margin-top: 10px;
+}
+
+.cp-details-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: #801E16;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #F8F4ED;
+  border: 1px solid rgba(128, 30, 22, 0.2);
+  list-style: none;
+  user-select: none;
+}
+
+.cp-details-summary::-webkit-details-marker {
+  display: none;
+}
+
+.cp-details[open] .cp-details-summary {
+  margin-bottom: 16px;
+  background: #EFE8DC;
 }
 
 .cp-big-idea p {
@@ -349,7 +378,7 @@
 }
 
 .cp-divider {
-  margin-top: 28px;
+  margin-top: 20px;
   padding: 12px 20px;
   border-radius: 0;
   background: #380C13;
