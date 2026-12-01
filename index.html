@@ -55,14 +55,12 @@
     a { color: inherit; text-decoration: none; }
 
     .hub-bar {
-      min-height: 52px;
       background: var(--wine-deep);
       border-bottom: 1px solid rgba(250, 247, 242, 0.14);
-      padding: 6px 14px;
+      padding: 7px 16px 8px;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      flex-direction: column;
+      gap: 7px;
       position: relative;
       z-index: 40;
     }
@@ -72,41 +70,76 @@
       overflow: hidden;
       border-bottom: 0;
     }
+    .hub-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
     .hub-left {
       display: flex;
       align-items: center;
       gap: 10px;
       min-width: 0;
     }
+    .hub-title-note {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: rgba(250, 247, 242, 0.8);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
     .hub-logo {
       height: 22px;
       width: auto;
       flex-shrink: 0;
     }
-    .variant-tabs {
+    .hub-tabs-row {
       display: flex;
       align-items: center;
       gap: 6px;
       overflow-x: auto;
       scrollbar-width: none;
     }
-    .variant-tabs::-webkit-scrollbar { display: none; }
+    .hub-tabs-row::-webkit-scrollbar { display: none; }
+    .tabs-group-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #FDE68A;
+      margin-left: 4px;
+      padding-left: 8px;
+      border-left: 1px solid rgba(250, 247, 242, 0.22);
+      white-space: nowrap;
+    }
+    .variant-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
     .v-tab {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 11px;
+      gap: 5px;
+      padding: 5px 10px;
       border-radius: 999px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 500;
-      color: rgba(250, 247, 242, 0.78);
-      border: 1px solid rgba(250, 247, 242, 0.16);
+      color: rgba(250, 247, 242, 0.82);
+      border: 1px solid rgba(250, 247, 242, 0.18);
       white-space: nowrap;
       transition: all 0.18s ease;
     }
+    .v-tab.new-idea {
+      background: rgba(250, 247, 242, 0.07);
+      border-color: rgba(253, 230, 138, 0.34);
+    }
     .v-tab:hover {
       color: var(--ivory);
-      border-color: rgba(250, 247, 242, 0.42);
+      border-color: rgba(250, 247, 242, 0.5);
     }
     .v-tab.active {
       background: var(--ivory);
@@ -187,7 +220,7 @@
 
     /* Stage */
     .stage-wrap {
-      height: calc(100vh - 54px);
+      height: calc(100vh - 88px);
       width: 100%;
       display: flex;
       justify-content: center;
@@ -318,17 +351,33 @@
       background: var(--paper);
     }
 
-    @media (max-width: 1320px) {
-      .sync-badge, .hub-logo { display: none; }
-      .hub-bar { flex-wrap: wrap; padding: 8px 12px; }
-      .stage-wrap { height: calc(100vh - 88px); }
+    @media (max-width: 1120px) {
+      .sync-badge, .hub-title-note { display: none; }
+      .hub-bar { padding: 7px 12px; }
     }
   </style>
 </head>
 <body>
   <header class="hub-bar" id="hubBar">
-    <div class="hub-left">
-      <img src="./assets/img/logo-oval-ivory.svg" alt="Сёстры" class="hub-logo" />
+    <div class="hub-top-row">
+      <div class="hub-left">
+        <img src="./assets/img/logo-oval-ivory.svg" alt="Сёстры" class="hub-logo" />
+        <span class="hub-title-note">Согласование текстов и больших идей главной страницы</span>
+      </div>
+
+      <div class="hub-right">
+        <span class="sync-badge" id="syncBadge" title="Статус синхронизации с общим облаком">● Локально</span>
+        <button type="button" class="hub-action" id="authorBtn">👤 Имя</button>
+        <button type="button" class="hub-action active" id="modeToggleBtn">✏️ Правки: ВКЛ</button>
+        <button type="button" class="hub-action primary" id="openReviewDrawerBtn">💬 Правки (0)</button>
+        <button type="button" class="hub-action" id="exportSummaryBtn">📋 Сводка</button>
+        <button type="button" class="hub-action" id="openNotes">О концепциях</button>
+        <a href="./variant-1-rebuild.html" target="_blank" rel="noopener" class="hub-action" id="openSeparate" title="Открыть вариант в отдельной вкладке">Отдельно ↗</a>
+        <button type="button" class="hub-action" id="hideBarBtn" title="Свернуть верхнюю панель">Скрыть</button>
+      </div>
+    </div>
+
+    <div class="hub-tabs-row">
       <div class="variant-tabs" role="tablist" aria-label="Варианты концепции и текстов">
         <button type="button" class="v-tab active" data-variant="v1" data-src="./variant-1-rebuild.html">
           <span>1 · Пересборка</span>
@@ -342,22 +391,28 @@
           <span>3 · Флагман</span>
           <span class="tab-badge" data-badge="v3">0</span>
         </button>
+        <span class="tabs-group-label">Новые идеи:</span>
+        <button type="button" class="v-tab new-idea" data-variant="v4" data-src="./variant-4-experience.html">
+          <span>4 · Понимаем с полуслова</span>
+          <span class="tab-badge" data-badge="v4">0</span>
+        </button>
+        <button type="button" class="v-tab new-idea" data-variant="v5" data-src="./variant-5-sister-talk.html">
+          <span>5 · Как проблему сестры</span>
+          <span class="tab-badge" data-badge="v5">0</span>
+        </button>
+        <button type="button" class="v-tab new-idea" data-variant="v6" data-src="./variant-6-handwoven.html">
+          <span>6 · Ткём полотно</span>
+          <span class="tab-badge" data-badge="v6">0</span>
+        </button>
+        <button type="button" class="v-tab new-idea" data-variant="v7" data-src="./variant-7-sister-care.html">
+          <span>7 · Забота без сюсюканья</span>
+          <span class="tab-badge" data-badge="v7">0</span>
+        </button>
         <button type="button" class="v-tab" data-variant="ideas" data-src="./big-ideas.html">
-          <span>💡 5 больших идей</span>
+          <span>💡 Все идеи</span>
           <span class="tab-badge" data-badge="ideas">0</span>
         </button>
       </div>
-    </div>
-
-    <div class="hub-right">
-      <span class="sync-badge" id="syncBadge" title="Статус синхронизации с общим облаком">● Локально</span>
-      <button type="button" class="hub-action" id="authorBtn">👤 Имя</button>
-      <button type="button" class="hub-action active" id="modeToggleBtn">✏️ Правки: ВКЛ</button>
-      <button type="button" class="hub-action primary" id="openReviewDrawerBtn">💬 Правки (0)</button>
-      <button type="button" class="hub-action" id="exportSummaryBtn">📋 Сводка</button>
-      <button type="button" class="hub-action" id="openNotes">О концепциях</button>
-      <a href="./variant-1-rebuild.html" target="_blank" rel="noopener" class="hub-action" id="openSeparate" title="Открыть вариант в отдельной вкладке">Отдельно ↗</a>
-      <button type="button" class="hub-action" id="hideBarBtn" title="Свернуть верхнюю панель">Скрыть</button>
     </div>
   </header>
 
@@ -408,19 +463,35 @@
       </div>
 
       <div class="notes-block">
-        <h3>Сравнение трёх вариантов</h3>
+        <h3>Сравнение семи вариантов главной страницы</h3>
         <div class="compare-cards">
           <div class="compare-card">
             <strong>Вариант 1 · Бережная пересборка текущего сайта</strong>
-            Сохраняет привычную архитектуру <code>sisters.team</code> (красный первый экран, 4 вертикальные карточки кейсов, сетка клиентов, блок подхода и заявка), но полностью очищает визуал и тексты. Самый быстрый и безопасный путь внедрения на Тильде.
+            Сохраняет привычную архитектуру <code>sisters.team</code>, но очищает палитру и тексты. Самый быстрый путь переноса на Тильду.
           </div>
           <div class="compare-card">
-            <strong>Вариант 2 · Сильное обновление: «Авторский крафт»</strong>
-            Раскрывает бриф и «Визуальную концепцию»: асимметричный разворот с бумажной папкой и сургучной печатью, картотека 3 направлений, кейсы с личным вкладом команды, кружевной медальон в винном блоке принципов и открытка-конверт для заявки.
+            <strong>Вариант 2 · «Авторский крафт»</strong>
+            Бумажная папка с сургучной печатью, картотека 3 направлений, «личный след команды» в кейсах и кружевной медальон.
           </div>
           <div class="compare-card">
-            <strong>Вариант 3 · Сильное обновление: «Редакционный флагман»</strong>
-            Ориентирован на бренд-директоров крупных компаний: журнальный сплит-первый экран с каруселью, аккордеон услуг с тиснеными цифрами, асимметричная сетка кейсов с фильтром и пошаговый 5-дневный старт работы.
+            <strong>Вариант 3 · «Редакционный флагман»</strong>
+            Для бренд-директоров крупных компаний: журнальный сплит с каруселью, аккордеон услуг и 5-дневный старт.
+          </div>
+          <div class="compare-card">
+            <strong>Вариант 4 · «Понимаем раньше, чем дописан бриф»</strong>
+            Логика взрослого опыта с 2017 года: видим суть бренда со стороны точнее, чем изнутри, + блок-перевёртыш «С чем приходят → Что на самом деле нужно».
+          </div>
+          <div class="compare-card">
+            <strong>Вариант 5 · «Решаем не как свою, а как проблему родной сестры»</strong>
+            Формат честного душевного разговора без брони «идеального заказчика» — как искренность на старте превращается в сильные цифры.
+          </div>
+          <div class="compare-card">
+            <strong>Вариант 6 · «Ткём полотно в четыре руки — с любовью до каждой рюшечки»</strong>
+            Совместный ручной труд и блок «Лупа на стежке»: связываем маленькие тёплые детали с конкретным ростом охватов и ERR.
+          </div>
+          <div class="compare-card">
+            <strong>Вариант 7 · «Тёплая забота без сюсюканья (Сестринский присмотр)»</strong>
+            Взрослая деловая забота: право честно поправить «воротник» до запуска бюджета и сравнение «обычный подрядчик vs присмотр Сестёр».
           </div>
         </div>
       </div>
@@ -529,16 +600,21 @@
       });
 
       exportSummaryBtn.addEventListener('click', async () => {
+        const ALL_VARIANTS = ['v1', 'v2', 'v3', 'v4', 'v5', 'v6', 'v7', 'ideas'];
         const names = {
           v1: 'Вариант 1 · Бережная пересборка',
           v2: 'Вариант 2 · Авторский крафт',
           v3: 'Вариант 3 · Редакционный флагман',
-          ideas: '5 больших идей · Почему именно Сёстры'
+          v4: 'Вариант 4 · Понимаем раньше брифа (Опыт)',
+          v5: 'Вариант 5 · Как проблему сестры (Душевный разговор)',
+          v6: 'Вариант 6 · Ткём полотно и рюшечки (Ручной труд)',
+          v7: 'Вариант 7 · Тёплая забота без сюсюканья (Присмотр)',
+          ideas: '5 больших идей · Банк формулировок'
         };
         const blocks = Object.values(latestState.allBlocks || {});
         const events = latestState.allEvents || [];
         const lines = ['# Сводка правок и комментариев к текстам сайта «Сёстры»', ''];
-        ['v1', 'v2', 'v3', 'ideas'].forEach((v) => {
+        ALL_VARIANTS.forEach((v) => {
           const vBlocks = blocks.filter((b) => b && b.variant === v && b.isEdited);
           const vComments = events.filter((e) => e && e.variant === v && e.type === 'comment');
           if (!vBlocks.length && !vComments.length) return;
@@ -588,8 +664,9 @@
         syncBadge.classList.toggle('cloud', isCloud);
         authorBtn.textContent = '👤 ' + (msg.authorName || 'Имя');
 
+        const ALL_VARIANTS = ['v1', 'v2', 'v3', 'v4', 'v5', 'v6', 'v7', 'ideas'];
         const byVar = msg.allStatsByVariant || {};
-        ['v1', 'v2', 'v3', 'ideas'].forEach((v) => {
+        ALL_VARIANTS.forEach((v) => {
           const badge = document.querySelector(`[data-badge="${v}"]`);
           const cnt = byVar[v] ? byVar[v].total : 0;
           if (badge) {
@@ -597,7 +674,7 @@
             badge.classList.toggle('visible', cnt > 0);
           }
         });
-        const totalAll = ['v1', 'v2', 'v3', 'ideas'].reduce((s, v) => s + (byVar[v] ? byVar[v].total : 0), 0);
+        const totalAll = ALL_VARIANTS.reduce((s, v) => s + (byVar[v] ? byVar[v].total : 0), 0);
         openReviewDrawerBtn.textContent = `💬 Правки (${totalAll})`;
       });
 

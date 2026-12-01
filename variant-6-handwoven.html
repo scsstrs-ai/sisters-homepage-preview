@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Креативное агентство «Сёстры» — Вариант 6: Ткём полотно и рюшечки</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Onest:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/copy-review.css" />
+  <style>
+    @font-face {
+      font-family: 'TT Ricks';
+      src: url('./assets/fonts/TT_Ricks_Regular.woff') format('woff');
+      font-weight: 400; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Onest Local';
+      src: url('./assets/fonts/Onest-Medium.woff') format('woff');
+      font-weight: 500; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Onest Local';
+      src: url('./assets/fonts/Onest-SemiBold.woff') format('woff');
+      font-weight: 600; font-style: normal; font-display: swap;
+    }
+
+    :root {
+      --wine: #801E16;
+      --wine-deep: #380C13;
+      --wine-hover: #671710;
+      --paper: #EBE3D7;
+      --ivory: #FAF7F2;
+      --ink: #212121;
+      --muted: #5C534C;
+      --line: rgba(33, 33, 33, 0.12);
+      --white: #FFFFFF;
+      --font-display: 'TT Ricks', Georgia, serif;
+      --font-sans: 'Onest Local', 'Onest', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-hand: 'Caveat', cursive;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    [id] { scroll-margin-top: 90px; }
+    body {
+      margin: 0; background: var(--ivory); color: var(--ink);
+      font-family: var(--font-sans); font-size: 16px; line-height: 1.56;
+      -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
+    .container { width: min(1240px, calc(100% - 48px)); margin-inline: auto; }
+
+    .site-header {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(250, 247, 242, 0.96); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line); padding: 13px 0;
+    }
+    .header-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand-left { display: inline-flex; align-items: center; gap: 10px; }
+    .brand-left img { height: 28px; width: auto; }
+    .nav-links { display: flex; align-items: center; gap: 24px; font-size: 14px; font-weight: 500; }
+    .nav-links a { position: relative; padding-bottom: 3px; }
+    .nav-links a::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: 0;
+      border-bottom: 1.5px dashed var(--wine); transform: scaleX(0); transition: transform 0.2s ease;
+    }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 22px; border-radius: 999px; font-size: 14px; font-weight: 600; white-space: nowrap;
+    }
+    .btn-wine { background: var(--wine); color: var(--ivory); }
+    .btn-wine:hover { background: var(--wine-hover); }
+    .btn-outline { border: 1px solid rgba(33, 33, 33, 0.25); color: var(--ink); }
+    .btn-ivory { background: var(--ivory); color: var(--wine); }
+    .burger-btn { display: none; width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--line); align-items: center; justify-content: center; }
+    .mobile-sheet {
+      display: none; position: fixed; inset: 0; z-index: 90; background: var(--wine-deep); color: var(--ivory);
+      padding: 26px 24px 36px; flex-direction: column; justify-content: space-between;
+    }
+    .mobile-sheet.open { display: flex; }
+    .mobile-sheet nav { display: grid; gap: 16px; margin-top: 28px; }
+    .mobile-sheet nav a { font-family: var(--font-display); font-size: 30px; }
+
+    /* Hero: Tactile Craft Canvas + Lace Frame */
+    .craft-hero {
+      padding: 58px 0 68px; border-bottom: 1px solid var(--line);
+      background: radial-gradient(circle at 80% 35%, rgba(235, 227, 215, 0.72), var(--ivory) 65%);
+    }
+    .craft-hero-grid { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 40px; align-items: center; }
+    .eyebrow {
+      display: inline-block; font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--wine); margin-bottom: 10px;
+    }
+    .craft-h1 {
+      font-family: var(--font-display); font-size: clamp(34px, 4vw, 54px);
+      font-weight: 400; line-height: 1.05; margin: 0 0 18px;
+    }
+    .craft-h1 span { color: var(--wine); text-decoration: underline wavy rgba(128, 30, 22, 0.35) 2px; text-underline-offset: 6px; }
+    .craft-lead { font-size: 17px; color: var(--muted); margin: 0 0 24px; max-width: 580px; }
+    .medallion-stage {
+      background: var(--wine); border-radius: 26px; padding: 34px 28px; text-align: center; color: var(--ivory);
+      box-shadow: 0 22px 50px rgba(56, 12, 19, 0.18);
+    }
+    .medallion-box { position: relative; width: min(300px, 100%); margin: 0 auto 16px; }
+    .medallion-box img.lace { width: 100%; height: auto; filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.25)); }
+    .medallion-center {
+      position: absolute; inset: 21%; background: var(--ivory); border-radius: 50%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14px;
+    }
+    .medallion-center img { width: 76%; height: auto; }
+    .hand-note { font-family: var(--font-hand); font-size: 25px; line-height: 1.15; color: var(--ivory); margin: 0; }
+
+    section { padding: 76px 0; }
+    .sec-head { margin-bottom: 34px; max-width: 760px; }
+    .sec-title { font-family: var(--font-display); font-size: clamp(28px, 3.2vw, 44px); font-weight: 400; line-height: 1.08; margin: 0 0 10px; }
+    .sec-sub { margin: 0; color: var(--muted); font-size: 16px; }
+
+    /* Signature Section: Loupe on the Stitch (Tiny Craft Detail -> Hard Metrics) */
+    .stitches-sec { background: var(--paper); }
+    .stitches-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .stitch-card {
+      background: var(--ivory); border: 1px dashed rgba(128, 30, 22, 0.34); border-radius: 22px; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .stitch-media { aspect-ratio: 16 / 9.2; background: var(--white); overflow: hidden; }
+    .stitch-media img { width: 100%; height: 100%; object-fit: cover; }
+    .stitch-body { padding: 22px 24px 24px; display: grid; gap: 11px; }
+    .case-metric { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--wine); }
+    .stitch-body h3 { font-family: var(--font-display); font-size: 25px; font-weight: 400; margin: 0; line-height: 1.15; }
+    .stitch-zoom {
+      background: #F4EFE6; border-left: 3px solid var(--wine); padding: 11px 14px; border-radius: 0 12px 12px 0; font-size: 14px;
+    }
+    .stitch-body p { margin: 0; font-size: 14.5px; color: var(--muted); }
+
+    /* Services */
+    .srv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .srv-card {
+      background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 26px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    }
+    .srv-card h3 { font-family: var(--font-display); font-size: 27px; font-weight: 400; margin: 0 0 8px; }
+    .srv-card p { margin: 0; font-size: 14.5px; color: var(--muted); }
+    .srv-foot { padding-top: 12px; border-top: 1px solid var(--line); font-size: 13.5px; font-weight: 600; color: var(--wine); }
+
+    /* Clients & Awards */
+    .clients-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .client-box { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+    .client-box img { height: 24px; max-width: 128px; object-fit: contain; object-align: left; }
+    .client-meta { font-size: 13px; color: var(--muted); }
+    .awards-row { margin-top: 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .award-pill { background: var(--paper); border-radius: 14px; padding: 16px 18px; }
+    .award-pill strong { display: block; color: var(--wine); font-size: 16px; margin-bottom: 3px; }
+    .award-pill span { font-size: 13.5px; color: var(--ink); }
+
+    /* Principles */
+    .principles-band { background: var(--wine); color: var(--ivory); }
+    .principles-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .p-card { background: rgba(250, 247, 242, 0.09); border: 1px solid rgba(250, 247, 242, 0.22); border-radius: 18px; padding: 24px; }
+    .p-card h3 { font-family: var(--font-display); font-size: 24px; font-weight: 400; margin: 0 0 8px; }
+    .p-card p { margin: 0; font-size: 14.5px; color: rgba(250, 247, 242, 0.88); }
+
+    /* Coop & Brief */
+    .coop-band {
+      background: var(--paper); border-radius: 20px; padding: 24px 28px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 36px;
+    }
+    .brief-grid {
+      display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 36px;
+      background: var(--white); border: 1px solid var(--line); border-radius: 24px; padding: 34px;
+    }
+    .brief-form { display: grid; gap: 12px; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip-btn { padding: 7px 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--ivory); font-size: 13px; font-weight: 600; color: var(--muted); }
+    .chip-btn.active { background: var(--wine); color: var(--ivory); border-color: var(--wine); }
+    .field-lbl { display: block; font-size: 12.5px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    .input { width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid rgba(33, 33, 33, 0.16); background: var(--ivory); font: inherit; font-size: 14.5px; }
+    .pdn-check { display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: var(--muted); cursor: pointer; }
+    .pdn-check input { margin-top: 3px; accent-color: var(--wine); }
+    .pdn-check a { color: var(--wine); text-decoration: underline; }
+    .brief-success { display: none; padding: 24px; background: var(--paper); border-radius: 16px; text-align: center; }
+    .brief-success.open { display: block; }
+
+    footer { background: var(--wine-deep); color: var(--ivory); padding: 48px 0 28px; }
+    .footer-cols { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 28px; padding-bottom: 24px; border-bottom: 1px solid rgba(250, 247, 242, 0.14); }
+    .footer-cols h4 { margin: 0 0 10px; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(250, 247, 242, 0.6); }
+    .f-list { display: grid; gap: 7px; font-size: 14px; }
+    .f-list a:hover { text-decoration: underline; }
+    .footer-bar { padding-top: 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12.5px; color: rgba(250, 247, 242, 0.65); }
+
+    .modal-bg { display: none; position: fixed; inset: 0; z-index: 120; background: rgba(24, 7, 10, 0.56); padding: 20px; align-items: center; justify-content: center; }
+    .modal-bg.open { display: flex; }
+    .modal-card { width: min(500px, 100%); background: var(--ivory); border-radius: 22px; padding: 28px; position: relative; max-height: calc(100vh - 40px); overflow-y: auto; }
+    .modal-x { position: absolute; top: 16px; right: 16px; width: 34px; height: 34px; border-radius: 999px; background: var(--paper); display: grid; place-items: center; }
+
+    @media (max-width: 980px) {
+      .craft-hero-grid, .stitches-grid, .srv-grid, .clients-grid, .awards-row, .principles-grid, .brief-grid, .footer-cols { grid-template-columns: 1fr; }
+      .nav-links, .site-header .btn-wine { display: none; }
+      .burger-btn { display: inline-flex; }
+    }
+    @media (max-width: 580px) {
+      .container { width: calc(100% - 32px); }
+      .brief-grid { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body data-variant="v6" data-variant-title="Вариант 6 · Ткём полотно и рюшечки">
+  <section class="concept-prologue" id="big-idea" data-section-title="Большая идея и ключевые сообщения">
+    <div class="cp-wrap">
+      <div class="cp-top-bar">
+        <span class="cp-eyebrow cr-ignore">Вариант 6 · Формат совместного ручного труда</span>
+        <span class="cp-hint cr-ignore">Нажмите на любой заголовок или абзац ниже, чтобы поправить формулировку или оставить комментарий</span>
+      </div>
+      <div class="cp-head-grid">
+        <div class="cp-big-idea">
+          <h2>Большая идея: вместе с вами ткём полотно коммуникаций — с любовью вышивая каждую рюшечку</h2>
+          <div class="cp-hook">Хук: «Конвейер делает ровно, но холодно. Мы плетём историю бренда в четыре руки с вами — вручную выверяя каждую деталь, на которой теплеет взгляд».</div>
+          <p>
+            Покупатель за 1,65 секунды отличает живую заботу от пластикового потока. Когда вы приносите знание продукта, а наши мастера добавляют вкус, юмор и внимание к каждой мелочи, аудитория платит доверием и покупкой без скидок.
+          </p>
+        </div>
+        <aside class="cp-tov-card">
+          <div class="cp-tov-label cr-ignore">Интонация и нерв</div>
+          <p>
+            Тёплая ремесленная мастерская для взрослых брендов: говорим через конкретные детали («стежки»), показываем имена людей и связываем ручную выделку прямо с охватами и продажами.
+          </p>
+        </aside>
+      </div>
+      <div class="cp-messages-label cr-ignore">Ключевые сообщения для аудитории</div>
+      <div class="cm-grid">
+        <article class="cm-card">
+          <span class="cm-num cr-ignore">01 · В ЧЕТЫРЕ РУКИ</span>
+          <h3>Не отгружаем макеты в закрытой коробке</h3>
+          <p>Соединяем ваше знание продукта изнутри с нашей насмотренностью — соавторство вместо формальной приёмки по акту.</p>
+        </article>
+        <article class="cm-card">
+          <span class="cm-num cr-ignore">02 · МЕЛОЧИ РЕШАЮТ</span>
+          <h3>Каждая «рюшечка» работает на цифру</h3>
+          <p>Кастомный TG-эмодзи, живой ответ модератора или домашняя скатерть в кадре повышают ERR, досмотры и переходы.</p>
+        </article>
+        <article class="cm-card">
+          <span class="cm-num cr-ignore">03 · ЗАЩИТА ОТ КЛОНОВ</span>
+          <h3>Тонкую интонацию нельзя скопировать</h3>
+          <p>Упаковку и состав конкурент повторит за полгода, а живую ткань вокруг бренда придётся растить годами.</p>
+        </article>
+        <article class="cm-card">
+          <span class="cm-num cr-ignore">04 · ДРУЖНЫЙ СТАНОК</h3>
+          <h3>Нить не рвётся между отделами</h3>
+          <p>Когда стратег, иллюстратор и продюсер любят работать вместе, замысел доходит до зрителя без потерь.</p>
+        </article>
+      </div>
+      <div class="cp-divider cr-ignore">↓ Ниже — полная главная страница в концепции «Ткём полотно и рюшечки» ↓</div>
+    </div>
+  </section>
+
+  <header class="site-header">
+    <div class="container header-row">
+      <a href="#top" class="brand-left" aria-label="Сёстры">
+        <img src="./assets/img/logo-wordmark-wine.svg" alt="Сёстры" />
+      </a>
+      <nav class="nav-links" aria-label="Разделы сайта">
+        <a href="#services">Услуги</a>
+        <a href="#cases">Кейсы</a>
+        <a href="#principles">Принципы</a>
+        <a href="#cooperation">Сотрудничество</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button type="button" class="btn btn-wine" data-open-modal>Собирать вместе</button>
+        <button type="button" class="burger-btn" id="burgerBtn" aria-label="Меню">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-sheet" id="mobileSheet">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <img src="./assets/img/logo-oval-ivory.svg" alt="Сёстры" style="height:28px;" />
+      <button type="button" id="closeSheet" style="font-size:24px;color:var(--ivory);">✕</button>
+    </div>
+    <nav>
+      <a href="#services" class="s-link">Услуги</a><a href="#cases" class="s-link">Кейсы</a><a href="#principles" class="s-link">Принципы</a><a href="#cooperation" class="s-link">Сотрудничество</a><a href="#contacts" class="s-link">Контакты</a>
+    </nav>
+    <button type="button" class="btn btn-ivory" data-open-modal>Собирать вместе</button>
+  </div>
+
+  <main id="top">
+    <section class="craft-hero" data-section-title="Первый экран">
+      <div class="container craft-hero-grid">
+        <div>
+          <span class="eyebrow">Креативное агентство «Сёстры» · С 2017 года</span>
+          <h1 class="craft-h1">
+            Вместе с вами ткём полотно бренда — с теплом вышивая <span>каждую рюшечку</span> и смысл
+          </h1>
+          <p class="craft-lead">
+            Конвейерные агентства делают ровно, но без души — поэтому их ленты пролистывают за секунду. Мы работаем с клиентом в четыре руки: от интонации ночного ответа в комментариях до реквизита в кадре, превращая заботу о деталях в миллионы просмотров и лояльность на полке.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <button type="button" class="btn btn-wine" data-open-modal>Обсудить ваш проект</button>
+            <a href="#cases" class="btn btn-outline">Посмотреть стежки в кейсах ↓</a>
+          </div>
+        </div>
+        <aside class="medallion-stage">
+          <div class="medallion-box">
+            <img src="./assets/img/lace-frame-white.png" alt="Кружевная рамка ручной работы Сёстры" class="lace" />
+            <div class="medallion-center">
+              <img src="./assets/img/logo-wordmark-wine.svg" alt="Сёстры" />
+            </div>
+          </div>
+          <p class="hand-note">«Каждая ручная деталь заметна зрителю — и работает на доверие лучше скидок»</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="stitches-sec" id="cases" data-section-title="Лупа на стежке: кейсы">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">Лупа на стежке</span>
+          <h2 class="sec-title">Маленькие ручные находки, которые сделали большую кассу</h2>
+          <p class="sec-sub">Показываем рядом две вещи: тёплую «рюшечку», придуманную командой от сердца, и твёрдую цифру, которую она дала бизнесу.</p>
+        </div>
+        <div class="stitches-grid">
+          <article class="stitch-card">
+            <div class="stitch-media"><img src="./assets/img/case-lovegen.png" alt="Love Generation" /></div>
+            <div class="stitch-body">
+              <div class="case-metric">22,9 млн показов · 256% выполнения плана</div>
+              <h3>Love Generation: клуб авторов и эмодзи тушей</h3>
+              <div class="stitch-zoom"><strong>Тот самый стежок:</strong> иллюстратор вручную отрисовала кастомный TG-эмодзи-пак тушей Empathy и Happiness, а менеджеры отсмотрели сотни проб первых 20 авторов Love Generation Girls.</div>
+              <p>Итог: 190+ органических упоминаний в Telegram, 17 млн показов в ВК, 4,9 млн в IG* и 1 млн+ в TT с полного нуля.</p>
+            </div>
+          </article>
+
+          <article class="stitch-card">
+            <div class="stitch-media"><img src="./assets/img/case-vips.png" alt="VIPS" /></div>
+            <div class="stitch-body">
+              <div class="case-metric">Золото G8 «Отлетевший SMM» · 1,4 млн+ показов</div>
+              <h3>VIPS: ироничный Ренессанс вместо скучного промо</h3>
+              <div class="stitch-zoom"><strong>Тот самый стежок:</strong> арт-директор сшила коллажи с классической живописью и бумажной аппликацией, а копирайтер вживую вела нейросетевые квесты в комментариях.</div>
+              <p>Итог: цена старта просмотра 0,05 ₽, +32% к ERR и главная награда фестиваля G8.</p>
+            </div>
+          </article>
+
+          <article class="stitch-card">
+            <div class="stitch-media"><img src="./assets/img/case-konfitery.png" alt="Ура, Кондитеры!" /></div>
+            <div class="stitch-body">
+              <div class="case-metric">ERV 5,6% · рост базы ×2 за месяц</div>
+              <h3>Ура, Кондитеры!: уютные ролики без логотипа</h3>
+              <div class="stitch-zoom"><strong>Тот самый стежок:</strong> вместо рекламных плашек сняли тёплые домашние сюжеты с постоянной героиней и руками отвечали на каждый комментарий ссылкой на WB/Ozon.</div>
+              <p>Итог: покупатели мягко запомнили смену упаковки в цвет Тиффани и не потеряли марку на полке.</p>
+            </div>
+          </article>
+
+          <article class="stitch-card">
+            <div class="stitch-media"><img src="./assets/img/fmcg-shelf.png" alt="Степь и Ветер, Concept и Ягод Сок" /></div>
+            <div class="stitch-body">
+              <div class="case-metric">1-е место WDA ’25 · Шортлист «1Й»</div>
+              <h3>Lapochka, Степь и Ветер и «Ягод Сок»: полка и сюжеты</h3>
+              <div class="stitch-zoom"><strong>Тот самый стежок:</strong> для Lapochka превратили отзывы с Ozon в мультсериал на 700 тыс.+ просмотров (и за 48 ч собрали ролик с «Союзмультфильмом»), а «Степь и Ветер» отстроили по упаковке через полевые интервью.</div>
+              <p>Итог: 1 000+ точек в ритейле для Lapochka и шортлист фестиваля «1Й» за разработку бренда «Ягод Сок».</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" data-section-title="Три нити полотна (Услуги)">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">Услуги агентства</span>
+          <h2 class="sec-title">Три нити, из которых мы ткём присутствие бренда</h2>
+        </div>
+        <div class="srv-grid">
+          <article class="srv-card">
+            <div><h3>SMM и комьюнити</h3><p>Тонкая настройка голоса, визуальный код и тёплые диалоги с покупателями вместо сухого автопостинга.</p></div>
+            <div class="srv-foot">+10 000 за 3 мес. в Nume × Lamoda · 5 лет с Lapochka</div>
+          </article>
+          <article class="srv-card">
+            <div><h3>Спецпроекты</h3><p>Мультсериалы, стикерпаки, интерактивные квесты и коллабы с партнёрами, сшитые вручную под продукт.</p></div>
+            <div class="srv-foot">Стикеры ВкусВилл «Сгоряча» · Золото G8</div>
+          </article>
+          <article class="srv-card">
+            <div><h3>Инфлюенс и UGC</h3><p>Снимаем честные ролики и интеграции с базой из 200+ авторов, которые реально любят вашу категорию.</p></div>
+            <div class="srv-foot">МИФ · Love Generation · Ура, Кондитеры!</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="clients" data-section-title="Клиенты и награды" style="background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+      <div class="container">
+        <div class="sec-head"><span class="eyebrow">Кому помогаем</span><h2 class="sec-title">Бренды, в историю которых вплели свой штрих</h2></div>
+        <div class="clients-grid">
+          <div class="client-box"><img src="./assets/img/clients/vkusvill.svg" alt="ВкусВилл" /><span class="client-meta">Маскоты и стикерпак «Сгоряча»</span></div>
+          <div class="client-box"><img src="./assets/img/clients/lovegen.svg" alt="Love Generation" /><span class="client-meta">22,9 млн показов · TG-эмодзи</span></div>
+          <div class="client-box"><img src="./assets/img/clients/lapochka.svg" alt="Lapochka" /><span class="client-meta">1-е место WDA ’25 · 1 000+ точек</span></div>
+          <div class="client-box"><img src="./assets/img/clients/nume.svg" alt="Nume" /><span class="client-meta">Запуск соцсетей Lamoda с нуля</span></div>
+          <div class="client-box"><img src="./assets/img/clients/mif.svg" alt="МИФ" /><span class="client-meta">Инфлюенс книжного маркета</span></div>
+          <div class="client-box"><img src="./assets/img/clients/aviasales.svg" alt="Aviasales" /><span class="client-meta">Тревел-рилсы «Короче» в ЕКБ</span></div>
+          <div class="client-box"><img src="./assets/img/clients/vips.svg" alt="VIPS" /><span class="client-meta">Золото G8 · коллажи и квесты</span></div>
+          <div class="client-box"><img src="./assets/img/clients/stepiveter.svg" alt="Степь и Ветер" /><span class="client-meta">Полевые исследования и дизайн</span></div>
+          <div class="client-box"><img src="./assets/img/clients/deephouse.svg" alt="DeepHouse" /><span class="client-meta">SMM «Стул. Спасибо, что живой»</span></div>
+        </div>
+        <div class="awards-row">
+          <div class="award-pill"><strong>1-е место WDA ’25</strong><span>«Контент-маркетинг» · Lapochka</span></div>
+          <div class="award-pill"><strong>23 место Рейтинга Рунета ’25</strong><span>Среди SMM-агентств России</span></div>
+          <div class="award-pill"><strong>Золото G8 &amp; Шортлист «1Й»</strong><span>VIPS и бренд морса «Ягод Сок»</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="principles-band" id="principles" data-section-title="Принципы мастерской">
+      <div class="container">
+        <div class="sec-head"><span class="eyebrow" style="color:var(--paper);">Дружная мастерская</span><h2 class="sec-title">Четыре руки за одним станком — как работаем с вами</h2></div>
+        <div class="principles-grid">
+          <article class="p-card"><h3>Никакой проходной рутины</h3><p>Даже будничный пост или ответ в комментариях держит планку марки — иначе ткань бренда быстро ползёт по швам.</p></article>
+          <article class="p-card"><h3>Соавторство без стен</h3><p>Мы дружим внутри команды и строим такой же тёплый круг с вами: вместе докручиваем идеи до блеска.</p></article>
+          <article class="p-card"><h3>Каждую «рюшечку» проверяем задачей</h3><p>Любим красоту, но рисуем и вышиваем детали не для портфолио, а чтобы покупатель улыбнулся и выбрал вас.</p></article>
+          <article class="p-card"><h3>Растим долгую ценность марки</h3><p>С нами остаются в среднем на 2+ года — потому что год за годом полотно бренда становится только богаче.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="cooperation" data-section-title="Сотрудничество и контакты">
+      <div class="container">
+        <div class="coop-band">
+          <div>
+            <strong style="display:block;font-size:17px;color:var(--wine);margin-bottom:4px;">Сотрудничество с брендами и в команде</strong>
+            <span style="font-size:14.5px;color:var(--muted);">Готовы взять одно направление или сшить комплекс целиком. Авторам и дизайнерам, любящим детали, всегда рады в команде.</span>
+          </div>
+          <a href="https://sisters.team/vacancies" target="_blank" rel="noopener" class="btn btn-outline">Вакансии и авторы ↗</a>
+        </div>
+
+        <div class="brief-grid" id="contacts">
+          <div>
+            <span class="eyebrow">Познакомиться</span>
+            <h2 class="sec-title" style="font-size:34px;">Начните рассказ — мы принесём первые эскизы и разбор за 3–5 дней</h2>
+            <p style="color:var(--muted);margin:10px 0 18px;">Первый ответ в течение 1 рабочего дня, затем — разбор вашей полки, конкурентов и первые направления идей.</p>
+            <p style="margin:0;font-size:14.5px;"><a href="mailto:hello@sisters.team" style="color:var(--wine);text-decoration:underline;">hello@sisters.team</a> · <a href="https://t.me/sistersagency" target="_blank" rel="noopener" style="color:var(--wine);text-decoration:underline;">Telegram @sistersagency</a></p>
+          </div>
+          <div>
+            <form class="brief-form" id="briefForm">
+              <input type="hidden" name="direction" value="SMM" />
+              <div>
+                <span class="field-lbl">Направления (можно несколько)</span>
+                <div class="chip-row" data-chips>
+                  <button type="button" class="chip-btn active" data-val="SMM">SMM</button>
+                  <button type="button" class="chip-btn" data-val="Спецпроекты">Спецпроекты</button>
+                  <button type="button" class="chip-btn" data-val="Инфлюенс и UGC">Инфлюенс и UGC</button>
+                  <button type="button" class="chip-btn" data-val="Комплекс">Комплекс</button>
+                </div>
+              </div>
+              <div><label class="field-lbl" for="v6Name">Имя *</label><input class="input" id="v6Name" type="text" placeholder="Ваше имя" required /></div>
+              <div><label class="field-lbl" for="v6Brand">Бренд или ссылка *</label><input class="input" id="v6Brand" type="text" placeholder="Сайт или соцсеть" required /></div>
+              <div><label class="field-lbl" for="v6Contact">Telegram, почта или телефон *</label><input class="input" id="v6Contact" type="text" placeholder="@username или +7 ..." required /></div>
+              <label class="pdn-check"><input type="checkbox" required /><span>Согласен на обработку персональных данных согласно <a href="https://sisters.team/policy" target="_blank" rel="noopener">политике агентства</a>.</span></label>
+              <button type="submit" class="btn btn-wine" style="width:100%;">Отправить заявку</button>
+            </form>
+            <div class="brief-success" id="briefSuccess">
+              <h3 style="font-family:var(--font-display);font-size:26px;font-weight:400;margin:0 0 8px;color:var(--wine);">Заявка получена</h3>
+              <p style="margin:0 0 12px;font-size:14px;color:var(--muted);">Ответим за 1 рабочий день, а через 3–5 дней принесём разбор категории.</p>
+              <button type="button" class="btn btn-outline" id="briefReset">Заполнить заново</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-cols">
+        <div>
+          <img src="./assets/img/logo-oval-ivory.svg" alt="Сёстры" style="height:32px;margin-bottom:12px;" />
+          <p style="margin:0 0 12px;font-size:14px;color:rgba(250,247,242,0.8);">Креативное агентство «Сёстры». Ручная выделка, любовь к деталям и твёрдые цифры · с 2017 года.</p>
+          <a href="https://drive.google.com/file/d/1VAwCf9RfhMiAAys_fpfehHnyWE8hgiDJ/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-ivory">Портфолио PDF</a>
+        </div>
+        <div><h4>Навигация</h4><div class="f-list"><a href="#services">Услуги</a><a href="#cases">Кейсы</a><a href="#principles">Принципы</a><a href="#cooperation">Сотрудничество</a><a href="#contacts">Контакты</a></div></div>
+        <div><h4>Площадки</h4><div class="f-list"><a href="mailto:hello@sisters.team">hello@sisters.team</a><a href="https://t.me/sistersagency" target="_blank" rel="noopener">@sistersagency</a><a href="https://vk.com/sstrs_go" target="_blank" rel="noopener">ВКонтакте</a><a href="https://www.behance.net/sisters_team" target="_blank" rel="noopener">Behance</a></div></div>
+      </div>
+      <div class="footer-bar">
+        <span>© 2017–2026 Креативное агентство «Сёстры»</span>
+        <a href="https://sisters.team/policy" target="_blank" rel="noopener" style="text-decoration:underline;">Политика обработки персональных данных</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-bg" id="modalBg">
+    <div class="modal-card">
+      <button type="button" class="modal-x" id="modalX" aria-label="Закрыть">✕</button>
+      <span class="eyebrow">В мастерскую «Сестёр»</span>
+      <h3 id="modalTitle" style="font-family:var(--font-display);font-size:28px;font-weight:400;margin:0 0 8px;">Обсудить проект</h3>
+      <p style="margin:0 0 14px;font-size:14px;color:var(--muted);">Первый ответ за 1 рабочий день, разбор вашей категории — за 3–5 дней.</p>
+      <form class="brief-form" id="modalForm">
+        <input type="hidden" name="direction" value="SMM" />
+        <div class="chip-row" data-chips>
+          <button type="button" class="chip-btn active" data-val="SMM">SMM</button>
+          <button type="button" class="chip-btn" data-val="Спецпроекты">Спецпроекты</button>
+          <button type="button" class="chip-btn" data-val="Инфлюенс и UGC">Инфлюенс и UGC</button>
+          <button type="button" class="chip-btn" data-val="Комплекс">Комплекс</button>
+        </div>
+        <div><label class="field-lbl" for="mName6">Имя *</label><input class="input" id="mName6" type="text" required /></div>
+        <div><label class="field-lbl" for="mBrand6">Бренд или ссылка *</label><input class="input" id="mBrand6" type="text" required /></div>
+        <div><label class="field-lbl" for="mContact6">Telegram, почта или телефон *</label><input class="input" id="mContact6" type="text" required /></div>
+        <label class="pdn-check"><input type="checkbox" required /><span>Согласен на обработку персональных данных согласно <a href="https://sisters.team/policy" target="_blank" rel="noopener">политике агентства</a>.</span></label>
+        <button type="submit" class="btn btn-wine" style="width:100%;">Отправить заявку</button>
+      </form>
+      <div class="brief-success" id="modalSuccess">
+        <h4 style="font-family:var(--font-display);font-size:24px;font-weight:400;margin:0 0 6px;color:var(--wine);">Заявка отправлена</h4>
+        <p style="margin:0;font-size:14px;color:var(--muted);">Свяжемся в ближайший рабочий день, а за 3–5 дней принесём разбор категории.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sheet = document.getElementById('mobileSheet');
+      document.getElementById('burgerBtn').addEventListener('click', () => sheet.classList.add('open'));
+      document.getElementById('closeSheet').addEventListener('click', () => sheet.classList.remove('open'));
+      sheet.querySelectorAll('.s-link').forEach((a) => a.addEventListener('click', () => sheet.classList.remove('open')));
+
+      function syncChips(g) {
+        const h = g.closest('form')?.querySelector('input[name="direction"]');
+        if (h) h.value = Array.from(g.querySelectorAll('.chip-btn.active')).map((b) => b.dataset.val).join(', ');
+      }
+      document.querySelectorAll('[data-chips]').forEach((g) => {
+        syncChips(g);
+        g.querySelectorAll('.chip-btn').forEach((b) => b.addEventListener('click', () => {
+          if (b.classList.contains('active') && g.querySelectorAll('.chip-btn.active').length <= 1) return;
+          b.classList.toggle('active'); syncChips(g);
+        }));
+      });
+
+      const modalBg = document.getElementById('modalBg'), modalForm = document.getElementById('modalForm'), modalSuccess = document.getElementById('modalSuccess'), modalTitle = document.getElementById('modalTitle');
+      document.querySelectorAll('[data-open-modal]').forEach((btn) => btn.addEventListener('click', (e) => {
+        e.preventDefault(); sheet.classList.remove('open');
+        const pre = btn.getAttribute('data-open-modal');
+        modalTitle.textContent = pre ? 'Обсудить: ' + pre : 'Обсудить проект';
+        modalForm.style.display = 'grid'; modalSuccess.classList.remove('open'); modalBg.classList.add('open');
+      }));
+      document.getElementById('modalX').addEventListener('click', () => modalBg.classList.remove('open'));
+      modalBg.addEventListener('click', (e) => { if (e.target === modalBg) modalBg.classList.remove('open'); });
+      modalForm.addEventListener('submit', (e) => { e.preventDefault(); modalForm.style.display = 'none'; modalSuccess.classList.add('open'); });
+
+      const bf = document.getElementById('briefForm'), bs = document.getElementById('briefSuccess');
+      bf.addEventListener('submit', (e) => { e.preventDefault(); bf.style.display = 'none'; bs.classList.add('open'); });
+      document.getElementById('briefReset').addEventListener('click', () => {
+        bf.reset(); const bg = bf.querySelector('[data-chips]');
+        bg.querySelectorAll('.chip-btn').forEach((c) => c.classList.toggle('active', c.dataset.val === 'SMM')); syncChips(bg);
+        bs.classList.remove('open'); bf.style.display = 'grid';
+      });
+    })();
+  </script>
+  <script src="./assets/js/firebase-config.js"></script>
+  <script src="./assets/js/copy-review.js"></script>
+</body>
+</html>

@@ -191,13 +191,13 @@
   // ------------------------------------------------------------------------
   // 3. Apply State to DOM & Parent Bridge
   // ------------------------------------------------------------------------
+  const ALL_VARIANTS = ['v1', 'v2', 'v3', 'v4', 'v5', 'v6', 'v7', 'ideas'];
+
   function computeStatsByVariant() {
-    const out = {
-      v1: { edits: 0, openComments: 0, resolvedComments: 0, total: 0 },
-      v2: { edits: 0, openComments: 0, resolvedComments: 0, total: 0 },
-      v3: { edits: 0, openComments: 0, resolvedComments: 0, total: 0 },
-      ideas: { edits: 0, openComments: 0, resolvedComments: 0, total: 0 }
-    };
+    const out = {};
+    ALL_VARIANTS.forEach((v) => {
+      out[v] = { edits: 0, openComments: 0, resolvedComments: 0, total: 0 };
+    });
     Object.values(allBlocks).forEach((b) => {
       if (b && b.isEdited && out[b.variant]) out[b.variant].edits += 1;
     });
@@ -206,7 +206,7 @@
       if (ev.resolved) out[ev.variant].resolvedComments += 1;
       else out[ev.variant].openComments += 1;
     });
-    ['v1', 'v2', 'v3', 'ideas'].forEach((v) => {
+    ALL_VARIANTS.forEach((v) => {
       out[v].total = out[v].edits + out[v].openComments;
     });
     return out;
@@ -452,10 +452,14 @@
       v1: 'Вариант 1 · Бережная пересборка',
       v2: 'Вариант 2 · Авторский крафт',
       v3: 'Вариант 3 · Редакционный флагман',
-      ideas: '5 больших идей · Почему именно Сёстры'
+      v4: 'Вариант 4 · Понимаем раньше брифа (Опыт)',
+      v5: 'Вариант 5 · Как проблему сестры (Душевный разговор)',
+      v6: 'Вариант 6 · Ткём полотно и рюшечки (Ручной труд)',
+      v7: 'Вариант 7 · Тёплая забота без сюсюканья (Присмотр)',
+      ideas: '5 больших идей · Банк формулировок'
     };
     const lines = ['# Сводка правок и комментариев к текстам сайта «Сёстры»', ''];
-    ['v1', 'v2', 'v3', 'ideas'].forEach((v) => {
+    ALL_VARIANTS.forEach((v) => {
       const vBlocks = Object.values(allBlocks).filter((b) => b && b.variant === v && b.isEdited);
       const vComments = allEvents.filter((e) => e && e.variant === v && e.type === 'comment');
       if (vBlocks.length === 0 && vComments.length === 0) return;
