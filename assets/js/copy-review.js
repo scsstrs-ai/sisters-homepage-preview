@@ -6,6 +6,7 @@
   const variantTitle = document.body.dataset.variantTitle || variantId;
   const LOCAL_BLOCKS_KEY = 'sisters_cr_blocks_v1';
   const LOCAL_EVENTS_KEY = 'sisters_cr_events_v1';
+  const LOCAL_VOTES_KEY = 'sisters_cr_votes_v1';
   const NAME_KEY = 'sisters_reviewer_name';
   const UID_KEY = 'sisters_local_uid';
 
@@ -164,6 +165,9 @@
   let authUid = getLocalUid();
   let allBlocks = {}; // blockId -> blockDoc
   let allEvents = []; // array of eventDocs
+  let allVotes = {}; // voteId (variant__uid) -> voteDoc
+  let pendingVoteScore = null;
+  let voteStatusMsg = '';
   let firebaseApi = null;
   let activeBlockId = null;
   let drawerFilter = 'all';
@@ -177,12 +181,17 @@
       const ev = JSON.parse(localStorage.getItem(LOCAL_EVENTS_KEY) || '[]');
       if (Array.isArray(ev)) allEvents = ev;
     } catch (_) {}
+    try {
+      const vt = JSON.parse(localStorage.getItem(LOCAL_VOTES_KEY) || '{}');
+      if (vt && typeof vt === 'object') allVotes = vt;
+    } catch (_) {}
   }
 
   function saveLocalCache() {
     try {
       localStorage.setItem(LOCAL_BLOCKS_KEY, JSON.stringify(allBlocks));
       localStorage.setItem(LOCAL_EVENTS_KEY, JSON.stringify(allEvents));
+      localStorage.setItem(LOCAL_VOTES_KEY, JSON.stringify(allVotes));
     } catch (_) {}
   }
 
@@ -192,6 +201,37 @@
   // 3. Apply State to DOM & Parent Bridge
   // ------------------------------------------------------------------------
   const ALL_VARIANTS = ['v1', 'v2', 'v3', 'v4', 'v5', 'v6', 'v7', 'ideas'];
+  const VOTE_VARIANTS = ['v1', 'v2', 'v3', 'v4', 'v5', 'v6', 'v7'];
+  const VOTE_LABELS = {
+    1: 'Не заходит',
+    2: 'Слабовато',
+    3: 'Нормально',
+    4: 'Хорошо',
+    5: 'В точку!'
+  };
+
+  function computeVoteStatsByVariant() {
+    const out = {};
+    VOTE_VARIANTS.forEach((v) => {
+      out[v] = { count: 0, avg: 0, votes: [] };
+    });
+    Object.entries(allVotes).forEach(([voteId, vote]) => {
+      if (!vote || !out[vote.variant]) return;
+      const sc = Number(vote.score);
+      if (!(sc >= 1 && sc <= 5)) return;
+      out[vote.variant].votes.push({ voteId, ...vote, score: sc });
+    });
+    VOTE_VARIANTS.forEach((v) => {
+      const list = out[v].votes;
+      out[v].count = list.length;
+      if (list.length > 0) {
+        const sum = list.reduce((s, item) => s + item.score, 0);
+        out[v].avg = Math.round((sum / list.length) * 10) / 10;
+      }
+      list.sort((a, b) => (b.score !== a.score ? b.score - a.score : String(a.voterName || '').localeCompare(String(b.voterName || ''))));
+    });
+    return out;
+  }
 
   function computeStatsByVariant() {
     const out = {};
@@ -260,6 +300,7 @@
       }
     });
 
+    renderVoteWidget();
     updateFloatingBar();
     renderDrawerList();
     if (activeBlockId) renderEditorModalContent();
@@ -269,6 +310,7 @@
   function notifyParent() {
     if (window.parent === window) return;
     const allStatsByVariant = computeStatsByVariant();
+    const allVoteStats = computeVoteStatsByVariant();
     window.parent.postMessage(
       {
         type: 'cr:state',
@@ -276,6 +318,8 @@
         variantTitle,
         stats: allStatsByVariant[variantId],
         allStatsByVariant,
+        allVoteStats,
+        allVotes,
         allBlocks,
         allEvents,
         syncMode,
@@ -284,6 +328,170 @@
       },
       '*'
     );
+  }
+
+  async function castVote(score) {
+    if (!VOTE_VARIANTS.includes(variantId)) return;
+    const sc = Number(score);
+    if (!(sc >= 1 && sc <= 5)) return;
+
+    const mount = document.querySelector('[data-vote-mount]');
+    const inlineInput = mount ? mount.querySelector('.cp-vote-name-input') : null;
+    let name = getAuthorName();
+    if (!name && inlineInput && inlineInput.value.trim()) {
+      name = setAuthorName(inlineInput.value);
+    }
+    if (!name) {
+      pendingVoteScore = sc;
+      voteStatusMsg = 'Введите ваше имя ниже (или в кнопке «Имя» сверху), и оценка сохранится.';
+      renderVoteWidget();
+      const inp = document.querySelector('.cp-vote-name-input');
+      if (inp) inp.focus();
+      return;
+    }
+
+    pendingVoteScore = null;
+    voteStatusMsg = '';
+    const voteId = variantId + '__' + authUid;
+    allVotes[voteId] = {
+      variant: variantId,
+      score: sc,
+      voterName: name,
+      voterUid: authUid,
+      updatedAt: Date.now()
+    };
+    saveLocalCache();
+    renderVoteWidget();
+    notifyParent();
+
+    if (firebaseApi && syncMode === 'cloud') {
+      try {
+        const { db, doc, setDoc, serverTimestamp } = firebaseApi;
+        await setDoc(doc(db, 'copy_votes', voteId), {
+          variant: variantId,
+          score: sc,
+          voterName: name,
+          voterUid: authUid,
+          updatedAt: serverTimestamp()
+        });
+      } catch (err) {
+        console.warn('Firestore vote save failed:', err);
+      }
+    }
+  }
+
+  async function clearMyVote() {
+    if (!VOTE_VARIANTS.includes(variantId)) return;
+    const voteId = variantId + '__' + authUid;
+    if (!allVotes[voteId]) return;
+    delete allVotes[voteId];
+    pendingVoteScore = null;
+    voteStatusMsg = '';
+    saveLocalCache();
+    renderVoteWidget();
+    notifyParent();
+
+    if (firebaseApi && syncMode === 'cloud') {
+      try {
+        const { db, doc, deleteDoc } = firebaseApi;
+        await deleteDoc(doc(db, 'copy_votes', voteId));
+      } catch (err) {
+        console.warn('Firestore vote delete failed:', err);
+      }
+    }
+  }
+
+  function renderVoteWidget() {
+    const mount = document.querySelector('[data-vote-mount]');
+    if (!mount || !VOTE_VARIANTS.includes(variantId)) return;
+
+    const allStats = computeVoteStatsByVariant();
+    const stat = allStats[variantId] || { count: 0, avg: 0, votes: [] };
+    const myVoteId = variantId + '__' + authUid;
+    const myVote = allVotes[myVoteId];
+    const myScore = myVote ? Number(myVote.score) : 0;
+    const authorName = getAuthorName();
+
+    const summaryHtml =
+      stat.count > 0
+        ? `★ ${stat.avg.toFixed(1)} · ${stat.count} ${stat.count === 1 ? 'голос' : stat.count < 5 ? 'голоса' : 'голосов'}`
+        : 'Пока нет оценок';
+
+    const scaleHtml = [1, 2, 3, 4, 5]
+      .map((n) => {
+        const active = myScore === n ? ' active' : '';
+        return `<button type="button" class="cp-vote-btn${active}" data-vote-score="${n}" aria-pressed="${myScore === n ? 'true' : 'false'}">
+          <span class="cp-vote-num">${n}</span>
+          <span class="cp-vote-lbl">${escapeHtml(VOTE_LABELS[n])}</span>
+        </button>`;
+      })
+      .join('');
+
+    const votersHtml = stat.votes
+      .map((v) => {
+        const mineClass = v.voterUid === authUid ? ' mine' : '';
+        return `<span class="cp-voter-chip${mineClass}">${escapeHtml(v.voterName || 'коллега')}: ${v.score}/5</span>`;
+      })
+      .join('');
+
+    const nameRowHtml = authorName
+      ? `<span>Вы голосуете как <strong>${escapeHtml(authorName)}</strong></span>`
+      : `<label for="cpVoteNameInput">Ваше имя для голоса:</label>
+         <input id="cpVoteNameInput" class="cp-vote-name-input" type="text" maxlength="60" placeholder="Например: Аня" value="" />
+         <button type="button" class="cp-vote-clear" id="cpVoteNameSaveBtn">Ок</button>`;
+
+    mount.innerHTML = `
+      <div class="cp-vote-card cr-ignore">
+        <div class="cp-vote-head">
+          <div class="cp-vote-title">Насколько вам нравится этот вариант?</div>
+          <div class="cp-vote-summary">${summaryHtml}</div>
+        </div>
+        <div class="cp-vote-scale" role="group" aria-label="Оценка варианта от 1 до 5">
+          ${scaleHtml}
+        </div>
+        <div class="cp-vote-foot">
+          <div class="cp-vote-author-row">
+            ${nameRowHtml}
+            ${myVote ? '<button type="button" class="cp-vote-clear" id="cpVoteClearBtn">Сбросить мою оценку</button>' : ''}
+          </div>
+          ${votersHtml ? `<div class="cp-voters-list">${votersHtml}</div>` : ''}
+        </div>
+        ${voteStatusMsg ? `<div class="cp-vote-status" style="margin-top:8px;color:#801E16;font-weight:600;">${escapeHtml(voteStatusMsg)}</div>` : ''}
+      </div>
+    `;
+
+    mount.querySelectorAll('[data-vote-score]').forEach((btn) => {
+      btn.addEventListener('click', () => castVote(btn.dataset.voteScore));
+    });
+
+    const clearBtn = mount.querySelector('#cpVoteClearBtn');
+    if (clearBtn) clearBtn.addEventListener('click', clearMyVote);
+
+    const nameInput = mount.querySelector('#cpVoteNameInput');
+    const nameSaveBtn = mount.querySelector('#cpVoteNameSaveBtn');
+    const submitName = () => {
+      if (!nameInput) return;
+      const clean = setAuthorName(nameInput.value);
+      if (!clean) return;
+      if (pendingVoteScore) {
+        const sc = pendingVoteScore;
+        pendingVoteScore = null;
+        castVote(sc);
+      } else {
+        voteStatusMsg = '';
+        renderVoteWidget();
+        notifyParent();
+      }
+    };
+    if (nameSaveBtn) nameSaveBtn.addEventListener('click', submitName);
+    if (nameInput) {
+      nameInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          submitName();
+        }
+      });
+    }
   }
 
   // ------------------------------------------------------------------------
@@ -458,7 +666,23 @@
       v7: 'Вариант 7 · Тёплая забота без сюсюканья (Присмотр)',
       ideas: '5 больших идей · Банк формулировок'
     };
-    const lines = ['# Сводка правок и комментариев к текстам сайта «Сёстры»', ''];
+    const voteStats = computeVoteStatsByVariant();
+    const lines = ['# Сводка правок, оценок и комментариев к текстам сайта «Сёстры»', ''];
+
+    const votedList = VOTE_VARIANTS.filter((v) => voteStats[v] && voteStats[v].count > 0);
+    if (votedList.length > 0) {
+      lines.push('## Рейтинг вариантов (голосование команды)', '');
+      VOTE_VARIANTS.slice()
+        .sort((a, b) => voteStats[b].avg - voteStats[a].avg)
+        .forEach((v) => {
+          const st = voteStats[v];
+          if (!st || st.count === 0) return;
+          const voters = st.votes.map((x) => `${x.voterName || 'коллега'}: ${x.score}/5`).join(', ');
+          lines.push(`- **${names[v]}** — **${st.avg.toFixed(1)} / 5** (голосов: ${st.count}: ${voters})`);
+        });
+      lines.push('');
+    }
+
     ALL_VARIANTS.forEach((v) => {
       const vBlocks = Object.values(allBlocks).filter((b) => b && b.variant === v && b.isEdited);
       const vComments = allEvents.filter((e) => e && e.variant === v && e.type === 'comment');
@@ -488,7 +712,7 @@
       }
     });
     if (lines.length <= 2) {
-      lines.push('Пока нет сохранённых правок или комментариев.');
+      lines.push('Пока нет сохранённых оценок, правок или комментариев.');
     }
     return lines.filter((l) => l !== undefined).join('\n');
   }
@@ -938,7 +1162,7 @@
 
   // Storage & postMessage sync
   window.addEventListener('storage', (e) => {
-    if (e.key === LOCAL_BLOCKS_KEY || e.key === LOCAL_EVENTS_KEY || e.key === NAME_KEY) {
+    if (e.key === LOCAL_BLOCKS_KEY || e.key === LOCAL_EVENTS_KEY || e.key === LOCAL_VOTES_KEY || e.key === NAME_KEY) {
       loadLocalCache();
       applyDomState();
     }
@@ -1032,6 +1256,23 @@
         },
         (err) => {
           console.warn('Firestore events listener error:', err);
+        }
+      );
+
+      fsMod.onSnapshot(
+        fsMod.collection(db, 'copy_votes'),
+        (snap) => {
+          const next = {};
+          snap.forEach((d) => {
+            next[d.id] = d.data();
+          });
+          allVotes = next;
+          syncMode = 'cloud';
+          saveLocalCache();
+          applyDomState();
+        },
+        (err) => {
+          console.warn('Firestore votes listener error:', err);
         }
       );
     } catch (err) {

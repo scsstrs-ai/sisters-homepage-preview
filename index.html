@@ -99,26 +99,12 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .hub-tabs-row::-webkit-scrollbar { display: none; }
-    .tabs-group-label {
-      font-size: 10.5px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #FDE68A;
-      margin-left: 4px;
-      padding-left: 8px;
-      border-left: 1px solid rgba(250, 247, 242, 0.22);
-      white-space: nowrap;
     }
     .variant-tabs {
       display: flex;
       align-items: center;
       gap: 6px;
-      flex-wrap: nowrap;
+      flex-wrap: wrap;
     }
     .v-tab {
       display: inline-flex;
@@ -133,10 +119,6 @@
       white-space: nowrap;
       transition: all 0.18s ease;
     }
-    .v-tab.new-idea {
-      background: rgba(250, 247, 242, 0.07);
-      border-color: rgba(253, 230, 138, 0.34);
-    }
     .v-tab:hover {
       color: var(--ivory);
       border-color: rgba(250, 247, 242, 0.5);
@@ -146,6 +128,22 @@
       color: var(--wine-deep);
       border-color: var(--ivory);
       font-weight: 600;
+    }
+    .tab-vote {
+      display: none;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(253, 230, 138, 0.18);
+      color: #FDE68A;
+      border: 1px solid rgba(253, 230, 138, 0.34);
+    }
+    .tab-vote.visible { display: inline-block; }
+    .v-tab.active .tab-vote {
+      background: rgba(128, 30, 22, 0.12);
+      color: var(--wine);
+      border-color: rgba(128, 30, 22, 0.25);
     }
     .tab-badge {
       display: none;
@@ -220,7 +218,7 @@
 
     /* Stage */
     .stage-wrap {
-      height: calc(100vh - 88px);
+      height: calc(100vh - var(--hub-h, 88px));
       width: 100%;
       display: flex;
       justify-content: center;
@@ -381,31 +379,37 @@
       <div class="variant-tabs" role="tablist" aria-label="Варианты концепции и текстов">
         <button type="button" class="v-tab active" data-variant="v1" data-src="./variant-1-rebuild.html">
           <span>1 · Пересборка</span>
+          <span class="tab-vote" data-vote="v1"></span>
           <span class="tab-badge" data-badge="v1">0</span>
         </button>
         <button type="button" class="v-tab" data-variant="v2" data-src="./variant-2-atelier.html">
           <span>2 · Крафт</span>
+          <span class="tab-vote" data-vote="v2"></span>
           <span class="tab-badge" data-badge="v2">0</span>
         </button>
         <button type="button" class="v-tab" data-variant="v3" data-src="./variant-3-editorial.html">
           <span>3 · Флагман</span>
+          <span class="tab-vote" data-vote="v3"></span>
           <span class="tab-badge" data-badge="v3">0</span>
         </button>
-        <span class="tabs-group-label">Новые идеи:</span>
-        <button type="button" class="v-tab new-idea" data-variant="v4" data-src="./variant-4-experience.html">
+        <button type="button" class="v-tab" data-variant="v4" data-src="./variant-4-experience.html">
           <span>4 · Понимаем с полуслова</span>
+          <span class="tab-vote" data-vote="v4"></span>
           <span class="tab-badge" data-badge="v4">0</span>
         </button>
-        <button type="button" class="v-tab new-idea" data-variant="v5" data-src="./variant-5-sister-talk.html">
+        <button type="button" class="v-tab" data-variant="v5" data-src="./variant-5-sister-talk.html">
           <span>5 · Как проблему сестры</span>
+          <span class="tab-vote" data-vote="v5"></span>
           <span class="tab-badge" data-badge="v5">0</span>
         </button>
-        <button type="button" class="v-tab new-idea" data-variant="v6" data-src="./variant-6-handwoven.html">
+        <button type="button" class="v-tab" data-variant="v6" data-src="./variant-6-handwoven.html">
           <span>6 · Ткём полотно</span>
+          <span class="tab-vote" data-vote="v6"></span>
           <span class="tab-badge" data-badge="v6">0</span>
         </button>
-        <button type="button" class="v-tab new-idea" data-variant="v7" data-src="./variant-7-sister-care.html">
+        <button type="button" class="v-tab" data-variant="v7" data-src="./variant-7-sister-care.html">
           <span>7 · Забота без сюсюканья</span>
+          <span class="tab-vote" data-vote="v7"></span>
           <span class="tab-badge" data-badge="v7">0</span>
         </button>
         <button type="button" class="v-tab" data-variant="ideas" data-src="./big-ideas.html">
@@ -554,6 +558,8 @@
       let latestState = {
         allBlocks: {},
         allEvents: [],
+        allVotes: {},
+        allVoteStats: {},
         authorName: (localStorage.getItem('sisters_reviewer_name') || '').trim()
       };
 
@@ -601,6 +607,7 @@
 
       exportSummaryBtn.addEventListener('click', async () => {
         const ALL_VARIANTS = ['v1', 'v2', 'v3', 'v4', 'v5', 'v6', 'v7', 'ideas'];
+        const VOTE_VARIANTS = ['v1', 'v2', 'v3', 'v4', 'v5', 'v6', 'v7'];
         const names = {
           v1: 'Вариант 1 · Бережная пересборка',
           v2: 'Вариант 2 · Авторский крафт',
@@ -613,7 +620,23 @@
         };
         const blocks = Object.values(latestState.allBlocks || {});
         const events = latestState.allEvents || [];
-        const lines = ['# Сводка правок и комментариев к текстам сайта «Сёстры»', ''];
+        const voteStats = latestState.allVoteStats || {};
+        const lines = ['# Сводка правок, оценок и комментариев к текстам сайта «Сёстры»', ''];
+
+        const voted = VOTE_VARIANTS.filter((v) => voteStats[v] && voteStats[v].count > 0);
+        if (voted.length > 0) {
+          lines.push('## Рейтинг вариантов (голосование команды)', '');
+          VOTE_VARIANTS.slice()
+            .sort((a, b) => ((voteStats[b] && voteStats[b].avg) || 0) - ((voteStats[a] && voteStats[a].avg) || 0))
+            .forEach((v) => {
+              const st = voteStats[v];
+              if (!st || st.count === 0) return;
+              const voters = (st.votes || []).map((x) => `${x.voterName || 'коллега'}: ${x.score}/5`).join(', ');
+              lines.push(`- **${names[v]}** — **${Number(st.avg).toFixed(1)} / 5** (голосов: ${st.count}: ${voters})`);
+            });
+          lines.push('');
+        }
+
         ALL_VARIANTS.forEach((v) => {
           const vBlocks = blocks.filter((b) => b && b.variant === v && b.isEdited);
           const vComments = events.filter((e) => e && e.variant === v && e.type === 'comment');
@@ -640,7 +663,7 @@
             });
           }
         });
-        if (lines.length <= 2) lines.push('Пока нет сохранённых правок или комментариев.');
+        if (lines.length <= 2) lines.push('Пока нет сохранённых оценок, правок или комментариев.');
         const md = lines.join('\n');
         try {
           await navigator.clipboard.writeText(md);
@@ -657,6 +680,8 @@
         latestState = {
           allBlocks: msg.allBlocks || {},
           allEvents: msg.allEvents || [],
+          allVotes: msg.allVotes || {},
+          allVoteStats: msg.allVoteStats || {},
           authorName: msg.authorName || ''
         };
         const isCloud = msg.syncMode === 'cloud';
@@ -666,12 +691,24 @@
 
         const ALL_VARIANTS = ['v1', 'v2', 'v3', 'v4', 'v5', 'v6', 'v7', 'ideas'];
         const byVar = msg.allStatsByVariant || {};
+        const byVote = msg.allVoteStats || {};
         ALL_VARIANTS.forEach((v) => {
           const badge = document.querySelector(`[data-badge="${v}"]`);
           const cnt = byVar[v] ? byVar[v].total : 0;
           if (badge) {
             badge.textContent = String(cnt);
             badge.classList.toggle('visible', cnt > 0);
+          }
+          const vBadge = document.querySelector(`[data-vote="${v}"]`);
+          const vStat = byVote[v];
+          if (vBadge) {
+            if (vStat && vStat.count > 0) {
+              vBadge.textContent = `★ ${Number(vStat.avg).toFixed(1)}`;
+              vBadge.classList.add('visible');
+            } else {
+              vBadge.textContent = '';
+              vBadge.classList.remove('visible');
+            }
           }
         });
         const totalAll = ALL_VARIANTS.reduce((s, v) => s + (byVar[v] ? byVar[v].total : 0), 0);
@@ -680,15 +717,27 @@
 
       const hubBar = document.getElementById('hubBar');
       const restoreBtn = document.getElementById('restoreBarBtn');
+      function updateStageHeight() {
+        const h = hubBar.classList.contains('collapsed') ? 0 : Math.ceil(hubBar.getBoundingClientRect().height);
+        document.documentElement.style.setProperty('--hub-h', h + 'px');
+      }
+      if (typeof ResizeObserver === 'function') {
+        new ResizeObserver(updateStageHeight).observe(hubBar);
+      }
+      window.addEventListener('resize', updateStageHeight);
+      updateStageHeight();
+
       document.getElementById('hideBarBtn').addEventListener('click', () => {
         hubBar.classList.add('collapsed');
         stageWrap.classList.add('full-h');
         restoreBtn.classList.add('visible');
+        updateStageHeight();
       });
       restoreBtn.addEventListener('click', () => {
         hubBar.classList.remove('collapsed');
         stageWrap.classList.remove('full-h');
         restoreBtn.classList.remove('visible');
+        updateStageHeight();
       });
 
       const notes = document.getElementById('notesBackdrop');
