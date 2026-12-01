@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Сёстры — 10 новых больших идей и креативных хуков</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/copy-review.css" />
+  <style>
+    @font-face {
+      font-family: 'TT Ricks';
+      src: url('./assets/fonts/TT_Ricks_Regular.woff') format('woff');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Onest Local';
+      src: url('./assets/fonts/Onest-Medium.woff') format('woff');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Onest Local';
+      src: url('./assets/fonts/Onest-SemiBold.woff') format('woff');
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --wine: #801E16;
+      --wine-deep: #380C13;
+      --paper: #EBE3D7;
+      --ivory: #FAF7F2;
+      --ink: #212121;
+      --muted: #5C534C;
+      --line: rgba(33, 33, 33, 0.12);
+      --font-display: 'TT Ricks', Georgia, serif;
+      --font-sans: 'Onest Local', 'Onest', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
+
+    .container {
+      width: min(1220px, calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    .ideas-hero {
+      background: linear-gradient(135deg, #380C13 0%, #801E16 100%);
+      color: var(--ivory);
+      padding: 46px 0 42px;
+      border-bottom: 1px solid rgba(250, 247, 242, 0.14);
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .hero-top img { height: 28px; width: auto; }
+    .hero-pill {
+      display: inline-flex;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(250, 247, 242, 0.14);
+      border: 1px solid rgba(250, 247, 242, 0.28);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .ideas-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 3.8vw, 52px);
+      font-weight: 400;
+      line-height: 1.06;
+      margin: 0 0 12px;
+      max-width: 820px;
+    }
+    .ideas-hero p {
+      margin: 0;
+      max-width: 720px;
+      color: rgba(250, 247, 242, 0.88);
+      font-size: 16px;
+    }
+
+    .filter-bar {
+      background: #F4EFE6;
+      border-bottom: 1px solid var(--line);
+      padding: 16px 0;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .f-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(128, 30, 22, 0.22);
+      background: var(--ivory);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .f-pill:hover { border-color: var(--wine); color: var(--wine); }
+    .f-pill.active {
+      background: var(--wine);
+      color: var(--ivory);
+      border-color: var(--wine);
+    }
+
+    .ideas-section {
+      padding: 40px 0 72px;
+    }
+    .ideas-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .idea-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 10px 28px rgba(56, 12, 19, 0.04);
+    }
+    .idea-card.hidden { display: none; }
+    .idea-meta {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--wine);
+    }
+    .idea-card h2 {
+      font-family: var(--font-display);
+      font-size: 27px;
+      font-weight: 400;
+      line-height: 1.12;
+      margin: 0;
+      color: var(--ink);
+    }
+    .idea-hook {
+      border-left: 3px solid var(--wine);
+      background: var(--ivory);
+      padding: 10px 14px;
+      border-radius: 0 12px 12px 0;
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.42;
+      color: var(--wine-deep);
+    }
+    .idea-card p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+    .idea-bullets {
+      margin: 4px 0 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 6px;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+
+    .ideas-footer {
+      background: var(--wine-deep);
+      color: rgba(250, 247, 242, 0.78);
+      padding: 28px 0;
+      font-size: 13.5px;
+    }
+    .ideas-footer .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .ideas-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .container { width: calc(100% - 32px); }
+    }
+  </style>
+</head>
+<body data-variant="ideas" data-variant-title="Банк больших идей (10 новых вариантов)">
+  <main>
+    <section class="ideas-hero" id="ideas-intro" data-section-title="Банк больших идей · Вводная">
+      <div class="container">
+        <div class="hero-top">
+          <img src="./assets/img/logo-oval-ivory.svg" alt="Сёстры" />
+          <span class="hero-pill cr-ignore">10 новых больших идей · для обсуждения командой</span>
+        </div>
+        <h1>Десять вариантов большой идеи агентства «Сёстры» — с живыми хуками, а не сухим нейронным текстом</h1>
+        <p>
+          Каждая карточка ниже — самостоятельная смысловая территория для главной страницы и презентаций. Нажмите на любой заголовок, хук или тезис, чтобы предложить свою формулировку или оставить комментарий коллегам.
+        </p>
+      </div>
+    </section>
+
+    <div class="filter-bar cr-ignore">
+      <div class="container filter-row">
+        <div class="filter-pills" role="tablist" aria-label="Фильтр по настроению">
+          <button type="button" class="f-pill active" data-mood="all">Все 10 идей</button>
+          <button type="button" class="f-pill" data-mood="warm">Тёплые и человечные</button>
+          <button type="button" class="f-pill" data-mood="market">Дерзкие и про рынок</button>
+          <button type="button" class="f-pill" data-mood="craft">Про ремесло и подход</button>
+        </div>
+        <span style="font-size:13px;color:var(--muted);">Клик по любому тексту открывает редактор и комментарии</span>
+      </div>
+    </div>
+
+    <section class="ideas-section" id="ideas-bank" data-section-title="10 новых больших идей">
+      <div class="container">
+        <div class="ideas-grid">
+
+          <article class="idea-card" id="idea-01" data-mood="warm">
+            <span class="idea-meta">Идея 01 · Тёплая забота без сюсюканья</span>
+            <h2>Сестринский присмотр</h2>
+            <div class="idea-hook">«Подрядчик сдаёт отчёт к пятнице. Сёстры переживают, почему вашу новую пачку плохо видно на нижней полке».</div>
+            <p>
+              Отличает близкого партнёра по духу от безразличного сервиса. Забота здесь не «милая», а деловая: мы имеем право честно поправить «воротник» бренду, если видим, что заход не продаёт или выглядит чужим.
+            </p>
+            <ul class="idea-bullets">
+              <li>Почему цепляет: раскрывает имя «Сёстры» по-взрослому — вместо старого «культа».</li>
+              <li>Ключевой тезис: говорим прямо, что сработает, а что лучше выбросить до запуска бюджета.</li>
+            </ul>
+          </article>
+
+          <article class="idea-card" id="idea-02" data-mood="craft">
+            <span class="idea-meta">Идея 02 · Против ИИ-стерильности</span>
+            <h2>Контент с соусом</h2>
+            <div class="idea-hook">«Технически ровный контент сегодня за десять минут сделает нейросеть. Мы добавляем тот самый соус, ради которого на бренд оглядываются».</div>
+            <p>
+              Прямой укол в рынок, заваленный «правильными», но пресными лентами. Свой голос и соль рождаются только в поле — из реальных фраз покупателей и нетиповых ходов команды.
+            </p>
+            <ul class="idea-bullets">
+              <li>Почему цепляет: опирается на живой девиз из вашей презентации («без инсайта контент остаётся пресным — без соуса»).</li>
+              <li>Ключевой тезис: копаем до сути категории прежде, чем открывать камеру или макет.</li>
+            </ul>
+          </article>
+
+          <article class="idea-card" id="idea-03" data-mood="market">
+            <span class="idea-meta">Идея 03 · Против демпинга и СТМ</span>
+            <h2>Разница в 30 рублей</h2>
+            <div class="idea-hook">«Рядом с вами на полке обязательно встанет клон на 30 рублей дешевле. Мы строим причину всё равно взять вас».</div>
+            <p>
+              Переводит разговор с «красивых охватов» на язык выживания в сетях и на маркетплейсах. Когда почти 20% полки забирают собственные марки ритейла, креатив и комьюнити становятся страховкой маржи.
+            </p>
+            <ul class="idea-bullets">
+              <li>Почему цепляет: коммерческие и бренд-директора узнают свою главную боль с первой строчки.</li>
+              <li>Ключевой тезис: знакомый характер позволяет бренду держать цену без бесконечных акций.</li>
+            </ul>
+          </article>
+
+          <article class="idea-card" id="idea-04" data-mood="craft">
+            <span class="idea-meta">Идея 04 · Персональная ответственность</span>
+            <h2>Агентство с именами на полях</h2>
+            <div class="idea-hook">«За вашим проектом не прячется безликое „мы“ — у каждого коллажа, сценария и ответа в комментариях есть конкретный автор».</div>
+            <p>
+              Делаем радикально видимым ручной вклад людей: подбираем команду по искреннему интересу к вашей категории, а в кейсах пишем, кто именно придумал идею и зачем.
+            </p>
+            <ul class="idea-bullets">
+              <li>Почему цепляет: напрямую решает задачу брифа — показать живых людей за кейсами и убрать страх конвейера.</li>
+              <li>Ключевой тезис: авторы не выгорают на потоке, поэтому вкладываются в бренд по-настоящему.</li>
+            </ul>
+          </article>
+
+          <article class="idea-card" id="idea-05" data-mood="market">
+            <span class="idea-meta">Идея 05 · Скорость и точность попадания</span>
+            <h2>1,65 секунды на мэтч</h2>
+            <div class="idea-hook">«У бренда есть полторы секунды в ленте и три шага вдоль витрины. Делаем так, чтобы за это время случилась химия».</div>
+            <p>
+              Опирается на реальный факт внимания в соцсетях (~1,65 сек. контакта). Соединяем быстрые хуки коротких видео (200+ UGC-креаторов) со смыслом, который цепляет «своих» покупателей.
+            </p>
+            <ul class="idea-bullets">
+              <li>Почему цепляет: конкретная цифра сразу выделяет тезис на фоне общих фраз про «вовлечение».</li>
+              <li>Ключевой тезис: не просим прочитать лонгрид — влюбляем в продукт с первого кадра и фразы на пачке.</li>
+            </ul>
+          </article>
+
+          <article class="idea-card" id="idea-06" data-mood="craft">
+            <span class="idea-meta">Идея 06 · Петербургская въедливость</span>
+            <h2>Разведка до первого звонка</h2>
+            <div class="idea-hook">«Мы приходим знакомиться, уже прочитав две сотни отзывов о вашем товаре и посчитав, где проседают соседи по полке».</div>
+            <p>
+              Уважение к времени клиента проявляется в фактуре, а не в дежурных комплиментах. Уже на знакомстве через 3–5 дней приносим конкретные наблюдения с маркетплейсов и посты конкурентов.
+            </p>
+            <ul class="idea-bullets">
+              <li>Почему цепляет: обещает пользу ещё до подписания договора и отсекает пустые созвоны.</li>
+              <li>Ключевой тезис: сначала пробуем товар сами — потом предлагаем концепцию продвижения.</li>
+            </ul>
+          </article>
+
+          <article class="idea-card" id="idea-07" data-mood="warm">
+            <span class="idea-meta">Идея 07 · Зрелость и вкус</span>
+            <h2>Не кричать, а звучать</h2>
+            <div class="idea-hook">«Пока половина рынка орёт капслоком и разыгрывает айфоны за репост, мы помогаем брендам выигрывать за счёт вкуса и достоинства».</div>
+            <p>
+              Идеально рифмуется с уходом от агрессивного ярко-красного к спокойному винному и тактильной бумаге. Бренду не обязательно притворяться крикливым подростком, чтобы получать миллионы просмотров.
+            </p>
+            <ul class="idea-bullets">
+              <li>Почему цепляет: попадает в запрос марок с эстетикой (как Nume × Lamoda или МИФ).</li>
+              <li>Ключевой тезис: интеллигентная, смелая интонация собирает аудиторию крепче одноразовых гивов.</li>
+            </ul>
+          </article>
+
+          <article class="idea-card" id="idea-08" data-mood="warm">
+            <span class="idea-meta">Идея 08 · Жизнь бренда после покупки</span>
+            <h2>Между покупками</h2>
+            <div class="idea-hook">«У полки человек проводит пятнадцать секунд в неделю. Всё остальное время ваш бренд живёт с ним в нашей ленте».</div>
+            <p>
+              Объясняет простыми словами, зачем бизнесу системный SMM, мультсериалы, клубы авторов и стикерпаки. Чтобы к моменту следующей покупки выбор в голове уже был сделан.
+            </p>
+            <ul class="idea-bullets">
+              <li>Почему цепляет: показывает коммерческую роль комьюнити без скучной теории маркетинга.</li>
+              <li>Ключевой тезис: 89% покупателей ищут понятную ценность, а 69% возвращаются за эмоциональным комфортом.</li>
+            </ul>
+          </article>
+
+          <article class="idea-card" id="idea-09" data-mood="market">
+            <span class="idea-meta">Идея 09 · Крепкое продюсирование</span>
+            <h2>Любим задачи со звёздочкой</h2>
+            <div class="idea-hook">«Смена упаковки, жёсткая лицензия, перегретая категория или старт с нуля — включаемся там, где шаблоны ломаются».</div>
+            <p>
+              Проектная смелость на фактах: пересобрали лицензионный ролик «Союзмультфильма» за 48 часов, вывели Love Generation до 22,9 млн показов за полгода, провели «Ура, Кондитеры!» через смену пачки на цвет Тиффани.
+            </p>
+            <ul class="idea-bullets">
+              <li>Почему цепляет: доказывает взрослость команды не словами «мы надёжные», а реальными сложными условиями.</li>
+              <li>Ключевой тезис: решаем продуктовые и орг-ограничения как часть креативной задачи, а не повод для отговорок.</li>
+            </ul>
+          </article>
+
+          <article class="idea-card" id="idea-10" data-mood="warm">
+            <span class="idea-meta">Идея 10 · Человеческое лицо продукта</span>
+            <h2>Бренд, с которым хочется дружить</h2>
+            <div class="idea-hook">«Люди не влюбляются в логотипы и составы на обороте. Люди тянутся к живому голосу, такту и лёгкой самоиронии».</div>
+            <p>
+              Очеловечиваем продукты через живые сюжеты: ироничную галерею для газировки VIPS (Золото G8), честный сериал про липкие наклейки для Lapochka и уютные ролики без логотипа в углу.
+            </p>
+            <ul class="idea-bullets">
+              <li>Почему цепляет: возвращает в ленту тепло, по которому покупатели соскучились.</li>
+              <li>Ключевой тезис: тёплый контакт с брендом переживает смену трендов и алгоритмов.</li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ideas-footer" data-section-title="Подвал банка идей">
+    <div class="container">
+      <span>Креативное агентство «Сёстры» · Банк больших идей для выбора позиционирования</span>
+      <p style="margin:0;">Любую идею можно скомбинировать с любым из трёх макетов главной страницы.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const pills = document.querySelectorAll('.f-pill');
+      const cards = document.querySelectorAll('.idea-card');
+      pills.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          pills.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const mood = btn.dataset.mood;
+          cards.forEach((c) => c.classList.toggle('hidden', mood !== 'all' && c.dataset.mood !== mood));
+        });
+      });
+    })();
+  </script>
+  <script src="./assets/js/firebase-config.js"></script>
+  <script src="./assets/js/copy-review.js"></script>
+</body>
+</html>

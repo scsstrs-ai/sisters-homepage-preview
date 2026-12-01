@@ -63,6 +63,18 @@
   margin: 0 0 12px;
 }
 
+.cp-hook {
+  border-left: 3px solid #801E16;
+  background: #FAF7F2;
+  padding: 10px 14px;
+  border-radius: 0 12px 12px 0;
+  margin: 0 0 12px;
+  font-weight: 600;
+  font-size: 15.5px;
+  line-height: 1.45;
+  color: #380C13;
+}
+
 .cp-big-idea p {
   margin: 0;
   font-size: 16px;

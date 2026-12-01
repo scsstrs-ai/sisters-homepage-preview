@@ -331,16 +331,20 @@
       <img src="./assets/img/logo-oval-ivory.svg" alt="Сёстры" class="hub-logo" />
       <div class="variant-tabs" role="tablist" aria-label="Варианты концепции и текстов">
         <button type="button" class="v-tab active" data-variant="v1" data-src="./variant-1-rebuild.html">
-          <span>1 · Бережная пересборка</span>
+          <span>1 · Пересборка</span>
           <span class="tab-badge" data-badge="v1">0</span>
         </button>
         <button type="button" class="v-tab" data-variant="v2" data-src="./variant-2-atelier.html">
-          <span>2 · Авторский крафт</span>
+          <span>2 · Крафт</span>
           <span class="tab-badge" data-badge="v2">0</span>
         </button>
         <button type="button" class="v-tab" data-variant="v3" data-src="./variant-3-editorial.html">
-          <span>3 · Редакционный флагман</span>
+          <span>3 · Флагман</span>
           <span class="tab-badge" data-badge="v3">0</span>
+        </button>
+        <button type="button" class="v-tab" data-variant="ideas" data-src="./big-ideas.html">
+          <span>💡 10+ идей</span>
+          <span class="tab-badge" data-badge="ideas">0</span>
         </button>
       </div>
     </div>
@@ -528,12 +532,13 @@
         const names = {
           v1: 'Вариант 1 · Бережная пересборка',
           v2: 'Вариант 2 · Авторский крафт',
-          v3: 'Вариант 3 · Редакционный флагман'
+          v3: 'Вариант 3 · Редакционный флагман',
+          ideas: 'Банк больших идей (10 новых вариантов)'
         };
         const blocks = Object.values(latestState.allBlocks || {});
         const events = latestState.allEvents || [];
         const lines = ['# Сводка правок и комментариев к текстам сайта «Сёстры»', ''];
-        ['v1', 'v2', 'v3'].forEach((v) => {
+        ['v1', 'v2', 'v3', 'ideas'].forEach((v) => {
           const vBlocks = blocks.filter((b) => b && b.variant === v && b.isEdited);
           const vComments = events.filter((e) => e && e.variant === v && e.type === 'comment');
           if (!vBlocks.length && !vComments.length) return;
@@ -584,7 +589,7 @@
         authorBtn.textContent = '👤 ' + (msg.authorName || 'Имя');
 
         const byVar = msg.allStatsByVariant || {};
-        ['v1', 'v2', 'v3'].forEach((v) => {
+        ['v1', 'v2', 'v3', 'ideas'].forEach((v) => {
           const badge = document.querySelector(`[data-badge="${v}"]`);
           const cnt = byVar[v] ? byVar[v].total : 0;
           if (badge) {
@@ -592,7 +597,7 @@
             badge.classList.toggle('visible', cnt > 0);
           }
         });
-        const totalAll = ['v1', 'v2', 'v3'].reduce((s, v) => s + (byVar[v] ? byVar[v].total : 0), 0);
+        const totalAll = ['v1', 'v2', 'v3', 'ideas'].reduce((s, v) => s + (byVar[v] ? byVar[v].total : 0), 0);
         openReviewDrawerBtn.textContent = `💬 Правки (${totalAll})`;
       });
 

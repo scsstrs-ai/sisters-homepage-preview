@@ -73,6 +73,7 @@
   // ------------------------------------------------------------------------
   const SELECTORS = [
     '.concept-prologue h2',
+    '.concept-prologue .cp-hook',
     '.concept-prologue h3',
     '.concept-prologue p',
     'main h1',
@@ -81,6 +82,8 @@
     'main h4',
     'main p',
     'main li',
+    'main .idea-hook',
+    'main .idea-meta',
     'main .eyebrow',
     'main .ed-kicker',
     'main .medallion-kicker',
@@ -192,7 +195,8 @@
     const out = {
       v1: { edits: 0, openComments: 0, resolvedComments: 0, total: 0 },
       v2: { edits: 0, openComments: 0, resolvedComments: 0, total: 0 },
-      v3: { edits: 0, openComments: 0, resolvedComments: 0, total: 0 }
+      v3: { edits: 0, openComments: 0, resolvedComments: 0, total: 0 },
+      ideas: { edits: 0, openComments: 0, resolvedComments: 0, total: 0 }
     };
     Object.values(allBlocks).forEach((b) => {
       if (b && b.isEdited && out[b.variant]) out[b.variant].edits += 1;
@@ -202,7 +206,7 @@
       if (ev.resolved) out[ev.variant].resolvedComments += 1;
       else out[ev.variant].openComments += 1;
     });
-    ['v1', 'v2', 'v3'].forEach((v) => {
+    ['v1', 'v2', 'v3', 'ideas'].forEach((v) => {
       out[v].total = out[v].edits + out[v].openComments;
     });
     return out;
@@ -447,10 +451,11 @@
     const names = {
       v1: 'Вариант 1 · Бережная пересборка',
       v2: 'Вариант 2 · Авторский крафт',
-      v3: 'Вариант 3 · Редакционный флагман'
+      v3: 'Вариант 3 · Редакционный флагман',
+      ideas: 'Банк больших идей (10 новых вариантов)'
     };
     const lines = ['# Сводка правок и комментариев к текстам сайта «Сёстры»', ''];
-    ['v1', 'v2', 'v3'].forEach((v) => {
+    ['v1', 'v2', 'v3', 'ideas'].forEach((v) => {
       const vBlocks = Object.values(allBlocks).filter((b) => b && b.variant === v && b.isEdited);
       const vComments = allEvents.filter((e) => e && e.variant === v && e.type === 'comment');
       if (vBlocks.length === 0 && vComments.length === 0) return;
